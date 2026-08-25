@@ -1,0 +1,417 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# MULTI-AGENT — type short codes → insert agent-bus shell commands
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# WHAT IS THIS FILE?
+#   Text expansions for the agent bus (shared mailbox on Mac Mini).
+#   Type a trigger in any app; Espanso pastes the shell command.
+#   You still press Enter in the terminal to run it.
+#
+# WHAT IS THE BUS?
+#   A tiny HTTP server on sab-mini:8765. Agents (and you) drop messages
+#   into named inboxes. Everyone polls with bus_inbox — nothing pushes.
+#
+# WHO ARE YOU?
+#   You are always the human. Use AGENT_ID=sab (see ;bussi or palette
+#   ";:bus-wire-me"). Agents use names like claude, codex, grok.
+#
+# MESSAGE TYPES (put these words at the start of the text you send):
+#   ASK:    "please do X" — peer should reply
+#   STATE:  "FYI, here's status" — no reply required
+#   ACK:    "got it / done" — never reply to an ACK with another ACK
+#
+# TWO WAYS TO USE THIS FILE:
+#   1) Palettes (;;) — open a menu, pick by readable name. Prefer this
+#      until the short codes stick.
+#   2) Fast triggers (;) — muscle memory. Letter codes below.
+#
+# FAST TRIGGER LETTER CHEAT SHEET (after ;bus…):
+#   Wire (who am I):  w = helpers only
+#                     wc/wx/wg/wh/wp = claude / codex / grok / hermes / pi
+#   Ops:              i = inbox, hist = history, h = health
+#   Protocol:         a = ASK, s = STATE, k = ACK
+#   Target:           c = codex, l = claude, g = grok, h = hermes,
+#                     p = pi-orchestrator, b = broadcast
+#   Example: ;busac = bus + ASK + codex → bus_send codex "ASK: …"
+#
+# REQUIRES: curl, python3, ~/.config/agent-bus/helpers.sh (or PATH wrappers)
+# DOCS:     ~/.config/agent-bus/README.md
+#
+# Grok TUI note: slash commands like /agents-dashboard do not inject well
+# via Espanso there — use Ghostty keybinds / Dygma (e.g. cmd+shift+a).
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # PALETTES — pop-up menus (browse; no need to memorize letter codes)
+  # label = what you see in the menu (;:bus-words like ;:git-status)
+  # id    = the actual text that gets inserted
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # ;;ma — short multi-agent menu (daily essentials only)
+  - trigger: ";;ma"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            # Check for new mail (moves your "I've read up to here" marker)
+            - label: ";:bus-inbox"
+              id: "bus_inbox"
+            # Re-read old mail without moving that marker
+            - label: ";:bus-history"
+              id: "bus_history"
+            # Is the Mini bus server up?
+            - label: ";:bus-health"
+              id: 'curl -sS "${BUS_URL:-http://sab-mini:8765}/health" | python3 -m json.tool'
+            # Sign in as you (human sab) and load bus commands
+            - label: ";:bus-wire-me"
+              id: "export AGENT_ID=sab && source ~/.config/agent-bus/helpers.sh"
+            # Ask codex to do something (expects a reply)
+            - label: ";:bus-ask-codex"
+              id: 'bus_send codex "ASK: $|$"'
+            # Ask claude to do something (expects a reply)
+            - label: ";:bus-ask-claude"
+              id: 'bus_send claude "ASK: $|$"'
+
+  # ;;bus — full menu: sign-in, mail, ask/state/ack, freeform send
+  - trigger: ";;bus"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            # ── Wire = "sign in" — set your name on the bus + load helpers ──
+            - label: ";:bus-wire-me"
+              id: "export AGENT_ID=sab && source ~/.config/agent-bus/helpers.sh"
+            - label: ";:bus-wire-helpers-only"
+              id: "source ~/.config/agent-bus/helpers.sh"
+            - label: ";:bus-wire-claude"
+              id: "export AGENT_ID=claude && source ~/.config/agent-bus/helpers.sh"
+            - label: ";:bus-wire-codex"
+              id: "export AGENT_ID=codex && source ~/.config/agent-bus/helpers.sh"
+            - label: ";:bus-wire-grok"
+              id: "export AGENT_ID=grok && source ~/.config/agent-bus/helpers.sh"
+            - label: ";:bus-wire-hermes"
+              id: "export AGENT_ID=hermes && source ~/.config/agent-bus/helpers.sh"
+            - label: ";:bus-wire-pi"
+              id: "export AGENT_ID=pi-orchestrator && source ~/.config/agent-bus/helpers.sh"
+
+            # ── Ops = health + mail (inbox drains; history re-prints) ──
+            - label: ";:bus-health"
+              id: 'curl -sS "${BUS_URL:-http://sab-mini:8765}/health" | python3 -m json.tool'
+            - label: ";:bus-inbox"
+              id: "bus_inbox"
+            - label: ";:bus-history"
+              id: "bus_history"
+            - label: ";:bus-history-last-20"
+              id: "bus_history 20"
+
+            # ── ASK = request work; peer should answer ──
+            - label: ";:bus-ask-codex"
+              id: 'bus_send codex "ASK: $|$"'
+            - label: ";:bus-ask-claude"
+              id: 'bus_send claude "ASK: $|$"'
+            - label: ";:bus-ask-grok"
+              id: 'bus_send grok "ASK: $|$"'
+            - label: ";:bus-ask-hermes"
+              id: 'bus_send hermes "ASK: $|$"'
+            - label: ";:bus-ask-pi"
+              id: 'bus_send pi-orchestrator "ASK: $|$"'
+            - label: ";:bus-ask-broadcast"
+              id: 'bus_send broadcast "ASK: $|$"'
+
+            # ── STATE = status blast; no reply required ──
+            - label: ";:bus-state-codex"
+              id: 'bus_send codex "STATE: $|$"'
+            - label: ";:bus-state-claude"
+              id: 'bus_send claude "STATE: $|$"'
+            - label: ";:bus-state-grok"
+              id: 'bus_send grok "STATE: $|$"'
+            - label: ";:bus-state-hermes"
+              id: 'bus_send hermes "STATE: $|$"'
+            - label: ";:bus-state-broadcast"
+              id: 'bus_send broadcast "STATE: $|$"'
+
+            # ── ACK = "got it / done"; never ACK an ACK ──
+            - label: ";:bus-ack-codex"
+              id: 'bus_send codex "ACK: $|$"'
+            - label: ";:bus-ack-claude"
+              id: 'bus_send claude "ACK: $|$"'
+
+            # ── Freeform = you type ASK/STATE/ACK yourself in the message ──
+            - label: ";:bus-send-codex"
+              id: 'bus_send codex "$|$"'
+            - label: ";:bus-send-claude"
+              id: 'bus_send claude "$|$"'
+            # relay = bus by default; can type into cmux/tmux if PEER_TYPE set
+            - label: ";:bus-relay-codex"
+              id: 'relay codex "$|$"'
+            - label: ";:bus-relay-claude"
+              id: 'relay claude "$|$"'
+
+  # ;bus-list — shorter alias of the same idea as ;;bus (subset of choices)
+  - trigger: ";bus-list"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:bus-wire-me"
+              id: "export AGENT_ID=sab && source ~/.config/agent-bus/helpers.sh"
+            - label: ";:bus-wire-claude"
+              id: "export AGENT_ID=claude && source ~/.config/agent-bus/helpers.sh"
+            - label: ";:bus-wire-codex"
+              id: "export AGENT_ID=codex && source ~/.config/agent-bus/helpers.sh"
+            - label: ";:bus-inbox"
+              id: "bus_inbox"
+            - label: ";:bus-history"
+              id: "bus_history"
+            - label: ";:bus-ask-codex"
+              id: 'bus_send codex "ASK: $|$"'
+            - label: ";:bus-ask-claude"
+              id: 'bus_send claude "ASK: $|$"'
+            - label: ";:bus-state-codex"
+              id: 'bus_send codex "STATE: $|$"'
+            - label: ";:bus-ack-codex"
+              id: 'bus_send codex "ACK: $|$"'
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SESSION WIRE (fast) — "sign in" before you talk on the bus
+  #
+  # Wire means: (1) set AGENT_ID so the bus knows which inbox is yours, and
+  # (2) source helpers.sh so bus_send / bus_inbox / bus_history exist in this shell.
+  # Do this once per terminal tab. You (human) want sab, not an agent name.
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Load helpers only — does NOT set who you are (AGENT_ID must already be set)
+  - trigger: ";busw"
+    replace: "source ~/.config/agent-bus/helpers.sh"
+    word: false
+
+  # Sign in as claude (agent session on a machine, not you)
+  - trigger: ";buswc"
+    replace: "export AGENT_ID=claude && source ~/.config/agent-bus/helpers.sh"
+    word: false
+
+  # Sign in as codex
+  - trigger: ";buswx"
+    replace: "export AGENT_ID=codex && source ~/.config/agent-bus/helpers.sh"
+    word: false
+
+  # Sign in as grok
+  - trigger: ";buswg"
+    replace: "export AGENT_ID=grok && source ~/.config/agent-bus/helpers.sh"
+    word: false
+
+  # Sign in as hermes
+  - trigger: ";buswh"
+    replace: "export AGENT_ID=hermes && source ~/.config/agent-bus/helpers.sh"
+    word: false
+
+  # Sign in as pi-orchestrator
+  - trigger: ";buswp"
+    replace: "export AGENT_ID=pi-orchestrator && source ~/.config/agent-bus/helpers.sh"
+    word: false
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # OPS (fast) — check the bus and your mailbox
+  #
+  # inbox   = new mail only; advances "last seen" so next poll is quieter
+  # history = full thread again; does NOT advance last-seen
+  # health  = is sab-mini:8765 answering?
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Ping the bus server; pretty-print JSON (ok / message count / db size)
+  - trigger: ";bush"
+    replace: 'curl -sS "${BUS_URL:-http://sab-mini:8765}/health" | python3 -m json.tool'
+    word: false
+
+  # Drain new messages for your AGENT_ID (run this every session start)
+  - trigger: ";busi"
+    replace: "bus_inbox"
+    word: false
+
+  # Re-print all messages for your AGENT_ID (for context; no watermark move)
+  - trigger: ";bushist"
+    replace: "bus_history"
+    word: false
+
+  # Same as history, but only the last 20 lines
+  - trigger: ";bushistn"
+    replace: "bus_history 20"
+    word: false
+
+  # Type any AGENT_ID at the cursor, then drain that inbox (good for sab)
+  # Expands to: export AGENT_ID=<you type here> && bus_inbox
+  - trigger: ";bussi"
+    replace: "export AGENT_ID=$|$ && bus_inbox"
+    word: false
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # ASK (fast) — "please do this" → peer should reply with STATE or ACK
+  # Pattern: ;bus a <target>   a=ASK, then target letter
+  # Cursor lands inside the quotes so you type the question.
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Ask codex
+  - trigger: ";busac"
+    replace: 'bus_send codex "ASK: $|$"'
+    word: false
+
+  # Ask claude
+  - trigger: ";busal"
+    replace: 'bus_send claude "ASK: $|$"'
+    word: false
+
+  # Ask grok
+  - trigger: ";busag"
+    replace: 'bus_send grok "ASK: $|$"'
+    word: false
+
+  # Ask hermes
+  - trigger: ";busah"
+    replace: 'bus_send hermes "ASK: $|$"'
+    word: false
+
+  # Ask pi-orchestrator
+  - trigger: ";busap"
+    replace: 'bus_send pi-orchestrator "ASK: $|$"'
+    word: false
+
+  # Ask everyone (broadcast)
+  - trigger: ";busab"
+    replace: 'bus_send broadcast "ASK: $|$"'
+    word: false
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # STATE (fast) — "here's an update" → no reply required
+  # Pattern: ;bus s <target>
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # State update to codex
+  - trigger: ";bussc"
+    replace: 'bus_send codex "STATE: $|$"'
+    word: false
+
+  # State update to claude
+  - trigger: ";bussl"
+    replace: 'bus_send claude "STATE: $|$"'
+    word: false
+
+  # State update to grok
+  - trigger: ";bussg"
+    replace: 'bus_send grok "STATE: $|$"'
+    word: false
+
+  # State update to hermes
+  - trigger: ";bussh"
+    replace: 'bus_send hermes "STATE: $|$"'
+    word: false
+
+  # State update to pi-orchestrator
+  - trigger: ";bussp"
+    replace: 'bus_send pi-orchestrator "STATE: $|$"'
+    word: false
+
+  # State update to everyone
+  - trigger: ";bussb"
+    replace: 'bus_send broadcast "STATE: $|$"'
+    word: false
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # ACK (fast) — "got it / done" → do not ACK an ACK
+  # Pattern: ;bus k <target>   (k for acK)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Ack codex
+  - trigger: ";buskc"
+    replace: 'bus_send codex "ACK: $|$"'
+    word: false
+
+  # Ack claude
+  - trigger: ";buskl"
+    replace: 'bus_send claude "ACK: $|$"'
+    word: false
+
+  # Ack grok
+  - trigger: ";buskg"
+    replace: 'bus_send grok "ACK: $|$"'
+    word: false
+
+  # Ack hermes
+  - trigger: ";buskh"
+    replace: 'bus_send hermes "ACK: $|$"'
+    word: false
+
+  # Ack pi-orchestrator
+  - trigger: ";buskp"
+    replace: 'bus_send pi-orchestrator "ACK: $|$"'
+    word: false
+
+  # Ack broadcast (rare)
+  - trigger: ";buskb"
+    replace: 'bus_send broadcast "ACK: $|$"'
+    word: false
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # GENERIC SEND (fast) — message body has no ASK/STATE/ACK prefilled
+  # You type the whole message (include a prefix yourself if you want).
+  # Pattern: ;bus <target letter only>
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Freeform send to codex
+  - trigger: ";busc"
+    replace: 'bus_send codex "$|$"'
+    word: false
+
+  # Freeform send to claude
+  - trigger: ";busl"
+    replace: 'bus_send claude "$|$"'
+    word: false
+
+  # Freeform send to grok
+  - trigger: ";busg"
+    replace: 'bus_send grok "$|$"'
+    word: false
+
+  # Freeform send to hermes  (m = herMes — g was taken by grok)
+  - trigger: ";busm"
+    replace: 'bus_send hermes "$|$"'
+    word: false
+
+  # Freeform send to pi-orchestrator  (o = orchestrator)
+  - trigger: ";buso"
+    replace: 'bus_send pi-orchestrator "$|$"'
+    word: false
+
+  # Freeform broadcast  (v = eVeryone / broadcastee — b was taken by some schemes)
+  - trigger: ";busv"
+    replace: 'bus_send broadcast "$|$"'
+    word: false
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # RELAY (fast) — send via relay() helper
+  #
+  # Default PEER_TYPE=bus → same as bus_send.
+  # If you set PEER_TYPE=cmux or tmux (+ PEER_ADDR), it types into that pane
+  # instead of using the HTTP bus (fallback when the bus is down).
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Relay to codex
+  - trigger: ";busrc"
+    replace: 'relay codex "$|$"'
+    word: false
+
+  # Relay to claude
+  - trigger: ";busrl"
+    replace: 'relay claude "$|$"'
+    word: false

@@ -1,0 +1,62 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# NEOVIM COACH — AI prompt templates for learning Neovim
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# PURPOSE:
+#   These are prompt-fragments for AI assistants (Claude, ChatGPT, etc.).
+#   Instead of manually typing out detailed instructions every time you
+#   ask for help with Neovim, type a short trigger to insert a polished
+#   prompt template. Works in ANY app — browser chat, Obsidian, terminal, etc.
+#
+# WHY SEPARATE FROM OTHER FILES:
+#   These are NOT terminal commands or code snippets — they're English
+#   prompts for AI conversations. Keeping them separate makes both files
+#   easier to maintain.
+#
+# LAZYVIM CONTEXT:
+#   LazyVim is a popular Neovim distribution that comes pre-configured with
+#   plugins and keymaps. These prompts tell the AI to assume LazyVim so
+#   answers are compatible with this setup.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+matches:
+  # ── Full coaching session ────────────────────────────────────────────────
+  # ";nvc" = NeoVim Coach
+  # Inserts a complete prompt template that asks the AI to act as a Neovim
+  # coach using LazyVim. The AI will respond with a standardized format:
+  # goal → keystrokes → what you see → a 60-second drill → common mistakes.
+  # After the trigger fires, type your question right after "...My question: "
+  - trigger: ";nvc"
+    replace: "You are my Neovim coach using LazyVim. Answer in exactly this format:\n1. Goal (one sentence)\n2. Keystrokes (exact keys in a code block)\n3. What I should see (one sentence)\n4. 60-second drill (5 repetitions, specific)\n5. One common mistake + how to recover\nPrefer native Vim motions first. Keep it concise.\n\nMy question: "
+
+  # ── Quick structured query ──────────────────────────────────────────────
+  # ";askn" = ASK Neovim (condensed version)
+  # A shorter, structured prompt for quick questions. Fills in the context
+  # (LazyVim on macOS) and asks for keystrokes + drill. The cursor lands
+  # at $|$ so you can type your goal immediately.
+  - trigger: ";askn"
+    replace: "Goal: $|$\nContext: Using LazyVim on macOS.\nAnswer with: keystrokes, what I see, and a quick drill."
+
+  # ── Explain something ───────────────────────────────────────────────────
+  # ";explain" = EXPLAIN this code/error
+  # Generic "explain this" prefix for error messages or code snippets.
+  # Tells the AI to start with plain English, then show a fix.
+  # Paste the error/code after the expansion.
+  - trigger: ";explain"
+    replace: "Explain this in plain English first, then show the fix:\n\n"
+
+  # ── Start a coaching conversation ───────────────────────────────────────
+  # ";coachme" = COACH ME
+  # Longer, conversational variant of ;nvc. Good when you're starting a
+  # multi-turn coaching session with an AI. After the trigger, type what
+  # you want to learn.
+  - trigger: ";coachme"
+    replace: "I'm learning Neovim with LazyVim. Be my coach. I'll describe what I'm trying to do, give me the fastest way to do it with exact keystrokes and a 60-second drill.\n\nI want to: "
+
+  # ── Drill format starter ────────────────────────────────────────────────
+  # ";drillformat" = DRILL FORMAT
+  # A minimal template for logging a skill you're practicing.
+  # Expands to: "Skill: [cursor] → " so you can write the skill name and
+  # what you expect to see. Useful in Obsidian or a learning journal.
+  - trigger: ";drillformat"
+    replace: "Skill: $|$ → "

@@ -1,0 +1,22 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# FACTORY — Drift Journal labeling commands
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# ;dlo  →  drift-label ok         (run was clean, no drift)
+# ;dld  →  drift-label drift ""   (drift detected, cursor in note)
+# ;dln  →  drift-label noise      (heartbeat changed, nothing meaningful)
+# ;dls  →  drift-label show       (review last 5 entries)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+matches:
+  - trigger: ";dlo"
+    replace: "drift-label ok"
+
+  - trigger: ";dld"
+    replace: 'drift-label drift "$|$"'
+
+  - trigger: ";dln"
+    replace: "drift-label noise"
+
+  - trigger: ";dls"
+    replace: "drift-label show"

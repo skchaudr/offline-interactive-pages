@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # After Ghostty writes scrollback path to clipboard, run the external helper.
+  # This keeps the command out of the focused terminal/agent transcript.
+  - trigger: ";gsv"
+    label: "Ghostty scrollback to Neovim"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: shell
+        params:
+          cmd: "/Users/sab-mini/bin/scripts/ghostty-scrollback-nvim >/dev/null 2>&1 & printf ''"

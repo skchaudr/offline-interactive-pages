@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espanso Configuration & Expansion Interactive Reference Hub</title>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --accent-light: rgba(56, 189, 248, 0.1);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --border: #334155;
+      --radius: 8px;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg-primary: #f8fafc;
+        --bg-secondary: #ffffff;
+        --bg-tertiary: #f1f5f9;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #94a3b8;
+        --accent: #0284c7;
+        --accent-hover: #0369a1;
+        --accent-light: rgba(2, 132, 199, 0.08);
+        --success: #059669;
+        --warning: #d97706;
+        --danger: #dc2626;
+        --border: #e2e8f0;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .header-title h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-title p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .badge {
+      background-color: var(--accent-light);
+      color: var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+    }
+
+    nav.nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background-color: var(--bg-primary);
+      padding: 0.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      padding: 0.5rem 1rem;
+      border-radius: calc(var(--radius) - 2px);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-secondary);
+    }
+
+    .nav-tab.active {
+      color: var(--accent);
+      background-color: var(--bg-secondary);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      padding: 0 1.5rem;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: var(--accent-light);
+    }
+
+    code, pre {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    code {
+      background-color: var(--bg-tertiary);
+      color: var(--accent);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    .code-block {
+      position: relative;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    .code-block pre {
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .btn {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 0.2rem 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .btn-copy {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+    }
+
+    .chip {
+      display: inline-block;
+      background-color: var(--bg-tertiary);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      margin-right: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .search-bar:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-light);
+    }
+
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-tag {
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      border-radius: 9999px;
+      background-color: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .filter-tag.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .match-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      background-color: var(--bg-primary);
+      margin-bottom: 0.75rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .match-item:hover {
+      border-color: var(--accent);
+    }
+
+    .match-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .match-trigger {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .match-file {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .match-replace {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-secondary);
+      padding: 0.5rem;
+      border-radius: 4px;
+      max-height: 120px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .interactive-demo {
+      background-color: var(--bg-primary);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .diagram-box {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    .flow-step {
+      display: inline-block;
+      padding: 0.75rem 1.25rem;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      font-weight: 600;
+      margin: 0.5rem;
+    }
+
+    .flow-arrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .stats-badge {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-left: 0.5rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .quiz-btn {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .quiz-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .quiz-btn.correct {
+      background-color: rgba(52, 211, 153, 0.2);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .quiz-btn.incorrect {
+      background-color: rgba(248, 113, 113, 0.2);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="header-title">
+      <h1>⚡ Espanso Interactive Reference Hub <span class="badge">v2.x</span></h1>
+      <p>Condensed reference, per-project scoping, shell execution, options matrix & snippet inspector</p>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('overview')">Configuration Matrix</button>
+      <button class="nav-tab" onclick="switchTab('scoping')">Per-Project Scoping</button>
+      <button class="nav-tab" onclick="switchTab('shell')">Shell & Extensions</button>
+      <button class="nav-tab" onclick="switchTab('matches')">Match Inspector (811)</button>
+      <button class="nav-tab" onclick="switchTab('builder')">Config Builder & Drills</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: CONFIGURATION MATRIX -->
+  <section id="tab-overview" class="tab-content active">
+    <div class="card">
+      <div class="card-title">
+        <span>Global & Match Configuration Options</span>
+        <button class="btn btn-sm" onclick="copySnippet('global-config-example')">Copy default.yml Template</button>
+      </div>
+      <p class="card-desc">Espanso options defined in <code>$CONFIG/config/default.yml</code> or overridden in app/project configs and individual matches.</p>
+
+      <div class="code-block" id="global-config-example">
+        <button class="btn btn-sm btn-copy" onclick="copyCode(this)">Copy</button>
+        <pre><code># $CONFIG/config/default.yml - Core Global Settings
+auto_restart: true           # Auto restart daemon when config files change
+toggle_key: OFF              # Key to toggle Espanso on/off (e.g., RIGHT_CTRL, OFF)
+search_shortcut: "CTRL+SPACE" # Hotkey to trigger search bar UI
+search_trigger: ".search"    # Text trigger to open search bar (default: off)
+undo_backspace: true         # Pressing Backspace undoes expansion
+preserve_clipboard: true     # Preserve clipboard contents after clipboard expansions
+show_icon: true              # Show tray icon
+show_notifications: true     # Show notification popups
+backend: "auto"              # Engine backend: auto, Inject, Clipboard, Wayland, AppKit
+max_regex_buffer_size: 30    # Limit max regex buffer size for performance (v2.3+)
+word_separators: [" ", ",", ".", "!", "?", "\n"] # Word boundaries for 'word: true' matches</code></pre>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Option Key</th>
+            <th>Type / Default</th>
+            <th>Scope</th>
+            <th>Description & Usage Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>auto_restart</code></td>
+            <td><code>boolean</code> (true)</td>
+            <td>Global</td>
+            <td>Automatically reloads Espanso when <code>config/</code> or <code>match/</code> YAML files are edited.</td>
+          </tr>
+          <tr>
+            <td><code>toggle_key</code></td>
+            <td><code>string</code> (OFF)</td>
+            <td>Global / App</td>
+            <td>Hotkey to enable/disable Espanso (e.g. <code>RIGHT_CTRL</code>, <code>OFF</code>, <code>ALT</code>). Prevent accidental typing expand.</td>
+          </tr>
+          <tr>
+            <td><code>undo_backspace</code></td>
+            <td><code>boolean</code> (true)</td>
+            <td>Global / App</td>
+            <td>If true, pressing <code>Backspace</code> immediately after expansion restores original trigger text.</td>
+          </tr>
+          <tr>
+            <td><code>search_shortcut</code></td>
+            <td><code>string</code></td>
+            <td>Global</td>
+            <td>Global key combination to launch Espanso fuzzy search menu (e.g. <code>CTRL+SPACE</code>, <code>ALT+SPACE</code>).</td>
+          </tr>
+          <tr>
+            <td><code>search_trigger</code></td>
+            <td><code>string</code> (off)</td>
+            <td>Global</td>
+            <td>Text trigger string to open search bar (e.g. <code>.search</code>). Set to <code>off</code> to disable text trigger.</td>
+          </tr>
+          <tr>
+            <td><code>preserve_clipboard</code></td>
+            <td><code>boolean</code> (true)</td>
+            <td>Global / App</td>
+            <td>Restores user's previous clipboard after Espanso uses clipboard-injection mechanism for large texts.</td>
+          </tr>
+          <tr>
+            <td><code>backend</code></td>
+            <td><code>string</code> (auto)</td>
+            <td>Global / App</td>
+            <td>Injection backend: <code>Inject</code> (simulated typing), <code>Clipboard</code> (paste), <code>AppKit</code> (macOS), <code>Wayland</code> (Linux).</td>
+          </tr>
+          <tr>
+            <td><code>word</code></td>
+            <td><code>boolean</code> (false)</td>
+            <td>Match / Config</td>
+            <td>If true, trigger expands only when surrounded by word separators (prevents mid-word accidental expansions).</td>
+          </tr>
+          <tr>
+            <td><code>propagate_case</code></td>
+            <td><code>boolean</code> (false)</td>
+            <td>Match / Config</td>
+            <td>Matches case of trigger (e.g., <code>:date</code> -> <code>monday</code>, <code>:Date</code> -> <code>Monday</code>, <code>:DATE</code> -> <code>MONDAY</code>).</td>
+          </tr>
+          <tr>
+            <td><code>force_clipboard</code></td>
+            <td><code>boolean</code> (false)</td>
+            <td>Match / Config</td>
+            <td>Forces clipboard paste expansion instead of key emulation. Recommended for multi-line or large code blocks.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Match Structure & Combining Properties</div>
+      <p class="card-desc">Espanso matches support triggers, dynamic variables, multi-lines, and regex simultaneously.</p>
+
+      <div class="grid-2">
+        <div>
+          <h4>Example 1: Multi-trigger + Case Propagation</h4>
+          <div class="code-block">
+            <button class="btn btn-sm btn-copy" onclick="copyCode(this)">Copy</button>
+            <pre><code>- triggers: [":thanks", ":thx"]
+  replace: "Thank you so much for your assistance!"
+  propagate_case: true
+  word: true</code></pre>
+          </div>
+        </div>
+        <div>
+          <h4>Example 2: Regex + Form + Clipboard Fallback</h4>
+          <div class="code-block">
+            <button class="btn btn-sm btn-copy" onclick="copyCode(this)">Copy</button>
+            <pre><code>- regex: ":ticket-(?P&lt;num&gt;\d+)"
+  replace: "https://jira.company.com/browse/ENG-{{num}}"
+  force_clipboard: true</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PER-PROJECT & APP SCOPING -->
+  <section id="tab-scoping" class="tab-content">
+    <div class="card">
+      <div class="card-title">Per-Project & App-Specific Configuration Scoping</div>
+      <p class="card-desc">Master project-level and application-level expansion rules to isolate context (VS Code, Neovim, Slack, Terminal, etc.).</p>
+
+      <div class="diagram-box">
+        <span class="flow-step">1. default.yml (Global Base)</span>
+        <span class="flow-arrow">➔</span>
+        <span class="flow-step">2. App Config (filter_exec / filter_title)</span>
+        <span class="flow-arrow">➔</span>
+        <span class="flow-step">3. Match Loading (includes / extra_includes)</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3>1. Application Scoping Rules</h3>
+          <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:0.5rem;">
+            Create files in <code>$CONFIG/config/</code> (e.g., <code>vscode.yml</code>, <code>telegram.yml</code>) matching application filters.
+          </p>
+          <ul style="font-size:0.85rem; color:var(--text-secondary); margin-left:1.2rem; margin-bottom:1rem;">
+            <li><code>filter_exec</code>: Matches executable name (e.g. <code>code</code>, <code>Telegram</code>, <code>ghostty</code>, <code>nvim</code>).</li>
+            <li><code>filter_title</code>: Matches window title bar (e.g. <code>"Visual Studio Code"</code>, <code>"Google Chrome"</code>).</li>
+            <li><code>filter_class</code>: Matches window X11/Wayland class name (Linux).</li>
+            <li><code>enable: false</code>: Completely disables Espanso for the filtered application.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>2. Per-Project Match Inclusions</h3>
+          <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:0.5rem;">
+            Control which snippet files load in specific app contexts or working directories.
+          </p>
+          <ul style="font-size:0.85rem; color:var(--text-secondary); margin-left:1.2rem; margin-bottom:1rem;">
+            <li><code>extra_includes</code>: Appends match files to the standard global matches.</li>
+            <li><code>includes</code>: <strong>Overrides</strong> standard matches completely with explicit list!</li>
+            <li><code>extra_excludes</code>: Excludes specific match files from loading in this app.</li>
+            <li><code>use_standard_includes: false</code>: Ignores <code>match/default.yml</code> completely.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Practical Per-Project Expansion Examples</h3>
+      <div class="grid-2" style="margin-top:1rem;">
+        <div>
+          <h4>Scenario A: VS Code Project Snippets Only</h4>
+          <div class="code-block">
+            <button class="btn btn-sm btn-copy" onclick="copyCode(this)">Copy</button>
+            <pre><code># $CONFIG/config/vscode.yml
+filter_title: "Visual Studio Code"
+
+# Load global matches AND specialized code snippets
+extra_includes:
+  - "../match/devconfig.yml"
+  - "../match/ai-agents.yml"</code></pre>
+          </div>
+        </div>
+        <div>
+          <h4>Scenario B: Pure Isolated Terminal Workspace</h4>
+          <div class="code-block">
+            <button class="btn btn-sm btn-copy" onclick="copyCode(this)">Copy</button>
+            <pre><code># $CONFIG/config/ghostty.yml
+filter_exec: ghostty
+
+# Replace all standard matches with terminal-only triggers!
+includes:
+  - "../match/terminal-shortcuts.yml"
+  - "../match/nvim.yml"
+use_standard_includes: false</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Interactive Scoping Resolver Simulator</div>
+      <p class="card-desc">Select active context to test which rules and files resolve:</p>
+
+      <div class="interactive-demo">
+        <label style="font-size:0.85rem; font-weight:600; margin-right:0.5rem;">Active Application Window:</label>
+        <select id="scoping-app-select" class="search-bar" style="width:auto; display:inline-block;" onchange="updateScopingSim()">
+          <option value="default">Default / Any Application</option>
+          <option value="vscode">VS Code (filter_title: "Visual Studio Code")</option>
+          <option value="telegram">Telegram (filter_exec: "Telegram")</option>
+          <option value="terminal">Ghostty Terminal (filter_exec: "ghostty")</option>
+        </select>
+
+        <div id="scoping-result" style="margin-top:1rem; padding:1rem; background-color:var(--bg-secondary); border-radius:var(--radius); font-size:0.875rem;">
+          <!-- JS dynamic -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SHELL EXECUTION & EXTENSIONS -->
+  <section id="tab-shell" class="tab-content">
+    <div class="card">
+      <div class="card-title">Executing Shell Commands & Dynamic Extensions</div>
+      <p class="card-desc">Execute shell scripts, terminal binaries, dynamic dates, forms, and choices directly inside Espanso replacements.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3>Shell Extension Parameters</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Param</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>cmd</code></td>
+                <td><code>string</code></td>
+                <td>Command to execute. Standard output (stdout) is captured for replacement.</td>
+              </tr>
+              <tr>
+                <td><code>shell</code></td>
+                <td><code>string</code></td>
+                <td>Shell binary: <code>bash</code>, <code>zsh</code>, <code>cmd</code>, <code>powershell</code>, <code>wsl</code>.</td>
+              </tr>
+              <tr>
+                <td><code>trim</code></td>
+                <td><code>boolean</code> (true)</td>
+                <td>Automatically trim trailing newline/spaces from command output.</td>
+              </tr>
+              <tr>
+                <td><code>debug</code></td>
+                <td><code>boolean</code> (false)</td>
+                <td>If true, inserts stderr or execution failure details if command fails.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3>Other Dynamic Extension Types</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Example Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>date</code></td>
+                <td>Format strings (e.g. <code>"%Y-%m-%d %H:%M:%S"</code>). Offset delta supported.</td>
+              </tr>
+              <tr>
+                <td><code>clipboard</code></td>
+                <td>Inserts active system clipboard contents into variable.</td>
+              </tr>
+              <tr>
+                <td><code>choice</code></td>
+                <td>Presents interactive dropdown dialog picker of choices.</td>
+              </tr>
+              <tr>
+                <td><code>form</code></td>
+                <td>Presents GUI form fields with textboxes and checkboxes.</td>
+              </tr>
+              <tr>
+                <td><code>script</code></td>
+                <td>Executes external script file (e.g. Python, Node, Bash).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1.5rem; margin-bottom:0.5rem;">Robust Shell & Extension Showcase</h3>
+      <div class="grid-2">
+        <div>
+          <h4>1. Git Branch & Working Directory Auto-Insert</h4>
+          <div class="code-block">
+            <button class="btn btn-sm btn-copy" onclick="copyCode(this)">Copy</button>
+            <pre><code>- trigger: "'br"
+  replace: "Branch: {{branch}} ({{pwd}})"
+  vars:
+    - name: branch
+      type: shell
+      params:
+        cmd: "git branch --show-current 2>/dev/null || echo 'main'"
+    - name: pwd
+      type: shell
+      params:
+        cmd: "pwd"</code></pre>
+          </div>
+        </div>
+        <div>
+          <h4>2. WSL Cross-Platform Exec (Windows ➔ Linux)</h4>
+          <div class="code-block">
+            <button class="btn btn-sm btn-copy" onclick="copyCode(this)">Copy</button>
+            <pre><code>- trigger: ":ip"
+  replace: "Public IP: {{ip}}"
+  vars:
+    - name: ip
+      type: shell
+      params:
+        cmd: "curl -s 'https://api.ipify.org'"
+        shell: wsl
+        trim: true</code></pre>
+          </div>
+        </div>
+        <div>
+          <h4>3. Interactive Choice Selector</h4>
+          <div class="code-block">
+            <button class="btn btn-sm btn-copy" onclick="copyCode(this)">Copy</button>
+            <pre><code>- trigger: ":log"
+  replace: "[{{level}}] {{output}}"
+  vars:
+    - name: level
+      type: choice
+      params:
+        values:
+          - "INFO"
+          - "WARN"
+          - "ERROR"
+          - "DEBUG"
+    - name: output
+      type: form
+      params:
+        layout: "Message: [[msg]]"</code></pre>
+          </div>
+        </div>
+        <div>
+          <h4>4. Asynchronous Background Script Execution</h4>
+          <div class="code-block">
+            <button class="btn btn-sm btn-copy" onclick="copyCode(this)">Copy</button>
+            <pre><code>- trigger: ":scrollback"
+  replace: "{{out}}"
+  vars:
+    - name: out
+      type: shell
+      params:
+        cmd: "~/bin/ghostty-scrollback-nvim >/dev/null 2>&1 & printf ''"</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MATCH INSPECTOR -->
+  <section id="tab-matches" class="tab-content">
+    <div class="card">
+      <div class="card-title">
+        <span>Uploaded Match Snippet Inspector</span>
+        <span class="stats-badge" id="match-count-badge">Showing 811 triggers</span>
+      </div>
+      <p class="card-desc">Browse, search, and filter your actual Espanso match files from <code>pages/012-espanso-config-reference/sources/</code> (~800 snippets).</p>
+
+      <input type="text" id="match-search" class="search-bar" placeholder="Search by trigger (e.g. :outsh, 'br), file (nvim.yml), or label..." oninput="filterMatches()">
+
+      <div class="filter-tags" id="file-filter-tags">
+        <!-- JS dynamically fills file tags -->
+      </div>
+
+      <div id="matches-list-container">
+        <!-- JS renders match cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: BUILDER & DRILLS -->
+  <section id="tab-builder" class="tab-content">
+    <div class="card">
+      <div class="card-title">Interactive YAML Generator & Syntax Builder</div>
+      <p class="card-desc">Configure your snippet parameters to automatically construct valid Espanso v2 YAML snippet blocks.</p>
+
+      <div class="grid-2">
+        <div>
+          <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:0.25rem;">Trigger Type:</label>
+          <select id="builder-type" class="search-bar" onchange="generateBuilderYaml()">
+            <option value="simple">Simple Text Replacement</option>
+            <option value="triggers">Multiple Triggers Array</option>
+            <option value="regex">Regex Match with Named Groups</option>
+            <option value="shell">Shell Command Extension</option>
+            <option value="choice">Interactive Choice Dropdown</option>
+          </select>
+
+          <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:0.25rem;">Trigger String / Regex:</label>
+          <input type="text" id="builder-trigger" class="search-bar" value=":hello" oninput="generateBuilderYaml()">
+
+          <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:0.25rem;">Replacement Text:</label>
+          <textarea id="builder-replace" class="search-bar" style="height:80px; font-family:var(--font-mono);" oninput="generateBuilderYaml()">Hello, world! Today is {{mydate}}.</textarea>
+
+          <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
+            <label style="font-size:0.85rem;"><input type="checkbox" id="builder-word" onchange="generateBuilderYaml()"> <code>word: true</code></label>
+            <label style="font-size:0.85rem;"><input type="checkbox" id="builder-case" onchange="generateBuilderYaml()" checked> <code>propagate_case: true</code></label>
+            <label style="font-size:0.85rem;"><input type="checkbox" id="builder-clipboard" onchange="generateBuilderYaml()"> <code>force_clipboard: true</code></label>
+          </div>
+        </div>
+
+        <div>
+          <div class="card-title">Generated Espanso YAML</div>
+          <div class="code-block" style="height:240px; overflow-y:auto;">
+            <button class="btn btn-sm btn-copy" onclick="copyCode(this)">Copy</button>
+            <pre><code id="builder-output"># Resulting YAML will appear here</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Espanso Knowledge Verification Drills</div>
+      <p class="card-desc">Test your understanding of per-project scoping, shell commands, and options.</p>
+
+      <div id="quiz-container">
+        <!-- JS rendered quiz -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Embedded User Matches Data
+  const MATCHES_DATA = [{"file": "Obsidian-flashcards-2.yml", "trigger": ";flc", "label": "", "replace": "\"#flashcards/$|$\"", "has_vars": false}, {"file": "Obsidian-flashcards-2.yml", "trigger": ";flb", "label": "", "replace": "\"\\n?\\n$|$\"", "has_vars": false}, {"file": "Obsidian-flashcards-2.yml", "trigger": ";flr", "label": "", "replace": "\"\\n??\\n$|$\"", "has_vars": false}, {"file": "Obsidian-flashcards-2.yml", "trigger": ";fli", "label": "", "replace": "\"::$|$\"", "has_vars": false}, {"file": "Obsidian-flashcards-2.yml", "trigger": ";fln", "label": "", "replace": "\":::$|$\"", "has_vars": false}, {"file": "Obsidian-flashcards-2.yml", "trigger": ";flz", "label": "", "replace": "\"==$|$==\"", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";acc", "label": "", "replace": "'agent-call'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";acr", "label": "", "replace": "'agent-runs'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";;ai", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "ai-agents.yml", "trigger": ";pi", "label": "", "replace": "'pibg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";pip", "label": "", "replace": "'| pibg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";pic", "label": "", "replace": "'pbpaste | pibg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";pif", "label": "", "replace": "'pir \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";pifp", "label": "", "replace": "'| pir \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";pifc", "label": "", "replace": "'pbpaste | pir \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdx", "label": "", "replace": "'cdxbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxp", "label": "", "replace": "'| cdxbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxc", "label": "", "replace": "'pbpaste | cdxbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxs", "label": "", "replace": "'cdxsbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxsp", "label": "", "replace": "'| cdxsbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxsc", "label": "", "replace": "'pbpaste | cdxsbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxt", "label": "", "replace": "'cdxtbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxtp", "label": "", "replace": "'| cdxtbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxtc", "label": "", "replace": "'pbpaste | cdxtbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxl", "label": "", "replace": "'cdxlbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxlp", "label": "", "replace": "'| cdxlbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxlc", "label": "", "replace": "'pbpaste | cdxlbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxf", "label": "", "replace": "'cdx \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxfp", "label": "", "replace": "'| cdx \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxfc", "label": "", "replace": "'pbpaste | cdx \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxfs", "label": "", "replace": "'cdxs \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxft", "label": "", "replace": "'cdxt \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cdxfl", "label": "", "replace": "'cdxl \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grk", "label": "", "replace": "'grkbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkp", "label": "", "replace": "'| grkbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkc", "label": "", "replace": "'pbpaste | grkbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkf", "label": "", "replace": "'grk \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkfp", "label": "", "replace": "'| grk \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkfc", "label": "", "replace": "'pbpaste | grk \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkr", "label": "", "replace": "'grok -p \"$|$\" --model grok-composer-2.5-fast --max-turns 2 --no-subagents --no-plan'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkrp", "label": "", "replace": "'| grok -p \"$|$\" --model grok-composer-2.5-fast --max-turns 2 --no-subagents --no-plan'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkrc", "label": "", "replace": "'pbpaste | grok -p \"$|$\" --model grok-composer-2.5-fast --max-turns 2 --no-subagents --no-plan'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkra", "label": "", "replace": "'grok -p \"$|$\" --model grok-composer-2.5-fast --max-turns 2 --no-plan'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkrap", "label": "", "replace": "'| grok -p \"$|$\" --model grok-composer-2.5-fast --max-turns 2 --no-plan'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";grkrac", "label": "", "replace": "'pbpaste | grok -p \"$|$\" --model grok-composer-2.5-fast --max-turns 2 --no-plan'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";cla", "label": "", "replace": "'cldbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";clap", "label": "", "replace": "'| cldbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";clac", "label": "", "replace": "'pbpaste | cldbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";claf", "label": "", "replace": "'cld \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";clafp", "label": "", "replace": "'| cld \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";clafc", "label": "", "replace": "'pbpaste | cld \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";agy", "label": "", "replace": "'agybg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";agyp", "label": "", "replace": "'| agybg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";agyc", "label": "", "replace": "'pbpaste | agybg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";agyf", "label": "", "replace": "'agyr \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";agyfp", "label": "", "replace": "'| agyr \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";agyfc", "label": "", "replace": "'pbpaste | agyr \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";hrm", "label": "", "replace": "'hrmbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";hrmp", "label": "", "replace": "'| hrmbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";hrmc", "label": "", "replace": "'pbpaste | hrmbg \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";hrmf", "label": "", "replace": "'hrm \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";hrmfp", "label": "", "replace": "'| hrm \"$|$\"'", "has_vars": false}, {"file": "ai-agents.yml", "trigger": ";hrmfc", "label": "", "replace": "'pbpaste | hrm \"$|$\"'", "has_vars": false}, {"file": "base.yml", "trigger": ":date", "label": "", "replace": "\"{{mydate}}\"", "has_vars": true}, {"file": "base.yml", "trigger": ":outsh", "label": "", "replace": "\"{{output}}\"", "has_vars": true}, {"file": "base.yml", "trigger": ";epb", "label": "", "replace": "'echo \"$|$\" | pbcopy'", "has_vars": false}, {"file": "base.yml", "trigger": ";smtr", "label": "", "replace": "\"summarize the transcript\"", "has_vars": false}, {"file": "base.yml", "trigger": ";wmt", "label": "", "replace": "\"walk me through the needed commands\"", "has_vars": false}, {"file": "claude-usage.yml", "trigger": ";;cc", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "claude-usage.yml", "trigger": ";ccu", "label": "", "replace": "\"cc-usage\"", "has_vars": false}, {"file": "claude-usage.yml", "trigger": ";ccuw", "label": "", "replace": "\"cc-usage --weekly\"", "has_vars": false}, {"file": "claude-usage.yml", "trigger": ";ccuj", "label": "", "replace": "\"cc-usage --json | jq\"", "has_vars": false}, {"file": "claude-usage.yml", "trigger": ";ccun", "label": "", "replace": "\"cc-usage --notify\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; nvl", "label": "", "replace": "\"nvim ~/.config/nvim/init.lua\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; nvp", "label": "", "replace": "\"nvim ~/.config/nvim/lua/plugins/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; nvfp", "label": "", "replace": "\"nvim ~/.config/nvim/lua/plugins/$|$.lua\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; lazy", "label": "", "replace": "\"~/.local/share/nvim/lazy/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";lazyl", "label": "", "replace": "\"nvim ~/.local/state/nvim/lazy/log\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";nvlsp", "label": "", "replace": "\"nvim ~/.local/state/nvim/lsp.log\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";nso", "label": "", "replace": "\":source %\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; nvk", "label": "", "replace": "'vim.keymap.set(\"$|$\", \"\", \"\", { desc = \"\" })'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";nvplug", "label": "", "replace": "\"return {\\n  \\\"$|$\\\",\\n  config = function()\\n    require(\\\"\\\").setup({})\\n  end,\\n}\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";autocommand", "label": "", "replace": "\"vim.api.nvim_create_autocmd(\\\"$|$\\\", {\\n  pattern = \\\"*\\\",\\n  callback = function()\\n    \\n  end,\\n})\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";option", "label": "", "replace": "\"vim.opt.$|$ = \"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";nvset", "label": "", "replace": "'vim.api.nvim_set_hl(0, \"$|$\", {})'", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; zsh", "label": "", "replace": "\"nvim ~/.dotfiles/zsh/modules/\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; zenv", "label": "", "replace": "\"nvim ~/.zshenv\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; sz", "label": "", "replace": "\"source ~/local/.zshrc\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; al", "label": "", "replace": "'alias $|$=\"\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; exp", "label": "", "replace": "\"export $|$=\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; xpath", "label": "", "replace": "'export PATH=\"$|$:$PATH\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": "; fn", "label": "", "replace": "\"$|$() {\\n  \\n}\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";ghc", "label": "", "replace": "\"nvim ~/.config/ghostty/config\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";gtheme", "label": "", "replace": "\"ghostty +list-themes\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";gfont", "label": "", "replace": "\"font-family = $|$\\nfont-size = \"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";gitconf", "label": "", "replace": "\"nvim ~/.gitconfig\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";mkrep", "label": "", "replace": "'~/bin/mkrepo-gh.sh  \"$|$\"  \" \" \"private\" '", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";101", "label": "", "replace": "'git add . && git commit -m \"$|$\" && git push'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";102", "label": "", "replace": "'git commit -m \"$|$\" && git push'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";103", "label": "", "replace": "", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";201", "label": "", "replace": "'gacp \"$|$\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";202", "label": "", "replace": "'gacps \"$|$\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";203", "label": "", "replace": "", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";gig", "label": "", "replace": "'echo \"$|$\" >> .gitignore'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";ga", "label": "", "replace": "\"git add $|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";gc", "label": "", "replace": "'git commit -m \"$|$\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";gp", "label": "", "replace": "\"git push\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";gl", "label": "", "replace": "\"git log --oneline --graph --decorate -n 10\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";gco", "label": "", "replace": "\"git checkout $|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";gb", "label": "", "replace": "\"git branch\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";ghv", "label": "", "replace": "\"gh repo view --web\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";ghpr", "label": "", "replace": "\"gh pr list\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";cdz", "label": "", "replace": "\"cd ~/.dotfiles/zsh/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";cdt", "label": "", "replace": "\"cd ~/.dotfiles/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";cnf", "label": "", "replace": "\"cd ~/.config/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";cnv", "label": "", "replace": "\"cd ~/.config/nvim/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";cnh", "label": "", "replace": "\"cd ~/.config/herdr/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";cna", "label": "", "replace": "\"cd ~/.config/agent-bus/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";con", "label": "", "replace": "\"~/.config/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";xdg", "label": "", "replace": "\"~/.local/share/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";lbin", "label": "", "replace": "\"~/.local/bin/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";bin", "label": "", "replace": "\"cd ~/bin/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";bscr", "label": "", "replace": "\"cd ~/bin/scripts/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";cnz", "label": "", "replace": "\"cd ~/.config/zed/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";cno", "label": "", "replace": "\"cd ~/Obsidian/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obcs", "label": "", "replace": "\"obsidian-cli search\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obcn", "label": "", "replace": "\"obsidian-cli create --open\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obcd", "label": "", "replace": "\"obsidian-cli daily\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obcl", "label": "", "replace": "\"obsidian-cli list $|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obnn", "label": "", "replace": "'obsidian-cli create -c \"$|$\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obap", "label": "", "replace": "'obsidian-cli create -a -c \"$|$\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obnf", "label": "", "replace": "'touch \"/Users/saboor/Obsidian/SoloDeveloper/$|$.md\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obaf", "label": "", "replace": "'printf \"%s\\n\" \"$|$\" >> \"/Users/saboor/Obsidian/SoloDeveloper/<NOTE>.md\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obof", "label": "", "replace": "'nvim \"/Users/saboor/Obsidian/SoloDeveloper/$|$.md\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obus", "label": "", "replace": "'open \"obsidian://search?vault=SoloDeveloper&query=$|$\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obun", "label": "", "replace": "'open \"obsidian://new?vault=SoloDeveloper&name=$|$\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obud", "label": "", "replace": "'open \"obsidian://daily?vault=SoloDeveloper\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obua", "label": "", "replace": "'open \"obsidian://advanced-uri?vault=SoloDeveloper&commandid=$|$\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obvs", "label": "", "replace": "\":ObsidianSearch $|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obvn", "label": "", "replace": "\":ObsidianNew $|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obvd", "label": "", "replace": "\":ObsidianToday<cr>\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";obv", "label": "", "replace": "\":Obsidian $|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";ob c s", "label": "", "replace": "\"obsidian-cli search\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";ob u d", "label": "", "replace": "'open \"obsidian://daily?vault=SoloDeveloper\"'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";ob v n", "label": "", "replace": "\":ObsidianNew $|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";nv i", "label": "", "replace": "\"nvim ~/.config/nvim/init.lua\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";nv p", "label": "", "replace": "\"nvim ~/.config/nvim/lua/plugins/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";nv l", "label": "", "replace": "\"nvim ~/.local/share/nvim/lazy/$|$\"", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";apsa", "label": "", "replace": "'Shorter answer'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";apnv", "label": "", "replace": "'No vibes, just facts, retry'", "has_vars": false}, {"file": "devconfig.yml", "trigger": ";;nvm", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "devconfig.yml", "trigger": ";;obs", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "devconfig.yml", "trigger": ";obs", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "devjournal-palettes.yml", "trigger": ";;devj", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "devjournal-palettes.yml", "trigger": ";;rdj", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "factory.yml", "trigger": ";dlo", "label": "", "replace": "\"drift-label ok\"", "has_vars": false}, {"file": "factory.yml", "trigger": ";dld", "label": "", "replace": "'drift-label drift \"$|$\"'", "has_vars": false}, {"file": "factory.yml", "trigger": ";dln", "label": "", "replace": "\"drift-label noise\"", "has_vars": false}, {"file": "factory.yml", "trigger": ";dls", "label": "", "replace": "\"drift-label show\"", "has_vars": false}, {"file": "ghostty-scrollback.yml", "trigger": ";gsv", "label": "Ghostty scrollback to Neovim", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "graphify.yml", "trigger": ";grpe", "label": "", "replace": "\"graphify extract .\"", "has_vars": false}, {"file": "graphify.yml", "trigger": ";grp e", "label": "", "replace": "\"graphify extract $|$\"", "has_vars": false}, {"file": "graphify.yml", "trigger": ";grpec", "label": "", "replace": "\"graphify extract . --cargo --no-viz\"", "has_vars": false}, {"file": "graphify.yml", "trigger": ";grec", "label": "", "replace": "\"graphify extract $|$ --cargo --no-viz\"", "has_vars": false}, {"file": "graphify.yml", "trigger": ";grpu", "label": "", "replace": "\"graphify update .\"", "has_vars": false}, {"file": "graphify.yml", "trigger": ";grp u", "label": "", "replace": "\"graphify update $|$\"", "has_vars": false}, {"file": "graphify.yml", "trigger": ";grp q", "label": "", "replace": "'graphify query \"$|$\"'", "has_vars": false}, {"file": "graphify.yml", "trigger": ";grpp", "label": "", "replace": "'graphify path \"$|$\" \"\"'", "has_vars": false}, {"file": "graphify.yml", "trigger": ";grp x", "label": "", "replace": "'graphify explain \"$|$\"'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jh", "label": "", "replace": "'jules-hub'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jc", "label": "", "replace": "'jules-call'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jcp", "label": "", "replace": "'| jules-call'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jcc", "label": "", "replace": "'pbpaste | jules-call'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jr", "label": "", "replace": "'jules-runs'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";js", "label": "", "replace": "'jules-status'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jsb", "label": "", "replace": "'jules-status --budget'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jsa", "label": "", "replace": "'jules-status --awaiting'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jp s", "label": "", "replace": "'jules-pulse status'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jp h", "label": "", "replace": "'jules-pulse hot'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jp w", "label": "", "replace": "'jules-pulse watch'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jp i", "label": "", "replace": "'jules-pulse idle'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jp b", "label": "", "replace": "'jules-pulse 2 for 60'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jp n", "label": "", "replace": "'jules-pulse now'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jp o", "label": "", "replace": "'jules-pulse off'", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";;j", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "jules-briefs.yml", "trigger": ";jbs", "label": "", "replace": "", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jbp", "label": "", "replace": "", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jbu", "label": "", "replace": "", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jbt", "label": "", "replace": "", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jbb", "label": "", "replace": "", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jbf", "label": "", "replace": "", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jbv", "label": "", "replace": "", "has_vars": false}, {"file": "jules-briefs.yml", "trigger": ";jbx", "label": "", "replace": "      ## Stop condition\n      If this task requires a decision I have not specified above, stop and\n      open an issue describing the decision and your recommended option.\n      Do not guess \u2014 a wrong guess costs another task to undo.", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-menu", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "multi-agent.yaml", "trigger": ";bus-menu-full", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "multi-agent.yaml", "trigger": ";bus-list", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "multi-agent.yaml", "trigger": ";bus-wire", "label": "", "replace": "\"source ~/.config/agent-bus/helpers.sh\"", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-wire-claude", "label": "", "replace": "\"export AGENT_ID=claude && source ~/.config/agent-bus/helpers.sh\"", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-wire-codex", "label": "", "replace": "\"export AGENT_ID=codex && source ~/.config/agent-bus/helpers.sh\"", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-wire-grok", "label": "", "replace": "\"export AGENT_ID=grok && source ~/.config/agent-bus/helpers.sh\"", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-wire-hermes", "label": "", "replace": "\"export AGENT_ID=hermes && source ~/.config/agent-bus/helpers.sh\"", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-wire-pi", "label": "", "replace": "\"export AGENT_ID=pi-orchestrator && source ~/.config/agent-bus/helpers.sh\"", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-health", "label": "", "replace": "'curl -sS \"${BUS_URL:-http://sab-mini:8765}/health\" | python3 -m json.tool'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-inbox", "label": "", "replace": "\"bus_inbox\"", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-history", "label": "", "replace": "\"bus_history\"", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-history-20", "label": "", "replace": "\"bus_history 20\"", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-session-start", "label": "", "replace": "\"export AGENT_ID=$|$ && bus_inbox\"", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ask-codex", "label": "", "replace": "'bus_send codex \"ASK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ask-claude", "label": "", "replace": "'bus_send claude \"ASK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ask-grok", "label": "", "replace": "'bus_send grok \"ASK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ask-hermes", "label": "", "replace": "'bus_send hermes \"ASK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ask-pi", "label": "", "replace": "'bus_send pi-orchestrator \"ASK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ask-broadcast", "label": "", "replace": "'bus_send broadcast \"ASK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-state-codex", "label": "", "replace": "'bus_send codex \"STATE: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-state-claude", "label": "", "replace": "'bus_send claude \"STATE: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-state-grok", "label": "", "replace": "'bus_send grok \"STATE: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-state-hermes", "label": "", "replace": "'bus_send hermes \"STATE: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-state-pi", "label": "", "replace": "'bus_send pi-orchestrator \"STATE: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-state-broadcast", "label": "", "replace": "'bus_send broadcast \"STATE: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ack-codex", "label": "", "replace": "'bus_send codex \"ACK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ack-claude", "label": "", "replace": "'bus_send claude \"ACK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ack-grok", "label": "", "replace": "'bus_send grok \"ACK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ack-hermes", "label": "", "replace": "'bus_send hermes \"ACK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ack-pi", "label": "", "replace": "'bus_send pi-orchestrator \"ACK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-ack-broadcast", "label": "", "replace": "'bus_send broadcast \"ACK: $|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-send-codex", "label": "", "replace": "'bus_send codex \"$|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-send-claude", "label": "", "replace": "'bus_send claude \"$|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-send-grok", "label": "", "replace": "'bus_send grok \"$|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-send-hermes", "label": "", "replace": "'bus_send hermes \"$|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-send-pi", "label": "", "replace": "'bus_send pi-orchestrator \"$|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-send-broadcast", "label": "", "replace": "'bus_send broadcast \"$|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-relay-codex", "label": "", "replace": "'relay codex \"$|$\"'", "has_vars": false}, {"file": "multi-agent.yaml", "trigger": ";bus-relay-claude", "label": "", "replace": "'relay claude \"$|$\"'", "has_vars": false}, {"file": "neovim-coach.yml", "trigger": ";nvc", "label": "", "replace": "\"You are my Neovim coach using LazyVim. Answer in exactly this format:\\n1. Goal (one sentence)\\n2. Keystrokes (exact keys in a code block)\\n3. What I should see (one sentence)\\n4. 60-second drill (5 repetitions, specific)\\n5. One common mistake + how to recover\\nPrefer native Vim motions first. Keep", "has_vars": false}, {"file": "neovim-coach.yml", "trigger": ";askn", "label": "", "replace": "\"Goal: $|$\\nContext: Using LazyVim on macOS.\\nAnswer with: keystrokes, what I see, and a quick drill.\"", "has_vars": false}, {"file": "neovim-coach.yml", "trigger": ";explain", "label": "", "replace": "\"Explain this in plain English first, then show the fix:\\n\\n\"", "has_vars": false}, {"file": "neovim-coach.yml", "trigger": ";coachme", "label": "", "replace": "\"I'm learning Neovim with LazyVim. Be my coach. I'll describe what I'm trying to do, give me the fastest way to do it with exact keystrokes and a 60-second drill.\\n\\nI want to: \"", "has_vars": false}, {"file": "neovim-coach.yml", "trigger": ";drillformat", "label": "", "replace": "\"Skill: $|$ \u2192 \"", "has_vars": false}, {"file": "notebooklm.yml", "trigger": ";nbqao", "label": "", "replace": "'nlm notebook query agent-orch \"$|$\"'", "has_vars": false}, {"file": "nvim.yml", "trigger": ";", "label": "[stage1] enter command-line mode", "replace": "\":\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "wrt", "label": "[core] write \u2014 save buffer", "replace": "\"write\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "qut", "label": "[core] q \u2014 quit window", "replace": "\"q\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "so", "label": "[core] source % \u2014 reload current file", "replace": "\"source %\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "soc", "label": "[core] source $MYVIMRC \u2014 reload main configuration", "replace": "\"source $MYVIMRC\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nohl", "label": "[core] nohlsearch \u2014 clear search highlight", "replace": "\"nohlsearch\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "wral", "label": "[core] wa \u2014 save all windows", "replace": "\"wa\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "xit", "label": "[core] x \u2014 write and quit if changed", "replace": "\"xit\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "edt", "label": "[core] edit \u2014 open/reload a file", "replace": "\"edit $|$\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lsb", "label": "[buf] ls \u2014 list all buffers", "replace": "\"ls\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "bd", "label": "[buf] bdelete \u2014 close buffer", "replace": "\"bdelete\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "bufn", "label": "[buf] bnext \u2014 next buffer", "replace": "\"bnext\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "bufp", "label": "[buf] bprevious \u2014 previous buffer", "replace": "\"bprevious\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "co", "label": "[quickfix] copen \u2014 open quickfix window", "replace": "\"copen\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "cc", "label": "[quickfix] cclose \u2014 close quickfix window", "replace": "\"cclose\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "cn", "label": "[quickfix] cnext \u2014 jump to next error/match", "replace": "\"cnext\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "cp", "label": "[quickfix] cprev \u2014 jump to previous error/match", "replace": "\"cprev\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "msgs", "label": "[inspect] messages \u2014 recent messages/errors/warnings", "replace": "\"messages\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "maps", "label": "[inspect] map \u2014 inspect mappings", "replace": "\"map \"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nmaps", "label": "[inspect] nmap \u2014 inspect normal-mode mappings", "replace": "\"nmap \"", "has_vars": false}, {"file": "nvim.yml", "trigger": "se", "label": "[inspect] set \u2014 inspect or set an option", "replace": "\"set \"", "has_vars": false}, {"file": "nvim.yml", "trigger": "reg", "label": "[inspect] registers", "replace": "\"registers\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "map", "label": "[inspect] verbose map \u2014 check mapping source", "replace": "\"verbose map \"", "has_vars": false}, {"file": "nvim.yml", "trigger": "ins", "label": "[inspect] Inspect Highlight group", "replace": "\"Inspect\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "vmaps", "label": "[inspect] vmap \u2014 visual-mode mappings", "replace": "\"vmap \"", "has_vars": false}, {"file": "nvim.yml", "trigger": "imaps", "label": "[inspect] imap \u2014 insert-mode mappings", "replace": "\"imap \"", "has_vars": false}, {"file": "nvim.yml", "trigger": "mrks", "label": "[inspect] marks \u2014 show all position bookmarks", "replace": "\"marks\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "jmps", "label": "[inspect] jumps \u2014 show jump list (navigation history)", "replace": "\"jumps\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "chgs", "label": "[inspect] changes \u2014 recent buffer edits", "replace": "\"changes\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "hlg", "label": "[inspect] highlight \u2014 inspect group (type name, e.g. Normal)", "replace": "\"highlight \"", "has_vars": false}, {"file": "nvim.yml", "trigger": "autocmd", "label": "[inspect] autocmd", "replace": "\"autocmd \"", "has_vars": false}, {"file": "nvim.yml", "trigger": "n", "label": "[noice] Noice main menu", "replace": "\"Noice\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nd", "label": "[noice] NoiceDismiss \u2014 dismiss all notifications", "replace": "\"NoiceDismiss\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nh", "label": "[noice] NoiceHistory \u2014 split view of message history", "replace": "\"NoiceHistory\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nn", "label": "[noice] NoiceLast \u2014 popup with most recent message", "replace": "\"NoiceLast\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nf", "label": "[noice] NoiceFzf \u2014 fzf picker for message history", "replace": "\"NoiceFzf\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nt", "label": "[noice] NoiceTelescope \u2014 Telescope picker for history", "replace": "\"NoiceTelescope\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nx", "label": "[noice] NoiceDisable \u2014 disable Noice entirely", "replace": "\"NoiceDisable\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "ns", "label": "[noice] NoiceStats \u2014 internal statistics", "replace": "\"NoiceStats\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "np", "label": "[noice] NoicePick \u2014 auto-detect picker", "replace": "\"NoicePick\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nr", "label": "[noice] NoiceRoutes \u2014 dump routes config", "replace": "\"NoiceRoutes\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nc", "label": "[noice] NoiceConfig \u2014 dump full config", "replace": "\"NoiceConfig\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nv", "label": "[noice] NoiceViewstats \u2014 per-view stats", "replace": "\"NoiceViewstats\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "na", "label": "[noice] NoiceAll \u2014 split view of all messages", "replace": "\"NoiceAll\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "nx", "label": "[noice] NoiceErrors \u2014 popup with errors only", "replace": "\"NoiceErrors\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "obss", "label": "[obs] search vault \u2014 plugins/obsidian.lua", "replace": "\"Obsidian search $|$\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "obsb", "label": "[obs] backlinks for current note \u2014 plugins/obsidian.lua", "replace": "\"Obsidian backlinks\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "obsd", "label": "[obs] today's daily note \u2014 plugins/obsidian.lua", "replace": "\"Obsidian today\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "obsy", "label": "[obs] yesterday's note \u2014 plugins/obsidian.lua", "replace": "\"Obsidian yesterday\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "obsq", "label": "[obs] quick switcher \u2014 plugins/obsidian.lua", "replace": "\"Obsidian quick_switch\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "obsm", "label": "[obs] main menu \u2014 plugins/obsidian.lua", "replace": "\"Obsidian\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "obst", "label": "[obs] insert template \u2014 plugins/obsidian.lua", "replace": "\"Obsidian template\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "obsl", "label": "[obs] forward links \u2014 plugins/obsidian.lua", "replace": "\"Obsidian links\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "obsw", "label": "[obs] switch workspace \u2014 plugins/obsidian.lua", "replace": "\"Obsidian workspace $|$\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "obsc", "label": "[obs] check vault integrity \u2014 plugins/obsidian.lua", "replace": "\"Obsidian check\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "gitn", "label": "[git] open Neogit \u2014 plugins/git.lua", "replace": "\"Neogit\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "gh", "label": "[git] current file history \u2014 plugins/git.lua", "replace": "\"DiffviewFileHistory %\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "gd", "label": "[git] Diffview open", "replace": "\"DiffviewOpen\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "tsr", "label": "[theme] list all themes in roster \u2014 themes.lua", "replace": "\"Theme list\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "ts", "label": "[theme] pick from roster", "replace": "\"Theme pick\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "tc", "label": "[theme] cycle to next", "replace": "\"Theme cycle\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "bt", "label": "[glass] glass/solid toggle \u2014 config/glass.lua", "replace": "\"Background toggle\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "bg", "label": "[glass] glass mode", "replace": "\"Background glass\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "bgs", "label": "[glass] solid mode", "replace": "\"Background solid\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "mt", "label": "[mdl] toggle auto-lint \u2014 markdown_lint.lua", "replace": "\"MarkdownLintToggle\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "mdlm", "label": "[mdl] toggle inline diagnostic text", "replace": "\"MarkdownLintMessages\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "mr", "label": "[mdl] run lint", "replace": "\"MarkdownLint\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "mdlc", "label": "[mdl] clear diagnostics", "replace": "\"MarkdownLintClear\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "term", "label": "[wf] open terminal in current window", "replace": "\"terminal\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "vs", "label": "[wf] vertical split", "replace": "\"vsplit\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "sp", "label": "[wf] horizontal split", "replace": "\"split\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lspl", "label": "[lsp] open LSP log buffer", "replace": "\"LspLog\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "he", "label": "[lsp] checkhealth", "replace": "\"checkhealth\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lspi", "label": "[lsp] server info", "replace": "\"LspInfo\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lspr", "label": "[lsp] restart server", "replace": "\"LspRestart\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "chkl", "label": "[lsp] check LSP servers", "replace": "\"checkhealth lsp\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lse", "label": "[lsp] enable (then lua_ls / marksman / copilot)", "replace": "\"lsp enable \"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lsd", "label": "[lsp] disable", "replace": "\"lsp disable \"", "has_vars": false}, {"file": "nvim.yml", "trigger": "spt", "label": "[opt] toggle spell", "replace": "\"set spell!\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "wrp", "label": "[opt] toggle wrap", "replace": "\"set wrap!\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "ctx", "label": "[nvim] ContextSurface", "replace": "\"ContextSurface\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lz", "label": "[nvim] open Lazy plugin manager", "replace": "\"Lazy\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lzs", "label": "", "replace": "\"Lazy sync\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lzh", "label": "[nvim] Lazy health check", "replace": "\"LazyHealth\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lzr", "label": "[nvim] Lazy config root directory", "replace": "\"LazyRoot\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "lzx", "label": "[nvim] Lazy extras toggle", "replace": "\"LazyExtras\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "pc", "label": "[nvim] clean clipboard", "replace": "\"PasteClean\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";flj", "label": "[flash] jump mode \u2014 plugins/flash.lua", "replace": "\"lua require('flash').jump()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";flt", "label": "[flash] treesitter selection \u2014 plugins/flash.lua", "replace": "\"lua require('flash').treesitter()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";snd", "label": "[snacks] dashboard pick \u2014 plugins/dashboard.lua", "replace": "\"lua Snacks.dashboard.pick('$|$')\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";snf", "label": "[snacks] find files", "replace": "\"lua Snacks.dashboard.pick('files')\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";sng", "label": "[snacks] live grep", "replace": "\"lua Snacks.dashboard.pick('live_grep')\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";snr", "label": "[snacks] recent files", "replace": "\"lua Snacks.dashboard.pick('oldfiles')\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";snc", "label": "[snacks] config files", "replace": "\"lua Snacks.dashboard.pick('files', { cwd = vim.fn.stdpath('config') })\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";spf", "label": "[picker] find files", "replace": "\"lua Snacks.picker.files()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";spg", "label": "[picker] grep project", "replace": "\"lua Snacks.picker.grep()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";spr", "label": "[picker] recent files", "replace": "\"lua Snacks.picker.recent()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";spb", "label": "[picker] buffers", "replace": "\"lua Snacks.picker.buffers()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";reg", "label": "[picker] registers", "replace": "\"lua Snacks.picker.registers()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";glo", "label": "[git] log (Snacks picker)", "replace": "\"lua Snacks.picker.git_log()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";gst", "label": "[git] status", "replace": "\"lua Snacks.picker.git_status()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";wkf", "label": "[wf] toggle explorer/editor focus \u2014 workflow.lua", "replace": "\"lua require('config.workflow').toggle_explorer_focus()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";wkr", "label": "[wf] reveal file in explorer", "replace": "\"lua require('config.workflow').reveal_current_file()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";lu", "label": "[inspect] lua", "replace": "\"lua \"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";lcc", "label": "[nvim] SSD Command Center", "replace": "\"lua require('config.command_center').open()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";vqo", "label": "[vsc] quick open \u2014 plugins/vscode.lua", "replace": "\"lua require('vscode').action('workbench.action.quickOpen')\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";vco", "label": "[vsc] command palette \u2014 plugins/vscode.lua", "replace": "\"lua require('vscode').action('workbench.action.showCommands')\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";vfg", "label": "[vsc] find in files \u2014 plugins/vscode.lua", "replace": "\"lua require('vscode').action('workbench.action.findInFiles')\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";vtt", "label": "[vsc] toggle terminal \u2014 plugins/vscode.lua", "replace": "\"lua require('vscode').action('workbench.action.terminal.toggleTerminal')\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";vpr", "label": "[vsc] problems panel \u2014 plugins/vscode.lua", "replace": "\"lua require('vscode').action('workbench.actions.view.problems')\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";zox", "label": "[ext] zoxide directory picker", "replace": "\"lua require('config.zoxide').pick()\"", "has_vars": false}, {"file": "nvim.yml", "trigger": ";nvcfg", "label": "[ext] browse nvim config", "replace": "\"lua Snacks.picker.files({ cwd = vim.fn.stdpath('config') })\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "pwd", "label": "[shell] insert current working directory", "replace": "\"{{pwd}}\"", "has_vars": true}, {"file": "nvim.yml", "trigger": "br", "label": "[shell] insert current git branch", "replace": "\"{{branch}}\"", "has_vars": true}, {"file": "nvim.yml", "trigger": "cpp", "label": "[nvim] CopyPath", "replace": "\"CopyPath\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "cpd", "label": "[nvim] CopyPathDir", "replace": "\"CopyPathDir\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "cpf", "label": "[nvim] CopyPathFull", "replace": "\"CopyPathFull\"", "has_vars": false}, {"file": "nvim.yml", "trigger": "cpl", "label": "[nvim] CopyPathLine", "replace": "\"CopyPathLine\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";;oc", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "openclaw-hermes.yml", "trigger": ";oc-list", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "openclaw-hermes.yml", "trigger": ";;hr", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "openclaw-hermes.yml", "trigger": ";hr-list", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "openclaw-hermes.yml", "trigger": ";;brv", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "openclaw-hermes.yml", "trigger": ";brv-list", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "openclaw-hermes.yml", "trigger": ";oct", "label": "", "replace": "\"openclaw tui\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocm", "label": "", "replace": "'claw \"$|$\"'", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocp", "label": "", "replace": "'claw \"$(pbpaste)\"'", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocn", "label": "", "replace": "\"claw-up\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";oco", "label": "", "replace": "'claw-ops \"$|$\"'", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";och", "label": "", "replace": "\"claw-help\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";occ", "label": "", "replace": "\"openclaw configure\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";oc", "label": "", "replace": "\"openclaw \"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocf", "label": "", "replace": "\"openclaw config file\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocgs", "label": "", "replace": "\"openclaw gateway status\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocg", "label": "", "replace": "\"openclaw gateway $|$\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocgr", "label": "", "replace": "\"openclaw gateway restart\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocgh", "label": "", "replace": "\"openclaw gateway health\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocgp", "label": "", "replace": "\"openclaw gateway probe\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocgd", "label": "", "replace": "\"openclaw gateway diagnostics\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocgu", "label": "", "replace": "\"openclaw gateway usage-cost\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocd", "label": "", "replace": "\"openclaw dashboard\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";ocs", "label": "", "replace": "\"openclaw status\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrsm", "label": "", "replace": "\"hermes setup model\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrst", "label": "", "replace": "\"hermes setup terminal\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrss", "label": "", "replace": "\"hermes setup tts\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrsg", "label": "", "replace": "\"hermes setup gateway\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrso", "label": "", "replace": "\"hermes setup tools\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrsa", "label": "", "replace": "\"hermes setup agent\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrs", "label": "", "replace": "\"hermes setup \"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrc", "label": "", "replace": "\"hermes config show\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrce", "label": "", "replace": "\"hermes config edit\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrgs", "label": "", "replace": "\"hermes gateway status\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrg", "label": "", "replace": "\"hermes gateway \"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";hrui", "label": "", "replace": "\"hermes dashboard\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";brvs", "label": "", "replace": "\"brv status\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";brvq", "label": "", "replace": "\"brv query $|$\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";brvc", "label": "", "replace": "\"brv curate $|$\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";brvui", "label": "", "replace": "\"brv webui\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";brvpl", "label": "", "replace": "\"brv providers list\"", "has_vars": false}, {"file": "openclaw-hermes.yml", "trigger": ";brvpc", "label": "", "replace": "\"brv providers connect $|$\"", "has_vars": false}, {"file": "packages/taskdog/package.yml", "trigger": ";tdh", "label": "", "replace": "\"td-hub\"", "has_vars": false}, {"file": "packages/taskdog/package.yml", "trigger": "[\";tt\", \";task\"]", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "packages/taskdog/package.yml", "trigger": ";dt", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "packages/taskdog/package.yml", "trigger": ";now", "label": "", "replace": "\"td now\"", "has_vars": false}, {"file": "packages/taskdog/package.yml", "trigger": ";done", "label": "", "replace": "\"td done $|$\"", "has_vars": false}, {"file": "packages/taskdog/package.yml", "trigger": ";tdc", "label": "", "replace": "\"td capture\"", "has_vars": false}, {"file": "packages/taskdog/package.yml", "trigger": ";tda", "label": "", "replace": "\"td add \\\"$|$\\\" --priority 5 --estimate 1\"", "has_vars": false}, {"file": "packages/taskdog/package.yml", "trigger": ";tdl", "label": "", "replace": "\"td list\"", "has_vars": false}, {"file": "packages/taskdog/package.yml", "trigger": ";tdg", "label": "", "replace": "\"td gantt\"", "has_vars": false}, {"file": "packages/taskdog/package.yml", "trigger": ";tds", "label": "", "replace": "\"td start $|$\"", "has_vars": false}, {"file": "palettes.yml", "trigger": ";;git", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "palettes.yml", "trigger": ";;npm", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "palettes.yml", "trigger": ";;scp", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "palettes.yml", "trigger": ";;nav", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "palettes.yml", "trigger": ";;proj", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "paste-markers.yml", "trigger": ";;;", "label": "", "replace": "\">>> $|$ <<<\"", "has_vars": false}, {"file": "project-briefs.yml", "trigger": ";bri 1", "label": "", "replace": "\"[MyAPI-rebuild PROJECT-BRIEF](/Users/sab-mini/repos/MyAPI-rebuild/PROJECT-BRIEF.md)\"", "has_vars": false}, {"file": "project-briefs.yml", "trigger": ";bri 2", "label": "", "replace": "\"[.pi PROJECT-BRIEF](/Users/sab-mini/.pi/PROJECT-BRIEF.md)\"", "has_vars": false}, {"file": "project-briefs.yml", "trigger": ";bri 3", "label": "", "replace": "\"[gddp-runtime PROJECT-BRIEF](/Users/sab-mini/repos/gddp-runtime/PROJECT-BRIEF.md)\"", "has_vars": false}, {"file": "project-briefs.yml", "trigger": ";bri 4", "label": "", "replace": "\"[bonny-doon-retreat PROJECT-BRIEF](/Users/sab-mini/repos/bonny-doon-retreat/PROJECT-BRIEF.md)\"", "has_vars": false}, {"file": "project-briefs.yml", "trigger": ";bri 5", "label": "", "replace": "\"[socialxp PROJECT-BRIEF](/Users/sab-mini/repos/socialxp/PROJECT-BRIEF.md)\"", "has_vars": false}, {"file": "project-briefs.yml", "trigger": ";bri 6", "label": "", "replace": "\"[aqua-stone-studio PROJECT-BRIEF](/Users/sab-mini/repos/aqua-stone-studio/PROJECT-BRIEF.md)\"", "has_vars": false}, {"file": "search-palettes.yml", "trigger": ";;r", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "search-palettes.yml", "trigger": ";;rf", "label": "", "replace": "\"rg -n \\\"{{q.pattern}}\\\" \\\"{{q.dir}}\\\"\"", "has_vars": true}, {"file": "search-palettes.yml", "trigger": ";;f", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "search-palettes.yml", "trigger": ";;ff", "label": "", "replace": "\"find \\\"{{q.dir}}\\\" -type f -name \\\"{{q.glob}}\\\"\"", "has_vars": true}, {"file": "search-palettes.yml", "trigger": ";;src", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "search-palettes.yml", "trigger": ";;l", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "search-ref.yml", "trigger": ";:rg-basic", "label": "", "replace": "'rg --max-count=20 --hidden -n -S -C 3 \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-default", "label": "", "replace": "'rg --max-count=20 --hidden -n -S -C 3 \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-case-insensitive", "label": "", "replace": "'rg --max-count=20 --hidden -n -i -C 3 \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-filename-only", "label": "", "replace": "'rg -l --hidden -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-linenumbers", "label": "", "replace": "'rg -n --hidden -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-invert", "label": "", "replace": "'rg -v --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-word-match", "label": "", "replace": "'rg -w --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-count", "label": "", "replace": "'rg -c --hidden -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-count-sorted", "label": "", "replace": "'rg -c --hidden -S \"$|$\" | sort -t: -k2 -nr'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-count-total", "label": "", "replace": "'rg -c --hidden -S \"$|$\" | tee /dev/tty | awk -F: ''{s+=$2} END{print \"files:\", NR, \"hits:\", s}'''", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-stats", "label": "", "replace": "'rg --stats --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-context-3", "label": "", "replace": "'rg -C 3 --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-context-5", "label": "", "replace": "'rg -C 5 --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-before-3", "label": "", "replace": "'rg -B 3 --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-before-5", "label": "", "replace": "'rg -B 5 --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-after-3", "label": "", "replace": "'rg -A 3 --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-after-5", "label": "", "replace": "'rg -A 5 --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-directory", "label": "", "replace": "'rg --max-count=20 --hidden -n -S -C 2 \"$|$\" \"<DIR>\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-repos", "label": "", "replace": "'rg --max-count=20 --hidden -n -S -C 2 \"$|$\" ~/repos'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-home", "label": "", "replace": "'rg --max-count=5 --hidden -n -S -g ''!Library/**'' -g ''!Documents/**'' -g ''!Music/**'' -g ''!Movies/**'' -g ''!Pictures/**'' -g ''!Downloads/**'' -g ''!Desktop/**'' -g ''!Applications/**'' -g ''!Public/**'' -g ''!Sites/**'' -g ''!.Trash/**'' \"$|$\" \"$HOME\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-filetype", "label": "", "replace": "'rg -n -S --type $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-glob", "label": "", "replace": "'rg -g \"*.md\" --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-hidden", "label": "", "replace": "\"rg --max-count=20 --hidden -n -S -C 3 --glob '!.git/*' \\\"$|$\\\" .\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-max-10", "label": "", "replace": "'rg -m 10 --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-column", "label": "", "replace": "'rg --column --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-sort-path", "label": "", "replace": "'rg --sort path --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-replace-preview", "label": "", "replace": "'rg -r \"$|$\" \"PATTERN\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-history", "label": "", "replace": "'history 0 | rg -n \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-pipe-head", "label": "", "replace": "'rg -n --hidden -S \"$|$\" | head -n 50'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-pipe-tail", "label": "", "replace": "'rg -n --hidden -S \"$|$\" | tail -n 20'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-pipe-bat", "label": "", "replace": "'rg -n --hidden -S \"$|$\" | bat'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-pipe-fzf", "label": "", "replace": "'rg -n --hidden -S \"$|$\" | fzf'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-pipe-count", "label": "", "replace": "'rg -c --hidden -S \"$|$\" | sort -t: -k2 -nr'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-json-files", "label": "", "replace": "'rg --json --hidden -S \"$|$\" | jq -r ''select(.type==\"match\") | .data.path.text'' | sort -u'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-json-hits", "label": "", "replace": "'rg --json --hidden -S \"$|$\" | jq -s ''map(select(.type==\"match\")) | group_by(.data.path.text) | map({file: .[0].data.path.text, hits: length}) | sort_by(-.hits)'''", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rg-pipe-xargs-sed", "label": "", "replace": "\"rg -l \\\"PATTERN\\\" | xargs sed -i '' 's/OLD/NEW/g'\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-substitute", "label": "", "replace": "\"sed 's/$|$/REPLACE/' FILE\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-substitute-all", "label": "", "replace": "\"sed 's/$|$/REPLACE/g' FILE\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-substitute-range", "label": "", "replace": "\"sed '5,10s/$|$/REPLACE/g' FILE\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-delete-match", "label": "", "replace": "\"sed '/$|$/d' FILE\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-delete-line", "label": "", "replace": "\"sed '$|$d' FILE\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-print-match", "label": "", "replace": "\"sed -n '/$|$/p' FILE\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-inplace", "label": "", "replace": "\"sed -i '' 's/$|$/REPLACE/g' FILE\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-inplace-backup", "label": "", "replace": "\"sed -i '.bak' 's/$|$/REPLACE/g' FILE\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-insert-before", "label": "", "replace": "\"sed '$|$i\\\\\\nNEW_TEXT' FILE\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-append-after", "label": "", "replace": "\"sed '$|$a\\\\\\nNEW_TEXT' FILE\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:sed-replace-across", "label": "", "replace": "\"rg -l 'OLD_PATTERN' | xargs sed -i '' 's/OLD_PATTERN/$|$/g'\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:head-first-10", "label": "", "replace": "'head -n 10 $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:head-first-20", "label": "", "replace": "'head -n 20 $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:head-first-50", "label": "", "replace": "'head -n 50 $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:head-first-100", "label": "", "replace": "'head -n 100 $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:head-chars", "label": "", "replace": "'head -c $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:tail-last-10", "label": "", "replace": "'tail -n 10 $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:tail-last-20", "label": "", "replace": "'tail -n 20 $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:tail-last-50", "label": "", "replace": "'tail -n 50 $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:tail-last-100", "label": "", "replace": "'tail -n 100 $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:tail-follow", "label": "", "replace": "'tail -f $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:tail-chars", "label": "", "replace": "'tail -c $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-start-line", "label": "", "replace": "'rg \"^$|$\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-end-line", "label": "", "replace": "'rg \"$|$\\\\$\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-any-char", "label": "", "replace": "'rg \"$|$.\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-zero-more", "label": "", "replace": "'rg \"$|$\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-one-more", "label": "", "replace": "'rg \"$|$.+\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-optional", "label": "", "replace": "'rg \"$|$?\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-char-class", "label": "", "replace": "'rg \"[$|$]\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-negate-class", "label": "", "replace": "'rg \"[^$|$]\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-group", "label": "", "replace": "'rg \"($|$)\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-or", "label": "", "replace": "'rg \"$|$\\\\|ALT\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-digit", "label": "", "replace": "'rg \"\\\\d$|$\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-word-boundary", "label": "", "replace": "'rg \"\\\\b$|$\\\\b\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-non-greedy", "label": "", "replace": "'rg \".?$|$\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-lookahead", "label": "", "replace": "'rg \".(?=$|$)\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:rx-lookbehind", "label": "", "replace": "'rg \"(?<=$|$).\" .'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-graph", "label": "", "replace": "\"git log --oneline --graph --decorate --all -n 30\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-graph-detailed", "label": "", "replace": "\"git log --graph --decorate --all --oneline --stat -n 20\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-graph-current", "label": "", "replace": "\"git log --oneline --graph --decorate -n 30\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-log-author", "label": "", "replace": "'git log --author=\"$|$\" --oneline -n 20'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-log-since", "label": "", "replace": "\"git log --since='$|$' --oneline --decorate\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-log-file", "label": "", "replace": "'git log --oneline --follow -- \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-log-patch", "label": "", "replace": "'git log -p -n 10 -- \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-show", "label": "", "replace": "'git show $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-show-stat", "label": "", "replace": "'git show --stat $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-blame", "label": "", "replace": "'git blame $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-shortlog", "label": "", "replace": "\"git shortlog -sn --all\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-diff", "label": "", "replace": "\"git diff\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-diff-staged", "label": "", "replace": "\"git diff --staged\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-diff-stat", "label": "", "replace": "\"git diff --stat\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-diff-word", "label": "", "replace": "\"git diff --word-diff\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-diff-file", "label": "", "replace": "'git diff -- \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-diff-branch", "label": "", "replace": "'git diff $|$..HEAD'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-diff-tool", "label": "", "replace": "\"git difftool\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-reflog", "label": "", "replace": "\"git reflog -n 20\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-amend", "label": "", "replace": "'git commit --amend -m \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-amend-keep", "label": "", "replace": "\"git commit --amend --no-edit\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-reset-soft", "label": "", "replace": "\"git reset --soft HEAD~1\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-reset-mixed", "label": "", "replace": "\"git reset HEAD~1\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-reset-hard", "label": "", "replace": "\"git reset --hard HEAD~1\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-reset-file", "label": "", "replace": "'git reset HEAD -- \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-revert", "label": "", "replace": "'git revert $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-restore-file", "label": "", "replace": "'git restore \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-restore-staged", "label": "", "replace": "'git restore --staged \"$|$\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-stash", "label": "", "replace": "\"git stash push -m \\\"$|$\\\"\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-stash-list", "label": "", "replace": "\"git stash list\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-stash-pop", "label": "", "replace": "\"git stash pop\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-stash-apply", "label": "", "replace": "\"git stash apply\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-stash-show", "label": "", "replace": "\"git stash show -p\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-stash-drop", "label": "", "replace": "\"git stash drop\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-branch-create", "label": "", "replace": "'git checkout -b $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-branch-delete", "label": "", "replace": "'git branch -d $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-branch-delete-force", "label": "", "replace": "'git branch -D $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-branch-rename", "label": "", "replace": "'git branch -m $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-fetch-prune", "label": "", "replace": "\"git fetch --all --prune\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-merge-no-ff", "label": "", "replace": "'git merge --no-ff $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-rebase-interactive", "label": "", "replace": "\"git rebase -i HEAD~$|$\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-cherry-pick", "label": "", "replace": "'git cherry-pick $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-clean-dry", "label": "", "replace": "\"git clean -n -d\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-clean-force", "label": "", "replace": "\"git clean -fd\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-tag", "label": "", "replace": "'git tag -a $|$ -m \"\"'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-tag-list", "label": "", "replace": "\"git tag -l\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-tag-push", "label": "", "replace": "'git push origin $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-worktree-add", "label": "", "replace": "'git worktree add $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-worktree-list", "label": "", "replace": "\"git worktree list\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-worktree-remove", "label": "", "replace": "'git worktree remove $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-bisect-start", "label": "", "replace": "'git bisect start $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-bisect-bad", "label": "", "replace": "\"git bisect bad\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-bisect-good", "label": "", "replace": "'git bisect good $|$'", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:git-bisect-reset", "label": "", "replace": "\"git bisect reset\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lazy", "label": "", "replace": "\":Lazy\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lazy-sync", "label": "", "replace": "\":Lazy sync\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lazy-log", "label": "", "replace": "\":Lazy log\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lazy-profile", "label": "", "replace": "\":Lazy profile\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lazy-clean", "label": "", "replace": "\":Lazy clean\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-mason", "label": "", "replace": "\":Mason\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-mason-log", "label": "", "replace": "\":MasonLog\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-checkhealth", "label": "", "replace": "\":checkhealth\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-health-lsp", "label": "", "replace": "\":checkhealth lsp\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-health-telescope", "label": "", "replace": "\":checkhealth telescope\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-files", "label": "", "replace": "\":Telescope find_files\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-grep", "label": "", "replace": "\":Telescope live_grep\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-buffers", "label": "", "replace": "\":Telescope buffers\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-keymaps", "label": "", "replace": "\":Telescope keymaps\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-help", "label": "", "replace": "\":Telescope help_tags\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-recent", "label": "", "replace": "\":Telescope oldfiles\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-grep-word", "label": "", "replace": "\":Telescope grep_string\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-symbols", "label": "", "replace": "\":Telescope symbols\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-diagnostics", "label": "", "replace": "\":Telescope diagnostics\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-git-files", "label": "", "replace": "\":Telescope git_files\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-git-commits", "label": "", "replace": "\":Telescope git_commits\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-git-branches", "label": "", "replace": "\":Telescope git_branches\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-git-status", "label": "", "replace": "\":Telescope git_status\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-git-stash", "label": "", "replace": "\":Telescope git_stash\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-telescope-resume", "label": "", "replace": "\":Telescope resume\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-info", "label": "", "replace": "\":LspInfo\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-restart", "label": "", "replace": "\":LspRestart\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-log", "label": "", "replace": "\":LspLog\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-references", "label": "", "replace": "\":LspReferences\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-definition", "label": "", "replace": "\":LspDefinition\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-type-definition", "label": "", "replace": "\":LspTypeDefinition\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-declaration", "label": "", "replace": "\":LspDeclaration\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-implementations", "label": "", "replace": "\":LspImplementations\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-hover", "label": "", "replace": "\":LspHover\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-rename", "label": "", "replace": "\":LspRename\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-code-action", "label": "", "replace": "\":LspCodeAction\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-format", "label": "", "replace": "\":LspFormat\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-lsp-signature", "label": "", "replace": "\":LspSignatureHelp\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-diagnostic-list", "label": "", "replace": "\":Telescope diagnostics\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-diagnostic-next", "label": "", "replace": "\":cnext\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-diagnostic-prev", "label": "", "replace": "\":cprev\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-diagnostic-loclist", "label": "", "replace": "\":lopen\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-search", "label": "", "replace": "\":ObsidianSearch $|$\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-new", "label": "", "replace": "\":ObsidianNew $|$\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-today", "label": "", "replace": "\":ObsidianToday\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-yesterday", "label": "", "replace": "\":ObsidianYesterday\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-backlinks", "label": "", "replace": "\":ObsidianBacklinks\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-tags", "label": "", "replace": "\":ObsidianTags\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-template", "label": "", "replace": "\":ObsidianTemplate\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-open", "label": "", "replace": "\":ObsidianOpen\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-quick", "label": "", "replace": "\":ObsidianQuickSwitch\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-link", "label": "", "replace": "\":ObsidianLink\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-link-new", "label": "", "replace": "\":ObsidianLinkNew\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-workspace", "label": "", "replace": "\":ObsidianWorkspace $|$\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-obsidian-paste", "label": "", "replace": "\":ObsidianPasteImg\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-tree", "label": "", "replace": "\":Neotree\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-tree-find", "label": "", "replace": "\":Neotree reveal\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-terminal", "label": "", "replace": "\":ToggleTerm\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-symbols", "label": "", "replace": "\":AerialOpen\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-outline", "label": "", "replace": "\":SymbolsOutline\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-undotree", "label": "", "replace": "\":UndotreeToggle\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-spectre", "label": "", "replace": "\":Spectre\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-trouble", "label": "", "replace": "\":Trouble\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-trouble-document", "label": "", "replace": "\":Trouble document_diagnostics\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-trouble-workspace", "label": "", "replace": "\":Trouble workspace_diagnostics\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-trouble-quickfix", "label": "", "replace": "\":Trouble quickfix\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-trouble-references", "label": "", "replace": "\":Trouble lsp_references\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-neogit", "label": "", "replace": "\":Neogit\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-neogit-commit", "label": "", "replace": "\":Neogit commit\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-neogit-branch", "label": "", "replace": "\":Neogit branch\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-neogit-log", "label": "", "replace": "\":Neogit log\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-neogit-reflog", "label": "", "replace": "\":Neogit reflog\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-neogit-stash", "label": "", "replace": "\":Neogit stash\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-source", "label": "", "replace": "\":source %\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-messages", "label": "", "replace": "\":messages\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-registers", "label": "", "replace": "\":registers\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-highlight-clear", "label": "", "replace": "\":nohlsearch\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-colorscheme", "label": "", "replace": "\":Telescope colorscheme\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-inspect", "label": "", "replace": "\":Inspect\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-treesitter", "label": "", "replace": "\":TSInstallInfo\"", "has_vars": false}, {"file": "search-ref.yml", "trigger": ";:nv-map-clear", "label": "", "replace": "\":mapclear\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy", "label": "", "replace": "\"sibyl $|$\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sycall", "label": "", "replace": "\"sibyl-call\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";;sy", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "sibyl.yml", "trigger": ";sy c", "label": "", "replace": "'sibyl context \"$|$\"'", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";syc", "label": "", "replace": "'sibyl context \"$|$\"'", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy r", "label": "", "replace": "'sibyl remember \"$|$\" \"\"'", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";syr", "label": "", "replace": "'sibyl remember \"$|$\" \"\"'", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy rr", "label": "", "replace": "'sibyl remember \"$|$\" \"\" --kind rule'", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy f", "label": "", "replace": "'sibyl reflect \"$|$\" --persist'", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy a", "label": "", "replace": "'sibyl capture \"$|$\"'", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy k", "label": "", "replace": "\"sibyl correct $|$\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy e", "label": "", "replace": "\"sibyl explore related $|$\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sye", "label": "", "replace": "\"sibyl explore related $|$\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy s", "label": "", "replace": "\"sibyl show $|$\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sysh", "label": "", "replace": "\"sibyl show $|$\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy t", "label": "", "replace": "\"sibyl task list --status t-o-d-o,doing\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy ts", "label": "", "replace": "\"sibyl task start $|$\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy tc", "label": "", "replace": "'sibyl task complete $|$ --learnings \"$|$\"'", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy y", "label": "", "replace": "'sibyl synthesis draft \"$|$\"'", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy w", "label": "", "replace": "'sibyl crawl add \"$|$\" --name \"\"'", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy i", "label": "", "replace": "\"sibyl ingest claude-code $|$\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy o", "label": "", "replace": "\"sibyl docs list\"", "has_vars": false}, {"file": "sibyl.yml", "trigger": ";sy p", "label": "", "replace": "\"sibyl project link $|$\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";;sys", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "sys-palettes.yml", "trigger": ";:sys", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "sys-palettes.yml", "trigger": "::sys", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "sys-palettes.yml", "trigger": ";tmem", "label": "", "replace": "\"ps -axo pid,rss,%mem,command | sort -nrk2 | head -n 20\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";tcpu", "label": "", "replace": "\"ps -axo pid,%cpu,rss,command | sort -nrk2 | head -n 20\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";tnodes", "label": "", "replace": "'ps -axo pid,rss,%mem,command | rg -i \"node\" | sort -nrk2 | head -n 20'", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";memgh", "label": "", "replace": "'ps -axo pid,rss,%mem,command | rg -i \"ghostty|espanso\" | sort -nrk2 | head -n 40'", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";pss", "label": "", "replace": "'ps -ax -o pid=,rss=,%mem=,command= | rg -i \"$|$\"'", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";kil", "label": "", "replace": "\"kill -TERM $|$\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";kilf", "label": "", "replace": "\"kill -KILL $|$\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";d1", "label": "", "replace": "\"sudo du -d 1 -h . | sort -hr | head -n 10\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";d2", "label": "", "replace": "\"sudo du -a -h . | sort -hr | head -n 20\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";dfh", "label": "", "replace": "\"df -h\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";vms", "label": "", "replace": "\"vm_stat\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";swap", "label": "", "replace": "\"sysctl vm.swapusage\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";memp", "label": "", "replace": "\"memory_pressure\"", "has_vars": false}, {"file": "sys-palettes.yml", "trigger": ";sinput", "label": "", "replace": "'ioreg -l -w 0 | rg -n \"SecureInput|kCGSSessionSecureInputPID\"'", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";;mem", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "syspeek.yml", "trigger": ";mem-list", "label": "", "replace": "\"{{out}}\"", "has_vars": true}, {"file": "syspeek.yml", "trigger": ";mems", "label": "", "replace": "\"syspeek summary\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";mempr", "label": "", "replace": "\"syspeek pressure\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";memr", "label": "", "replace": "\"syspeek processes --sort memory\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";memc", "label": "", "replace": "\"syspeek processes --sort cpu\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";memn", "label": "", "replace": "\"syspeek processes --sort name\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";mempi", "label": "", "replace": "\"syspeek processes --sort pid\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";memg", "label": "", "replace": "\"syspeek processes --group\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";meml", "label": "", "replace": "\"syspeek processes -n $|$\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";memt", "label": "", "replace": "\"syspeek processes --threshold $|$\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";memw", "label": "", "replace": "\"syspeek processes --group --watch\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";memk", "label": "", "replace": "\"syspeek kill $|$\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";memkf", "label": "", "replace": "\"syspeek kill -f $|$\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";memh", "label": "", "replace": "\"syspeek -h\"", "has_vars": false}, {"file": "syspeek.yml", "trigger": ";memhp", "label": "", "replace": "\"syspeek processes -h\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";ccod", "label": "", "replace": "'cd ~/.codex/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";cgro", "label": "", "replace": "'cd ~/.grok/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";ccli", "label": "", "replace": "'cd ~/.cline/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";ccla", "label": "", "replace": "'cd ~/.claude/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";cbi", "label": "", "replace": "'cd ~/bin/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";cgrk", "label": "", "replace": "'cd ~/.grok'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";cclw", "label": "", "replace": "'cd ~/.openclaw/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";cpi", "label": "", "replace": "'cd ~/.pi/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";comp", "label": "", "replace": "'cd ~/.omp/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";crep", "label": "", "replace": "'cd ~/repos/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";cdo", "label": "", "replace": "'cd ~/docs/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";cds", "label": "", "replace": "'cd ~/.dsh/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";caa", "label": "", "replace": "'cd ~/repos/aa-cli/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";caat", "label": "", "replace": "'cd ~/repos/aa-cli/hub-rs && cargo run'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";csab", "label": "", "replace": "'cd ~/repos/sab-orchestrate/'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";cskc", "label": "", "replace": "'cd ~/repos/saboorkc.dev/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";clo", "label": "", "replace": "'cd ~/.local/bin/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";cesp", "label": "", "replace": "'cd ~/Espanso/$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";cespm", "label": "", "replace": "'cd \"$HOME/Espanso/match\"$|$'", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hda", "label": "", "replace": "\"herdr session attach  $|$\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hds", "label": "", "replace": "\"herdr status\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hds", "label": "", "replace": "\"herdr status\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hdmi", "label": "", "replace": "\"herdr --remote sab-mini --session $|$\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hms", "label": "", "replace": "\"herdr --session  $|$\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";;tm", "label": "", "replace": "\"tmux $|$\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";tma", "label": "", "replace": "\"tmux attach\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";tms", "label": "", "replace": "\"tmux attach-session -t $|$\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";tm a", "label": "", "replace": "\"tmux attach-session -t $|$\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";tmn", "label": "", "replace": "\"tmux new-session -s $|$\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";tml", "label": "", "replace": "\"tmux list-sessions\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";tmk", "label": "", "replace": "\"tmux kill-session $|$\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";tmw", "label": "", "replace": "\"tmux list-windows\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";tmp", "label": "", "replace": "\"tmux list-panes\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";tmc", "label": "", "replace": "\"tmux list-clients\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmfs", "label": "", "replace": "\"~/.pi/harness/bin/hub-module factory status\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmf s", "label": "", "replace": "\"~/.pi/harness/bin/hub-module factory sessions\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmf m", "label": "", "replace": "\"~/.pi/harness/bin/hub-module factory missions\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmf d", "label": "", "replace": "\"~/.pi/harness/bin/hub-module factory droids\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmf p", "label": "", "replace": "\"~/.pi/harness/bin/hub-module factory plugins\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmf l", "label": "", "replace": "\"~/.pi/harness/bin/hub-module factory logs\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";shhmf", "label": "", "replace": "\"bash -n /Users/sab-mini/.pi/harness/bin/factory-observe /Users/sab-mini/.pi/harness/bin/hub-module\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";pyhmf", "label": "", "replace": "\"python3 -m py_compile /Users/sab-mini/.pi/agent/scripts/factory-observe.py\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmps", "label": "", "replace": "\"~/.pi/harness/bin/hub-module observe status\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmp s", "label": "", "replace": "\"~/.pi/harness/bin/hub-module observe sessions\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmp t", "label": "", "replace": "\"~/.pi/harness/bin/hub-module observe tools\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmp a", "label": "", "replace": "\"~/.pi/harness/bin/hub-module observe artifacts\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmp h", "label": "", "replace": "\"~/.pi/harness/bin/hub-module observe hooks\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";hmp g", "label": "", "replace": "\"~/.pi/harness/bin/hub-module observe git\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";pos", "label": "", "replace": "\"~/.pi/harness/bin/pi-observe status\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";po s", "label": "", "replace": "\"~/.pi/harness/bin/pi-observe sessions\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";pot", "label": "", "replace": "\"~/.pi/harness/bin/pi-observe tools\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";poa", "label": "", "replace": "\"~/.pi/harness/bin/pi-observe artifacts\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";poh", "label": "", "replace": "\"~/.pi/harness/bin/pi-observe hooks\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";pog", "label": "", "replace": "\"~/.pi/harness/bin/pi-observe git\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";sshm", "label": "", "replace": "\"ssh sab-mini@sab-mini\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";ssha", "label": "", "replace": "\"ssh sab-mini@sab-air\"", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ":scp mac to pi", "label": "", "replace": "", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ":scp pi to mac", "label": "", "replace": "", "has_vars": false}, {"file": "terminal-shortcuts.yml", "trigger": ";reel", "label": "", "replace": "\"bin/capture_reel.sh --browser '$|$'\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ":ff", "label": "", "replace": "'find . -name \"$|$\"'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";ft", "label": "", "replace": "'find . -type f -name \"*.$|$\"'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rg", "label": "", "replace": "'rg --max-count=20 --hidden -n -S -C 3 \"$|$\"'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rgi", "label": "", "replace": "'rg --max-count=20 --hidden -n -i -C 3 \"$|$\"'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rgf", "label": "", "replace": "'rg -l --hidden -S \"$|$\"'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rgc", "label": "", "replace": "'rg -c --hidden -S \"$|$\" | sort -t: -k2 -nr'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rgs", "label": "", "replace": "'rg --stats --hidden -n -S \"$|$\"'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rgt", "label": "", "replace": "'rg -n -S --type $|$'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rgz", "label": "", "replace": "'rg -n --hidden -S \"$|$\" | fzf'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";wc", "label": "", "replace": "\"wc -l $|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";h20", "label": "", "replace": "\"head -n 20 $|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";t20", "label": "", "replace": "\"tail -n 20 $|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";tlf", "label": "", "replace": "\"tail -f $|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";tree", "label": "", "replace": "\"tree -L 2 --gitignore $|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";stat", "label": "", "replace": "'stat -f \"%z bytes \u2014 %Sm\" $|$'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";app", "label": "", "replace": "'echo \"$|$\" >> '", "has_vars": false}, {"file": "terminal.yml", "trigger": ";tee", "label": "", "replace": "\"tee -a $|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";cpr", "label": "", "replace": "\"cp -r $|$ \"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";mvf", "label": "", "replace": "\"mv $|$ \"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";freq", "label": "", "replace": "\"| sort | uniq -c | sort -rn$|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";xargs", "label": "", "replace": "\"| xargs -I {} $|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";null", "label": "", "replace": "\"2>/dev/null$|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";pp", "label": "", "replace": "\"| $|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";pbb", "label": "", "replace": "\"| pbcopy\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";pbp", "label": "", "replace": "\"pbpaste | $|$\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ":pbat", "label": "", "replace": "\"| bat --language=help --style=plain\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rgjs", "label": "", "replace": "'rg --max-count=20 -n -S -C 2 --type js \"$|$\"'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rgpy", "label": "", "replace": "'rg --max-count=20 -n -S -C 2 --type py \"$|$\"'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rgmd", "label": "", "replace": "'rg --max-count=20 -n -S -C 2 --type md \"$|$\"'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";rgrs", "label": "", "replace": "'rg --max-count=20 -n -S -C 2 --type rust \"$|$\"'", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fcd", "label": "", "replace": "\"fcd\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fv", "label": "", "replace": "\"fzf-pick\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzv", "label": "", "replace": "\"fzf-pick\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzc", "label": "", "replace": "\"fzf-pick -m -c\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzt", "label": "", "replace": "\"fzf-pick -m -t\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fza", "label": "", "replace": "\"fzf-pick -m -t -a\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzp", "label": "", "replace": "\"fzf-pick -p\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzs", "label": "", "replace": "\"fzf-pick -x code -m\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzmd", "label": "", "replace": "\"fzf-pick -p -- -e md\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzo", "label": "", "replace": "\"fzf-pick --vault ~/obsidian/SSD\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzr", "label": "", "replace": "\"repos-fzf\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzn", "label": "", "replace": "\"repos-fzf-simple\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzd", "label": "", "replace": "\"fzf-rm\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzg", "label": "", "replace": "\"ftrash\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzl", "label": "", "replace": "\"fzl\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzy", "label": "", "replace": "\"aliases\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzh", "label": "", "replace": "\"af\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fze", "label": "", "replace": "\"espf\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzb", "label": "", "replace": "\"agent-runs\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzw", "label": "", "replace": "\"fz-workflow-review\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fzmu", "label": "", "replace": "\"mux-cmd\"", "has_vars": false}, {"file": "terminal.yml", "trigger": ";fm", "label": "", "replace": "\"fz-hub\"", "has_vars": false}, {"file": "text_expansion.yaml", "trigger": ";kbo", "label": "", "replace": "\"keyboard\"", "has_vars": false}, {"file": "text_expansion.yaml", "trigger": ";kbos", "label": "", "replace": "\"keyboard shortcuts\"", "has_vars": false}, {"file": "text_expansion.yaml", "trigger": ";dkbo", "label": "", "replace": "\"dygma raise split keyboard\"", "has_vars": false}, {"file": "text_expansion.yaml", "trigger": ";baz", "label": "", "replace": "\"Bazecor GUI software\"", "has_vars": false}, {"file": "text_expansion.yaml", "trigger": ";em0", "label": "", "replace": "\"sbkchaudry@gmail.com\"", "has_vars": false}, {"file": "text_expansion.yaml", "trigger": ";em1", "label": "", "replace": "\"sb.info.you@gmail.com\"", "has_vars": false}, {"file": "text_expansion.yaml", "trigger": ";em2", "label": "", "replace": "\"skchaudr@ucsc.edu\"", "has_vars": false}, {"file": "text_expansion.yaml", "trigger": ";num", "label": "", "replace": "\"8312959521\"", "has_vars": false}, {"file": "text_expansion.yaml", "trigger": ";wfl", "label": "", "replace": "'#workflow/$|$'", "has_vars": false}];
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+
+    const selectedTab = document.getElementById('tab-' + tabId);
+    if (selectedTab) selectedTab.classList.add('active');
+
+    const btn = Array.from(document.querySelectorAll('.nav-tab')).find(b => b.getAttribute('onclick').includes(tabId));
+    if (btn) btn.classList.add('active');
+  }
+
+  function copyCode(btn) {
+    const code = btn.nextElementSibling.innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const originalText = btn.innerText;
+      btn.innerText = 'Copied!';
+      btn.style.backgroundColor = 'var(--success)';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        btn.innerText = originalText;
+        btn.style.backgroundColor = '';
+        btn.style.color = '';
+      }, 1500);
+    });
+  }
+
+  function copySnippet(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      const code = el.querySelector('pre').innerText;
+      navigator.clipboard.writeText(code);
+      alert('Template copied to clipboard!');
+    }
+  }
+
+  // Scoping Simulator Logic
+  function updateScopingSim() {
+    const select = document.getElementById('scoping-app-select').value;
+    const res = document.getElementById('scoping-result');
+
+    if (select === 'default') {
+      res.innerHTML = `
+        <strong style="color:var(--accent);">Active Config:</strong> <code>$CONFIG/config/default.yml</code><br>
+        <strong style="color:var(--accent);">Active Match Files:</strong> <code>match/default.yml</code> + all standard matches.<br>
+        <strong style="color:var(--accent);">Behavior:</strong> Global hotkeys, default search trigger, standard expansions active.
+      `;
+    } else if (select === 'vscode') {
+      res.innerHTML = `
+        <strong style="color:var(--accent);">Active Config:</strong> <code>$CONFIG/config/vscode.yml</code> (Matched <code>filter_title: "Visual Studio Code"</code>)<br>
+        <strong style="color:var(--accent);">Active Match Files:</strong> Standard matches + <code>devconfig.yml</code> + <code>ai-agents.yml</code> (via <code>extra_includes</code>).<br>
+        <strong style="color:var(--accent);">Behavior:</strong> Software development & AI agent triggers become active inside VS Code windows!
+      `;
+    } else if (select === 'telegram') {
+      res.innerHTML = `
+        <strong style="color:var(--accent);">Active Config:</strong> <code>$CONFIG/config/telegram.yml</code> (Matched <code>filter_exec: "Telegram"</code>)<br>
+        <strong style="color:var(--accent);">Active Match Files:</strong> None (or excluded files via <code>extra_excludes</code>).<br>
+        <strong style="color:var(--accent);">Behavior:</strong> <code>enable: false</code> disables Espanso typing expansions entirely inside Telegram to avoid unwanted text replacement.
+      `;
+    } else if (select === 'terminal') {
+      res.innerHTML = `
+        <strong style="color:var(--accent);">Active Config:</strong> <code>$CONFIG/config/ghostty.yml</code> (Matched <code>filter_exec: "ghostty"</code>)<br>
+        <strong style="color:var(--accent);">Active Match Files:</strong> Isolated to <code>terminal-shortcuts.yml</code> and <code>nvim.yml</code> (via <code>includes</code> and <code>use_standard_includes: false</code>).<br>
+        <strong style="color:var(--accent);">Behavior:</strong> Terminal-only shortcuts and shell execution triggers take priority!
+      `;
+    }
+  }
+
+  // Match Inspector Logic
+  let activeFileFilter = 'ALL';
+
+  function initMatchInspector() {
+    const fileCounts = {};
+    MATCHES_DATA.forEach(m => {
+      fileCounts[m.file] = (fileCounts[m.file] || 0) + 1;
+    });
+
+    const tagsContainer = document.getElementById('file-filter-tags');
+    let tagsHTML = `<button class="filter-tag active" onclick="setFileFilter('ALL', this)">ALL (${MATCHES_DATA.length})</button>`;
+
+    Object.keys(fileCounts).sort().forEach(f => {
+      tagsHTML += `<button class="filter-tag" onclick="setFileFilter('${f}', this)">${f} (${fileCounts[f]})</button>`;
+    });
+    tagsContainer.innerHTML = tagsHTML;
+
+    filterMatches();
+  }
+
+  function setFileFilter(file, btn) {
+    activeFileFilter = file;
+    document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterMatches();
+  }
+
+  function filterMatches() {
+    const q = document.getElementById('match-search').value.toLowerCase();
+    const container = document.getElementById('matches-list-container');
+    const badge = document.getElementById('match-count-badge');
+
+    const filtered = MATCHES_DATA.filter(m => {
+      const matchFile = (activeFileFilter === 'ALL' || m.file === activeFileFilter);
+      const matchQuery = !q || m.trigger.toLowerCase().includes(q) || m.file.toLowerCase().includes(q) || (m.label && m.label.toLowerCase().includes(q)) || (m.replace && m.replace.toLowerCase().includes(q));
+      return matchFile && matchQuery;
+    });
+
+    badge.innerText = `Showing ${filtered.length} of ${MATCHES_DATA.length} triggers`;
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<p style="color:var(--text-muted); text-align:center; padding:2rem;">No matching Espanso snippets found.</p>';
+      return;
+    }
+
+    const renderSlice = filtered.slice(0, 100);
+    let html = '';
+    renderSlice.forEach(m => {
+      const labelBadge = m.label ? `<span class="chip">${escapeHtml(m.label)}</span>` : '';
+      const varBadge = m.has_vars ? `<span class="chip" style="color:var(--warning); border:1px solid var(--warning);">dynamic vars</span>` : '';
+      html += `
+        <div class="match-item">
+          <div class="match-header">
+            <div>
+              <span class="match-trigger">${escapeHtml(m.trigger)}</span>
+              ${labelBadge}
+              ${varBadge}
+            </div>
+            <span class="match-file">${escapeHtml(m.file)}</span>
+          </div>
+          <div class="match-replace">${escapeHtml(m.replace || '(Dynamic variable replacement)')}</div>
+        </div>
+      `;
+    });
+
+    if (filtered.length > 100) {
+      html += `<p style="text-align:center; color:var(--text-muted); padding:1rem;">Showing top 100 matches. Refine search query to filter further.</p>`;
+    }
+
+    container.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    return (str || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+  }
+
+  // Builder Logic
+  function generateBuilderYaml() {
+    const type = document.getElementById('builder-type').value;
+    const trigger = document.getElementById('builder-trigger').value;
+    const replace = document.getElementById('builder-replace').value;
+    const word = document.getElementById('builder-word').checked;
+    const propagateCase = document.getElementById('builder-case').checked;
+    const clipboard = document.getElementById('builder-clipboard').checked;
+
+    let yaml = '';
+    if (type === 'simple') {
+      yaml = `- trigger: "${trigger}"\n  replace: "${replace}"`;
+    } else if (type === 'triggers') {
+      yaml = `- triggers: ["${trigger}", "${trigger}2"]\n  replace: "${replace}"`;
+    } else if (type === 'regex') {
+      yaml = `- regex: "${trigger}-(?P<id>\\d+)"\n  replace: "${replace} (ID: {{id}})"`;
+    } else if (type === 'shell') {
+      yaml = `- trigger: "${trigger}"\n  replace: "Output: {{out}}"\n  vars:\n    - name: out\n      type: shell\n      params:\n        cmd: "echo '${replace}'"\n        trim: true`;
+    } else if (type === 'choice') {
+      yaml = `- trigger: "${trigger}"\n  replace: "Selected: {{opt}}"\n  vars:\n    - name: opt\n      type: choice\n      params:\n        values:\n          - "Option A"\n          - "Option B"\n          - "Option C"`;
+    }
+
+    if (word) yaml += `\n  word: true`;
+    if (propagateCase) yaml += `\n  propagate_case: true`;
+    if (clipboard) yaml += `\n  force_clipboard: true`;
+
+    document.getElementById('builder-output').innerText = yaml;
+  }
+
+  // Quizzes Logic
+  const QUIZ_DATA = [
+    {
+      question: "Which option completely replaces standard default Espanso matches with a custom set for a specific app?",
+      options: [
+        "extra_includes: [...]",
+        "includes: [...] with use_standard_includes: false",
+        "filter_exec: default",
+        "auto_restart: false"
+      ],
+      correct: 1,
+      explanation: "Using `includes` defines a totally clean slate of match files. Setting `use_standard_includes: false` prevents default match files from loading."
+    },
+    {
+      question: "How do you run a shell command in WSL on Windows for a specific match?",
+      options: [
+        "Set type: wsl and cmd: 'curl'",
+        "Set type: shell and params with cmd and shell: wsl",
+        "Use filter_exec: wsl in default.yml",
+        "Set propagate_case: true"
+      ],
+      correct: 1,
+      explanation: "The shell extension allows specifying `shell: wsl` in the `params` block to target Windows Subsystem for Linux."
+    },
+    {
+      question: "What does the `undo_backspace: true` setting do?",
+      options: [
+        "Deletes the entire line when backspace is pressed",
+        "Restores the original trigger string if backspace is pressed right after expansion",
+        "Prevents backspace from working inside VS Code",
+        "Disables Espanso search shortcut"
+      ],
+      correct: 1,
+      explanation: "If you expand a trigger by mistake, pressing Backspace immediately after expansion reverts the replacement text back into the original trigger string."
+    }
+  ];
+
+  function initQuiz() {
+    const container = document.getElementById('quiz-container');
+    let html = '';
+    QUIZ_DATA.forEach((q, idx) => {
+      html += `
+        <div style="margin-bottom:1.5rem;">
+          <h4 style="margin-bottom:0.5rem;">Drill ${idx + 1}: ${q.question}</h4>
+          <div class="quiz-options">
+            ${q.options.map((opt, oIdx) => `
+              <button class="quiz-btn" onclick="checkAnswer(${idx}, ${oIdx}, this)">${escapeHtml(opt)}</button>
+            `).join('')}
+          </div>
+          <p id="quiz-exp-${idx}" style="font-size:0.85rem; margin-top:0.5rem; display:none; color:var(--text-secondary);"></p>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  function checkAnswer(qIdx, oIdx, btn) {
+    const quiz = QUIZ_DATA[qIdx];
+    const parent = btn.parentElement;
+    const exp = document.getElementById('quiz-exp-' + qIdx);
+
+    Array.from(parent.children).forEach(b => b.classList.remove('correct', 'incorrect'));
+
+    if (oIdx === quiz.correct) {
+      btn.classList.add('correct');
+      exp.innerHTML = `<strong style="color:var(--success);">Correct!</strong> ${quiz.explanation}`;
+    } else {
+      btn.classList.add('incorrect');
+      exp.innerHTML = `<strong style="color:var(--danger);">Incorrect.</strong> Try again!`;
+    }
+    exp.style.display = 'block';
+  }
+
+  // Init on DOM ready
+  document.addEventListener('DOMContentLoaded', () => {
+    updateScopingSim();
+    initMatchInspector();
+    generateBuilderYaml();
+    initQuiz();
+  });
+</script>
+
+</body>
+</html>

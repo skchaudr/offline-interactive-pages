@@ -1,0 +1,928 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# SEARCH REFERENCE (;:) - The DISCOVERY tier: concept-searchable triggers
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# WHAT IS THIS FILE?
+#   This is the "reference manual" for command-line flags and concepts.
+#   You NEVER type these triggers by hand. Instead, you open Espanso Search
+#   (;;search) and type a CONCEPT WORD like "invert", "context", "stash", or
+#   "lookahead". Espanso shows you matching triggers, and you pick the one you
+#   need.
+#
+# THE THREE-TIER SYSTEM (summary):
+#   ;   = SPEED    (muscle memory) in terminal.yml, devconfig.yml
+#   ;;  = BROWSE   (category palette) in palettes.yml, search-palettes.yml
+#   ;:  = DISCOVER (concept search) in THIS FILE
+#
+# CONVENTION:  ;:<tool>-<concept>
+#   The trigger name IS the documentation. For example:
+#     ;:rg-invert       ->  rg -v -n "$|$" .
+#     ;:git-stash-pop   ->  git stash pop
+#     ;:rx-lookahead    ->  rg "(?=pattern)" .
+#
+# HOW TO USE:
+#   1. Type ;;search to open Espanso Search.
+#   2. Type a concept: "context", "amend", "bisect", "trouble", etc.
+#   3. Select the matching trigger from the search results.
+#   4. The command is inserted at your cursor.
+#
+# GROUPS IN THIS FILE:
+#   Group 1: rg-*       ripgrep flags and flag combinations
+#   Group 2: sed-*      sed stream editor substitution patterns
+#   Group 3: head-* / tail-*  file inspection (start/end of files)
+#   Group 4: rx-*       regex patterns embedded in rg commands
+#   Group 5: git-*      Git advanced operations
+#   Group 6: nv-*       Neovim internal commands (:mode)
+#
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+
+  # ═══════════════════════════════════════════════════════
+  # Group 1: RIPGREP (;:rg-*)
+  # ═══════════════════════════════════════════════════════
+
+  # --- Everyday (aligned with ;rg speed tier) ---
+  - trigger: ";:rg-basic"
+    replace: 'rg --max-count=20 --hidden -n -S -C 3 "$|$"'
+    word: false
+
+  - trigger: ";:rg-default"
+    replace: 'rg --max-count=20 --hidden -n -S -C 3 "$|$"'
+    word: false
+
+  - trigger: ";:rg-case-insensitive"
+    replace: 'rg --max-count=20 --hidden -n -i -C 3 "$|$"'
+    word: false
+
+  - trigger: ";:rg-filename-only"
+    replace: 'rg -l --hidden -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-linenumbers"
+    replace: 'rg -n --hidden -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-invert"
+    replace: 'rg -v --hidden -n -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-word-match"
+    replace: 'rg -w --hidden -n -S "$|$"'
+    word: false
+
+  # --- Report (where + how many) ---
+  - trigger: ";:rg-count"
+    replace: 'rg -c --hidden -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-count-sorted"
+    replace: 'rg -c --hidden -S "$|$" | sort -t: -k2 -nr'
+    word: false
+
+  - trigger: ";:rg-count-total"
+    replace: 'rg -c --hidden -S "$|$" | tee /dev/tty | awk -F: ''{s+=$2} END{print "files:", NR, "hits:", s}'''
+    word: false
+
+  - trigger: ";:rg-stats"
+    replace: 'rg --stats --hidden -n -S "$|$"'
+    word: false
+
+  # --- Context (surrounding lines) ---
+  - trigger: ";:rg-context-3"
+    replace: 'rg -C 3 --hidden -n -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-context-5"
+    replace: 'rg -C 5 --hidden -n -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-before-3"
+    replace: 'rg -B 3 --hidden -n -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-before-5"
+    replace: 'rg -B 5 --hidden -n -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-after-3"
+    replace: 'rg -A 3 --hidden -n -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-after-5"
+    replace: 'rg -A 5 --hidden -n -S "$|$"'
+    word: false
+
+  # --- Scope (where to search) ---
+  - trigger: ";:rg-directory"
+    replace: 'rg --max-count=20 --hidden -n -S -C 2 "$|$" "<DIR>"'
+    word: false
+
+  - trigger: ";:rg-repos"
+    replace: 'rg --max-count=20 --hidden -n -S -C 2 "$|$" ~/repos'
+    word: false
+
+  - trigger: ";:rg-home"
+    replace: 'rg --max-count=5 --hidden -n -S -g ''!Library/**'' -g ''!Documents/**'' -g ''!Music/**'' -g ''!Movies/**'' -g ''!Pictures/**'' -g ''!Downloads/**'' -g ''!Desktop/**'' -g ''!Applications/**'' -g ''!Public/**'' -g ''!Sites/**'' -g ''!.Trash/**'' "$|$" "$HOME"'
+    word: false
+
+  - trigger: ";:rg-filetype"
+    replace: 'rg -n -S --type $|$'
+    word: false
+
+  - trigger: ";:rg-glob"
+    replace: 'rg -g "*.md" --hidden -n -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-hidden"
+    replace: "rg --max-count=20 --hidden -n -S -C 3 --glob '!.git/*' \"$|$\" ."
+    word: false
+
+  # --- Output control ---
+  - trigger: ";:rg-max-10"
+    replace: 'rg -m 10 --hidden -n -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-column"
+    replace: 'rg --column --hidden -n -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-sort-path"
+    replace: 'rg --sort path --hidden -n -S "$|$"'
+    word: false
+
+  - trigger: ";:rg-replace-preview"
+    replace: 'rg -r "$|$" "PATTERN" .'
+    word: false
+
+  # --- History / shell ---
+  - trigger: ";:rg-history"
+    replace: 'history 0 | rg -n "$|$"'
+    word: false
+
+  # --- Pipe / parse combos ---
+  - trigger: ";:rg-pipe-head"
+    replace: 'rg -n --hidden -S "$|$" | head -n 50'
+    word: false
+
+  - trigger: ";:rg-pipe-tail"
+    replace: 'rg -n --hidden -S "$|$" | tail -n 20'
+    word: false
+
+  - trigger: ";:rg-pipe-bat"
+    replace: 'rg -n --hidden -S "$|$" | bat'
+    word: false
+
+  - trigger: ";:rg-pipe-fzf"
+    replace: 'rg -n --hidden -S "$|$" | fzf'
+    word: false
+
+  - trigger: ";:rg-pipe-count"
+    replace: 'rg -c --hidden -S "$|$" | sort -t: -k2 -nr'
+    word: false
+
+  - trigger: ";:rg-json-files"
+    replace: 'rg --json --hidden -S "$|$" | jq -r ''select(.type=="match") | .data.path.text'' | sort -u'
+    word: false
+
+  - trigger: ";:rg-json-hits"
+    replace: 'rg --json --hidden -S "$|$" | jq -s ''map(select(.type=="match")) | group_by(.data.path.text) | map({file: .[0].data.path.text, hits: length}) | sort_by(-.hits)'''
+    word: false
+
+  - trigger: ";:rg-pipe-xargs-sed"
+    replace: "rg -l \"PATTERN\" | xargs sed -i '' 's/OLD/NEW/g'"
+    word: false
+
+  # ═══════════════════════════════════════════════════════
+  # Group 2: SED (;:sed-*)
+  # ═══════════════════════════════════════════════════════
+
+  - trigger: ";:sed-substitute"
+    replace: "sed 's/$|$/REPLACE/' FILE"
+    word: false
+
+  - trigger: ";:sed-substitute-all"
+    replace: "sed 's/$|$/REPLACE/g' FILE"
+    word: false
+
+  - trigger: ";:sed-substitute-range"
+    replace: "sed '5,10s/$|$/REPLACE/g' FILE"
+    word: false
+
+  - trigger: ";:sed-delete-match"
+    replace: "sed '/$|$/d' FILE"
+    word: false
+
+  - trigger: ";:sed-delete-line"
+    replace: "sed '$|$d' FILE"
+    word: false
+
+  - trigger: ";:sed-print-match"
+    replace: "sed -n '/$|$/p' FILE"
+    word: false
+
+  - trigger: ";:sed-inplace"
+    replace: "sed -i '' 's/$|$/REPLACE/g' FILE"
+    word: false
+
+  - trigger: ";:sed-inplace-backup"
+    replace: "sed -i '.bak' 's/$|$/REPLACE/g' FILE"
+    word: false
+
+  - trigger: ";:sed-insert-before"
+    replace: "sed '$|$i\\\nNEW_TEXT' FILE"
+    word: false
+
+  - trigger: ";:sed-append-after"
+    replace: "sed '$|$a\\\nNEW_TEXT' FILE"
+    word: false
+
+  - trigger: ";:sed-replace-across"
+    replace: "rg -l 'OLD_PATTERN' | xargs sed -i '' 's/OLD_PATTERN/$|$/g'"
+    word: false
+
+  # ═══════════════════════════════════════════════════════
+  # Group 3: HEAD / TAIL (;:head-* / ;:tail-*)
+  # ═══════════════════════════════════════════════════════
+
+  # --- Head (beginning of file) ---
+  - trigger: ";:head-first-10"
+    replace: 'head -n 10 $|$'
+    word: false
+
+  - trigger: ";:head-first-20"
+    replace: 'head -n 20 $|$'
+    word: false
+
+  - trigger: ";:head-first-50"
+    replace: 'head -n 50 $|$'
+    word: false
+
+  - trigger: ";:head-first-100"
+    replace: 'head -n 100 $|$'
+    word: false
+
+  - trigger: ";:head-chars"
+    replace: 'head -c $|$'
+    word: false
+
+  # --- Tail (end of file) ---
+  - trigger: ";:tail-last-10"
+    replace: 'tail -n 10 $|$'
+    word: false
+
+  - trigger: ";:tail-last-20"
+    replace: 'tail -n 20 $|$'
+    word: false
+
+  - trigger: ";:tail-last-50"
+    replace: 'tail -n 50 $|$'
+    word: false
+
+  - trigger: ";:tail-last-100"
+    replace: 'tail -n 100 $|$'
+    word: false
+
+  - trigger: ";:tail-follow"
+    replace: 'tail -f $|$'
+    word: false
+
+  - trigger: ";:tail-chars"
+    replace: 'tail -c $|$'
+    word: false
+
+  # ═══════════════════════════════════════════════════════
+  # Group 4: REGEX PATTERNS (;:rx-*)
+  # These produce full rg commands with the regex embedded.
+  # ═══════════════════════════════════════════════════════
+
+  - trigger: ";:rx-start-line"
+    replace: 'rg "^$|$" .'
+    word: false
+
+  - trigger: ";:rx-end-line"
+    replace: 'rg "$|$\\$" .'
+    word: false
+
+  - trigger: ";:rx-any-char"
+    replace: 'rg "$|$." .'
+    word: false
+
+  - trigger: ";:rx-zero-more"
+    replace: 'rg "$|$" .'
+    word: false
+
+  - trigger: ";:rx-one-more"
+    replace: 'rg "$|$.+" .'
+    word: false
+
+  - trigger: ";:rx-optional"
+    replace: 'rg "$|$?" .'
+    word: false
+
+  - trigger: ";:rx-char-class"
+    replace: 'rg "[$|$]" .'
+    word: false
+
+  - trigger: ";:rx-negate-class"
+    replace: 'rg "[^$|$]" .'
+    word: false
+
+  - trigger: ";:rx-group"
+    replace: 'rg "($|$)" .'
+    word: false
+
+  - trigger: ";:rx-or"
+    replace: 'rg "$|$\\|ALT" .'
+    word: false
+
+  - trigger: ";:rx-digit"
+    replace: 'rg "\\d$|$" .'
+    word: false
+
+  - trigger: ";:rx-word-boundary"
+    replace: 'rg "\\b$|$\\b" .'
+    word: false
+
+  - trigger: ";:rx-non-greedy"
+    replace: 'rg ".?$|$" .'
+    word: false
+
+  - trigger: ";:rx-lookahead"
+    replace: 'rg ".(?=$|$)" .'
+    word: false
+
+  - trigger: ";:rx-lookbehind"
+    replace: 'rg "(?<=$|$)." .'
+    word: false
+
+  # ═══════════════════════════════════════════════════════
+  # Group 5: GIT CONCEPTS (;:git-*)
+  # Not basic commands (you have ;ga, ;gc, ;gp for speed).
+  # This is the "I've heard of X but don't know the command" layer.
+  # Search by concept: "graph", "undo", "diff", "stash", "reflog"...
+  # ═══════════════════════════════════════════════════════
+
+  # --- Viewing / Graph ---
+  - trigger: ";:git-graph"
+    replace: "git log --oneline --graph --decorate --all -n 30"
+    word: false
+
+  - trigger: ";:git-graph-detailed"
+    replace: "git log --graph --decorate --all --oneline --stat -n 20"
+    word: false
+
+  - trigger: ";:git-graph-current"
+    replace: "git log --oneline --graph --decorate -n 30"
+    word: false
+
+  - trigger: ";:git-log-author"
+    replace: 'git log --author="$|$" --oneline -n 20'
+    word: false
+
+  - trigger: ";:git-log-since"
+    replace: "git log --since='$|$' --oneline --decorate"
+    word: false
+
+  - trigger: ";:git-log-file"
+    replace: 'git log --oneline --follow -- "$|$"'
+    word: false
+
+  - trigger: ";:git-log-patch"
+    replace: 'git log -p -n 10 -- "$|$"'
+    word: false
+
+  - trigger: ";:git-show"
+    replace: 'git show $|$'
+    word: false
+
+  - trigger: ";:git-show-stat"
+    replace: 'git show --stat $|$'
+    word: false
+
+  - trigger: ";:git-blame"
+    replace: 'git blame $|$'
+    word: false
+
+  - trigger: ";:git-shortlog"
+    replace: "git shortlog -sn --all"
+    word: false
+
+  # --- Diff variants ---
+  - trigger: ";:git-diff"
+    replace: "git diff"
+    word: false
+
+  - trigger: ";:git-diff-staged"
+    replace: "git diff --staged"
+    word: false
+
+  - trigger: ";:git-diff-stat"
+    replace: "git diff --stat"
+    word: false
+
+  - trigger: ";:git-diff-word"
+    replace: "git diff --word-diff"
+    word: false
+
+  - trigger: ";:git-diff-file"
+    replace: 'git diff -- "$|$"'
+    word: false
+
+  - trigger: ";:git-diff-branch"
+    replace: 'git diff $|$..HEAD'
+    word: false
+
+  - trigger: ";:git-diff-tool"
+    replace: "git difftool"
+    word: false
+
+  # --- Undo / Recovery ---
+  - trigger: ";:git-reflog"
+    replace: "git reflog -n 20"
+    word: false
+
+  - trigger: ";:git-amend"
+    replace: 'git commit --amend -m "$|$"'
+    word: false
+
+  - trigger: ";:git-amend-keep"
+    replace: "git commit --amend --no-edit"
+    word: false
+
+  - trigger: ";:git-reset-soft"
+    replace: "git reset --soft HEAD~1"
+    word: false
+
+  - trigger: ";:git-reset-mixed"
+    replace: "git reset HEAD~1"
+    word: false
+
+  - trigger: ";:git-reset-hard"
+    replace: "git reset --hard HEAD~1"
+    word: false
+
+  - trigger: ";:git-reset-file"
+    replace: 'git reset HEAD -- "$|$"'
+    word: false
+
+  - trigger: ";:git-revert"
+    replace: 'git revert $|$'
+    word: false
+
+  - trigger: ";:git-restore-file"
+    replace: 'git restore "$|$"'
+    word: false
+
+  - trigger: ";:git-restore-staged"
+    replace: 'git restore --staged "$|$"'
+    word: false
+
+  # --- Stash ---
+  - trigger: ";:git-stash"
+    replace: "git stash push -m \"$|$\""
+    word: false
+
+  - trigger: ";:git-stash-list"
+    replace: "git stash list"
+    word: false
+
+  - trigger: ";:git-stash-pop"
+    replace: "git stash pop"
+    word: false
+
+  - trigger: ";:git-stash-apply"
+    replace: "git stash apply"
+    word: false
+
+  - trigger: ";:git-stash-show"
+    replace: "git stash show -p"
+    word: false
+
+  - trigger: ";:git-stash-drop"
+    replace: "git stash drop"
+    word: false
+
+  # --- Branch / Remote ---
+  - trigger: ";:git-branch-create"
+    replace: 'git checkout -b $|$'
+    word: false
+
+  - trigger: ";:git-branch-delete"
+    replace: 'git branch -d $|$'
+    word: false
+
+  - trigger: ";:git-branch-delete-force"
+    replace: 'git branch -D $|$'
+    word: false
+
+  - trigger: ";:git-branch-rename"
+    replace: 'git branch -m $|$'
+    word: false
+
+  - trigger: ";:git-fetch-prune"
+    replace: "git fetch --all --prune"
+    word: false
+
+  - trigger: ";:git-merge-no-ff"
+    replace: 'git merge --no-ff $|$'
+    word: false
+
+  - trigger: ";:git-rebase-interactive"
+    replace: "git rebase -i HEAD~$|$"
+    word: false
+
+  - trigger: ";:git-cherry-pick"
+    replace: 'git cherry-pick $|$'
+    word: false
+
+  # --- Cleanup ---
+  - trigger: ";:git-clean-dry"
+    replace: "git clean -n -d"
+    word: false
+
+  - trigger: ";:git-clean-force"
+    replace: "git clean -fd"
+    word: false
+
+  # --- Tags ---
+  - trigger: ";:git-tag"
+    replace: 'git tag -a $|$ -m ""'
+    word: false
+
+  - trigger: ";:git-tag-list"
+    replace: "git tag -l"
+    word: false
+
+  - trigger: ";:git-tag-push"
+    replace: 'git push origin $|$'
+    word: false
+
+  # --- Worktree ---
+  - trigger: ";:git-worktree-add"
+    replace: 'git worktree add $|$'
+    word: false
+
+  - trigger: ";:git-worktree-list"
+    replace: "git worktree list"
+    word: false
+
+  - trigger: ";:git-worktree-remove"
+    replace: 'git worktree remove $|$'
+    word: false
+
+  # --- Bisect (binary search for bugs) ---
+  - trigger: ";:git-bisect-start"
+    replace: 'git bisect start $|$'
+    word: false
+
+  - trigger: ";:git-bisect-bad"
+    replace: "git bisect bad"
+    word: false
+
+  - trigger: ";:git-bisect-good"
+    replace: 'git bisect good $|$'
+    word: false
+
+  - trigger: ";:git-bisect-reset"
+    replace: "git bisect reset"
+    word: false
+
+  # ═══════════════════════════════════════════════════════
+  # Group 6: NEOVIM COMMAND PALETTE (;:nv-*)
+  # Things you type inside Neovim's command mode (:).
+  # Search by concept: "telescope", "lsp", "diagnostic",
+  # "obsidian", "plugin", "health", "format"...
+  # ═══════════════════════════════════════════════════════
+
+  # --- Plugin Management ---
+  - trigger: ";:nv-lazy"
+    replace: ":Lazy"
+    word: false
+
+  - trigger: ";:nv-lazy-sync"
+    replace: ":Lazy sync"
+    word: false
+
+  - trigger: ";:nv-lazy-log"
+    replace: ":Lazy log"
+    word: false
+
+  - trigger: ";:nv-lazy-profile"
+    replace: ":Lazy profile"
+    word: false
+
+  - trigger: ";:nv-lazy-clean"
+    replace: ":Lazy clean"
+    word: false
+
+  - trigger: ";:nv-mason"
+    replace: ":Mason"
+    word: false
+
+  - trigger: ";:nv-mason-log"
+    replace: ":MasonLog"
+    word: false
+
+  - trigger: ";:nv-checkhealth"
+    replace: ":checkhealth"
+    word: false
+
+  - trigger: ";:nv-health-lsp"
+    replace: ":checkhealth lsp"
+    word: false
+
+  - trigger: ";:nv-health-telescope"
+    replace: ":checkhealth telescope"
+    word: false
+
+  # --- Telescope (fuzzy finding inside nvim) ---
+  - trigger: ";:nv-telescope-files"
+    replace: ":Telescope find_files"
+    word: false
+
+  - trigger: ";:nv-telescope-grep"
+    replace: ":Telescope live_grep"
+    word: false
+
+  - trigger: ";:nv-telescope-buffers"
+    replace: ":Telescope buffers"
+    word: false
+
+  - trigger: ";:nv-telescope-keymaps"
+    replace: ":Telescope keymaps"
+    word: false
+
+  - trigger: ";:nv-telescope-help"
+    replace: ":Telescope help_tags"
+    word: false
+
+  - trigger: ";:nv-telescope-recent"
+    replace: ":Telescope oldfiles"
+    word: false
+
+  - trigger: ";:nv-telescope-grep-word"
+    replace: ":Telescope grep_string"
+    word: false
+
+  - trigger: ";:nv-telescope-symbols"
+    replace: ":Telescope symbols"
+    word: false
+
+  - trigger: ";:nv-telescope-diagnostics"
+    replace: ":Telescope diagnostics"
+    word: false
+
+  - trigger: ";:nv-telescope-git-files"
+    replace: ":Telescope git_files"
+    word: false
+
+  - trigger: ";:nv-telescope-git-commits"
+    replace: ":Telescope git_commits"
+    word: false
+
+  - trigger: ";:nv-telescope-git-branches"
+    replace: ":Telescope git_branches"
+    word: false
+
+  - trigger: ";:nv-telescope-git-status"
+    replace: ":Telescope git_status"
+    word: false
+
+  - trigger: ";:nv-telescope-git-stash"
+    replace: ":Telescope git_stash"
+    word: false
+
+  - trigger: ";:nv-telescope-resume"
+    replace: ":Telescope resume"
+    word: false
+
+  # --- LSP (Language Server Protocol) ---
+  - trigger: ";:nv-lsp-info"
+    replace: ":LspInfo"
+    word: false
+
+  - trigger: ";:nv-lsp-restart"
+    replace: ":LspRestart"
+    word: false
+
+  - trigger: ";:nv-lsp-log"
+    replace: ":LspLog"
+    word: false
+
+  - trigger: ";:nv-lsp-references"
+    replace: ":LspReferences"
+    word: false
+
+  - trigger: ";:nv-lsp-definition"
+    replace: ":LspDefinition"
+    word: false
+
+  - trigger: ";:nv-lsp-type-definition"
+    replace: ":LspTypeDefinition"
+    word: false
+
+  - trigger: ";:nv-lsp-declaration"
+    replace: ":LspDeclaration"
+    word: false
+
+  - trigger: ";:nv-lsp-implementations"
+    replace: ":LspImplementations"
+    word: false
+
+  - trigger: ";:nv-lsp-hover"
+    replace: ":LspHover"
+    word: false
+
+  - trigger: ";:nv-lsp-rename"
+    replace: ":LspRename"
+    word: false
+
+  - trigger: ";:nv-lsp-code-action"
+    replace: ":LspCodeAction"
+    word: false
+
+  - trigger: ";:nv-lsp-format"
+    replace: ":LspFormat"
+    word: false
+
+  - trigger: ";:nv-lsp-signature"
+    replace: ":LspSignatureHelp"
+    word: false
+
+  # --- Diagnostics ---
+  - trigger: ";:nv-diagnostic-list"
+    replace: ":Telescope diagnostics"
+    word: false
+
+  - trigger: ";:nv-diagnostic-next"
+    replace: ":cnext"
+    word: false
+
+  - trigger: ";:nv-diagnostic-prev"
+    replace: ":cprev"
+    word: false
+
+  - trigger: ";:nv-diagnostic-loclist"
+    replace: ":lopen"
+    word: false
+
+  # --- Obsidian.nvim (inside neovim) ---
+  - trigger: ";:nv-obsidian-search"
+    replace: ":ObsidianSearch $|$"
+    word: false
+
+  - trigger: ";:nv-obsidian-new"
+    replace: ":ObsidianNew $|$"
+    word: false
+
+  - trigger: ";:nv-obsidian-today"
+    replace: ":ObsidianToday"
+    word: false
+
+  - trigger: ";:nv-obsidian-yesterday"
+    replace: ":ObsidianYesterday"
+    word: false
+
+  - trigger: ";:nv-obsidian-backlinks"
+    replace: ":ObsidianBacklinks"
+    word: false
+
+  - trigger: ";:nv-obsidian-tags"
+    replace: ":ObsidianTags"
+    word: false
+
+  - trigger: ";:nv-obsidian-template"
+    replace: ":ObsidianTemplate"
+    word: false
+
+  - trigger: ";:nv-obsidian-open"
+    replace: ":ObsidianOpen"
+    word: false
+
+  - trigger: ";:nv-obsidian-quick"
+    replace: ":ObsidianQuickSwitch"
+    word: false
+
+  - trigger: ";:nv-obsidian-link"
+    replace: ":ObsidianLink"
+    word: false
+
+  - trigger: ";:nv-obsidian-link-new"
+    replace: ":ObsidianLinkNew"
+    word: false
+
+  - trigger: ";:nv-obsidian-workspace"
+    replace: ":ObsidianWorkspace $|$"
+    word: false
+
+  - trigger: ";:nv-obsidian-paste"
+    replace: ":ObsidianPasteImg"
+    word: false
+
+  # --- UI / Navigation ---
+  - trigger: ";:nv-tree"
+    replace: ":Neotree"
+    word: false
+
+  - trigger: ";:nv-tree-find"
+    replace: ":Neotree reveal"
+    word: false
+
+  - trigger: ";:nv-terminal"
+    replace: ":ToggleTerm"
+    word: false
+
+  - trigger: ";:nv-symbols"
+    replace: ":AerialOpen"
+    word: false
+
+  - trigger: ";:nv-outline"
+    replace: ":SymbolsOutline"
+    word: false
+
+  - trigger: ";:nv-undotree"
+    replace: ":UndotreeToggle"
+    word: false
+
+  - trigger: ";:nv-spectre"
+    replace: ":Spectre"
+    word: false
+
+  - trigger: ";:nv-trouble"
+    replace: ":Trouble"
+    word: false
+
+  - trigger: ";:nv-trouble-document"
+    replace: ":Trouble document_diagnostics"
+    word: false
+
+  - trigger: ";:nv-trouble-workspace"
+    replace: ":Trouble workspace_diagnostics"
+    word: false
+
+  - trigger: ";:nv-trouble-quickfix"
+    replace: ":Trouble quickfix"
+    word: false
+
+  - trigger: ";:nv-trouble-references"
+    replace: ":Trouble lsp_references"
+    word: false
+
+  # --- Neogit (inside neovim) ---
+  - trigger: ";:nv-neogit"
+    replace: ":Neogit"
+    word: false
+
+  - trigger: ";:nv-neogit-commit"
+    replace: ":Neogit commit"
+    word: false
+
+  - trigger: ";:nv-neogit-branch"
+    replace: ":Neogit branch"
+    word: false
+
+  - trigger: ";:nv-neogit-log"
+    replace: ":Neogit log"
+    word: false
+
+  - trigger: ";:nv-neogit-reflog"
+    replace: ":Neogit reflog"
+    word: false
+
+  - trigger: ";:nv-neogit-stash"
+    replace: ":Neogit stash"
+    word: false
+
+  # --- General nvim ---
+  - trigger: ";:nv-source"
+    replace: ":source %"
+    word: false
+
+  - trigger: ";:nv-messages"
+    replace: ":messages"
+    word: false
+
+  - trigger: ";:nv-registers"
+    replace: ":registers"
+    word: false
+
+  - trigger: ";:nv-highlight-clear"
+    replace: ":nohlsearch"
+    word: false
+
+  - trigger: ";:nv-colorscheme"
+    replace: ":Telescope colorscheme"
+    word: false
+
+  - trigger: ";:nv-inspect"
+    replace: ":Inspect"
+    word: false
+
+  - trigger: ";:nv-treesitter"
+    replace: ":TSInstallInfo"
+    word: false
+
+  - trigger: ";:nv-map-clear"
+    replace: ":mapclear"
+    word: false

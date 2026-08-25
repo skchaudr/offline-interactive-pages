@@ -1,0 +1,62 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# GRAPHIFY — Knowledge-graph CLI shortcuts
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# MNEMONICS (actual triggers):
+#   ;grpe / ;grp e     = extract . / extract <path>
+#   ;grpec / ;grec␠   = extract Rust cwd / Rust <path> (--cargo --no-viz)
+#   ;grpu / ;grp u     = update . / update <path>
+#   ;grp q             = query
+#   ;grpp              = path A → B (cursor in first arg)
+#   ;grp x             = explain
+#
+# Compact vs spaced: ;grpe and ;grp e are separate matches (word: false).
+# Trailing space: ;grec␠ = extract <path> with Rust flags.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # ── Extract ───────────────────────────────────────────────────────────────
+
+  - trigger: ";grpe"
+    replace: "graphify extract ."
+    word: false
+
+  - trigger: ";grp e"
+    replace: "graphify extract $|$"
+    word: false
+
+  # ── Extract (Rust / Cargo) ───────────────────────────────────────────────
+
+  - trigger: ";grpec"
+    replace: "graphify extract . --cargo --no-viz"
+    word: false
+
+  - trigger: ";grec "
+    replace: "graphify extract $|$ --cargo --no-viz"
+    word: false
+
+  # ── Update (code-only re-extract, no LLM) ───────────────────────────────
+
+  - trigger: ";grpu"
+    replace: "graphify update ."
+    word: false
+
+  - trigger: ";grp u"
+    replace: "graphify update $|$"
+    word: false
+
+  # ── Query / path / explain ───────────────────────────────────────────────
+
+  - trigger: ";grp q"
+    replace: 'graphify query "$|$"'
+    word: false
+
+  - trigger: ";grpp"
+    replace: 'graphify path "$|$" ""'
+    word: false
+
+  - trigger: ";grp x"
+    replace: 'graphify explain "$|$"'
+    word: false

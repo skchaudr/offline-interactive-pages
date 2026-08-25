@@ -1,0 +1,122 @@
+# Taskdog triggers.
+#
+# Four you actually need:
+#
+#   ;tt / ;task   capture a task - popup, works in any app
+#   ;dt           same, prefixed with today's date
+#   ;now          what to work on - ranked
+#   ;tdh          THE HUB - every taskdog action in one picker
+#   ;done         complete a task
+#
+# Everything rarer lives under the `;td` namespace, so you type `;td` and add a
+# letter rather than memorising anything: ;tdc ;tdl ;tdg ;tds
+#
+# `;td` itself is deliberately NOT a trigger. espanso expands on the FIRST
+# match, so a bare `;td` makes every `;td*` unreachable - exactly how the old
+# `;tdd` came to never fire.
+#
+# The popup IS espanso's form. swiftDialog looks better and was used here for
+# that reason, but its select fields wedge the dialog the moment you tab into
+# one and press an arrow key, and a capture popup has to be keyboard-drivable.
+# The shell var calls td-capture-dialog, which builds the form spec and does
+# the add.
+#
+# The capture vars launch DETACHED (`&`) and return immediately. A shell var
+# blocks the espanso worker until it exits, and the worker is what holds the
+# keyboard hook - so waiting on a GUI that you then have to type into is a
+# deadlock waiting to happen. Detached, the popup outlives the expansion.
+#
+# Notes:
+#   1. A var is only evaluated if something references it. A match with
+#      `replace: ""` and an unreferenced shell var runs nothing and inserts
+#      nothing, silently, with no log line.
+#   2. Shell vars run NON-INTERACTIVE, so ~/.local/bin is not on PATH.
+#      Use absolute paths.
+#   3. `espanso match list` re-reads from disk, so it shows your edits even
+#      when the running worker has not picked them up. It proves nothing about
+#      what is live - check the worker's start time with `ps` instead. If the
+#      daemon logs "restarting worker process" but the worker PID does not
+#      change, it is wedged: `espanso stop && espanso start`.
+#   4. Before adding a trigger, check it neither shadows nor is shadowed by one
+#      of the ~800 already here.
+matches:
+  # ── The hub ──────────────────────────────────────────────────────────────
+  # When you cannot remember which trigger you want, this is the one to reach
+  # for: td-hub lists every Taskdog action from the shared fzf catalog,
+  # previews `td now` beside the selection, and runs what you pick. Typed
+  # rather than spawned, like the other `;td*` rows -- it belongs in the
+  # terminal you are already in.
+  - trigger: ";tdh"
+    replace: "td-hub"
+    word: false
+
+  # ── Capture: popup, runs taskdog directly, types nothing back ─────────────
+
+  # One match, two triggers - an alias, not a duplicate entry.
+  # Priority/estimate/due default to normal/1h/none, so submitting without
+  # touching them still costs zero decisions - but `now` gets ranking keys.
+  - triggers: [";tt", ";task"]
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: "out"
+        type: "shell"
+        params:
+          cmd: |
+            nohup "$HOME/.dotfiles/zsh/bin/td-capture-dialog" "" >/dev/null 2>&1 &
+            printf ''
+
+  # ;dt = dated capture.
+  - trigger: ";dt"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: "out"
+        type: "shell"
+        params:
+          cmd: |
+            nohup "$HOME/.dotfiles/zsh/bin/td-capture-dialog" "$(date '+%Y-%m-%d') " >/dev/null 2>&1 &
+            printf ''
+
+  # ── Review: these type the command, you press Enter ───────────────────────
+
+  # ;now = what to work on. Same verb as the CLI, `td now`.
+  - trigger: ";now"
+    replace: "td now"
+    word: false
+
+  # ;done = complete a task. `done` rejects a PENDING task, so if it was never
+  # started, run `td start <id>` first.
+  - trigger: ";done"
+    replace: "td done $|$"
+    word: false
+
+  # ── The ;td namespace: rarer commands, discoverable by prefix ─────────────
+
+  # ;tdc = capture in bulk. One task name per line, Ctrl-D to finish.
+  - trigger: ";tdc"
+    replace: "td capture"
+    word: false
+
+  # ;tda = add with the flags already typed. The popup is for when you are in
+  # another app; this is for when you are already at a prompt and would rather
+  # not leave it. Cursor lands inside the quotes, the defaults are sitting
+  # there, and you arrow right to change 5 or 1 before pressing Enter.
+  - trigger: ";tda"
+    replace: "td add \"$|$\" --priority 5 --estimate 1"
+    word: false
+
+  # ;tdl = full ledger.
+  - trigger: ";tdl"
+    replace: "td list"
+    word: false
+
+  # ;tdg = gantt view.
+  - trigger: ";tdg"
+    replace: "td gantt"
+    word: false
+
+  # ;tds = start working on a task.
+  - trigger: ";tds"
+    replace: "td start $|$"
+    word: false

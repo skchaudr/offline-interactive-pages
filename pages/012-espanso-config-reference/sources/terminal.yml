@@ -1,0 +1,329 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# TERMINAL — Shell command snippets (find, grep, pipe, etc.)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# PURPOSE:
+#   These are command-line skeletons you use in the terminal. Instead of
+#   memorizing every flag, type a short trigger to get the command structure
+#   you need — then fill in the blanks (the $|$ marks where your cursor lands).
+#
+# HOW TO USE:
+#   These work in any terminal emulator (Ghostty, iTerm2, Terminal.app, etc.).
+#   Type the trigger, Espanso expands it, then type your search term or
+#   filename where the cursor appears. Hit Enter to run the command.
+#
+# RIPGREP (rg):
+#   Speed tier (muscle memory) lives here. Full catalog: ;;r  |  concept: ;:rg-*
+#
+#   Default ;rg  = bounded everyday search (max 20 hits/file, hidden, -S, -C 3).
+#   Other ;rg* = modes you reach for without opening the palette.
+#
+#   Common flags: -n lines  -S smart-case  -i force-ci  -l files  -c counts
+#                 -C N context  --stats footer  --type X  --hidden
+#
+# PIPE COMBO TIP:
+#   A "pipe" (|) sends the output of one command into the next. These
+#   matches insert the RIGHT side of a pipe, so you type your command,
+#   then the trigger, then continue. Example:
+#     cat file.txt  [type ;freq]  →  cat file.txt | sort | uniq -c | sort -rn
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+matches:
+  # ── Search / Find ───────────────────────────────────────────────────────
+
+  # ":ff" = Find Files (by exact name)
+  # Searches for files with a specific name starting from the current dir.
+  # Example:  :ff  →  find . -name "README.md"
+  - trigger: ":ff"
+    replace: 'find . -name "$|$"'
+
+  # ";ftype" = Find files by TYPE (extension)
+  # Finds all files with a given extension.
+  # Example:  ;ftype  →  find . -type f -name "*.md"  (all Markdown files)
+  - trigger: ";ft"
+    replace: 'find . -type f -name "*.$|$"'
+
+  # ";rg " = DEFAULT everyday search (keep this one stable)
+  # max-count per file, hidden, line nums, smart-case, 3 lines context.
+  - trigger: ";rg "
+    replace: 'rg --max-count=20 --hidden -n -S -C 3 "$|$"'
+
+  # ";rgi" = case-Insensitive (force -i; otherwise same shape as default)
+  - trigger: ";rgi"
+    replace: 'rg --max-count=20 --hidden -n -i -C 3 "$|$"'
+
+  # ";rgf" = Filenames only (which files hit)
+  - trigger: ";rgf"
+    replace: 'rg -l --hidden -S "$|$"'
+
+  # ";rgc" = Counts per file, sorted high → low (where + how many)
+  - trigger: ";rgc"
+    replace: 'rg -c --hidden -S "$|$" | sort -t: -k2 -nr'
+
+  # ";rgs" = lines + --stats footer (files / matches / time)
+  - trigger: ";rgs"
+    replace: 'rg --stats --hidden -n -S "$|$"'
+
+  # ";rgt" = by Type — type type name, then "pattern"
+  - trigger: ";rgt"
+    replace: 'rg -n -S --type $|$'
+
+  # ";rgz" = hits → fzf (interactive pick)
+  - trigger: ";rgz"
+    replace: 'rg -n --hidden -S "$|$" | fzf'
+
+  # ── Probe / Inspect ─────────────────────────────────────────────────────
+
+  # ";wc" = Word Count (lines)
+  # Counts lines in a file. Useful for checking file size quickly.
+  - trigger: ";wc"
+    replace: "wc -l $|$"
+
+  # ";head" = HEAD of a file (first 20 lines)
+  # Preview the beginning of a file. Default 20 lines.
+  - trigger: ";h20"
+    replace: "head -n 20 $|$"
+
+  # ";tail" = TAIL of a file (last 20 lines)
+  # Preview the end of a file. Great for log files.
+  - trigger: ";t20"
+    replace: "tail -n 20 $|$"
+
+  # ";tailf" = TAIL Follow (watch a file live)
+  # Keep the file open and show new lines as they're written.
+  # Essential for watching log files in real time.
+  - trigger: ";tlf"
+    replace: "tail -f $|$"
+
+  # ";tree" = TREE view of directory structure
+  # Show a prettified directory tree, 2 levels deep, respecting .gitignore.
+  - trigger: ";tree"
+    replace: "tree -L 2 --gitignore $|$"
+
+  # ";stat" = file STATistics (macOS format)
+  # Shows file size in bytes and last modification time.
+  # The -f flag is macOS-specific (Linux uses -c instead).
+  - trigger: ";stat"
+    replace: 'stat -f "%z bytes — %Sm" $|$'
+
+  # ── Append / Write ──────────────────────────────────────────────────────
+
+  # ";app" = APPend text to a file
+  # The >> operator adds (appends) text to the end of a file without
+  # overwriting it. After expansion, type what to append, then the filename.
+  - trigger: ";app"
+    replace: 'echo "$|$" >> '
+
+  # ";tee" = TEE output to a file (append mode)
+  # tee sends output to both the terminal AND a file.
+  # The -a flag means append (don't overwrite).
+  - trigger: ";tee"
+    replace: "tee -a $|$"
+
+  # ── Copy / Move ─────────────────────────────────────────────────────────
+
+  # ";cpr" = CoPy Recursively
+  # Copy a directory and all its contents. The -r flag means recursive.
+  # After expansion, type the source, then the destination.
+  - trigger: ";cpr"
+    replace: "cp -r $|$ "
+
+  # ";mvf" = MoVe File
+  # Move (or rename) a file or directory.
+  - trigger: ";mvf"
+    replace: "mv $|$ "
+
+  # ── Pipe Combos ─────────────────────────────────────────────────────────
+  # These insert the RIGHT side of a pipe (|). Type the left side first,
+  # then the trigger to add the right side.
+
+  # ";freq" = FREQuency counter
+  # Sort input, count unique lines, then sort by frequency (descending).
+  # Classic pattern:  cat file.txt | sort | uniq -c | sort -rn
+  # The $|$ at the end lets you add more flags if needed.
+  - trigger: ";freq"
+    replace: "| sort | uniq -c | sort -rn$|$"
+
+  # ";xargs" = X ARGuments (execute command for each input line)
+  # Takes each line from stdin and runs a command with it.
+  # {} is the placeholder where each line gets substituted.
+  # Example:  find . -name "*.tmp" | xargs -I {} rm {}
+  - trigger: ";xargs"
+    replace: "| xargs -I {} $|$"
+
+  # ";null" = redirect errors to /dev/null (silence stderr)
+  # 2>/dev/null discards error messages (file descriptor 2 = stderr).
+  # Add this at the end of a command to hide permission errors, etc.
+  - trigger: ";null"
+    replace: "2>/dev/null$|$"
+
+  # ";pp" = Pipe (generic)
+  # A general-purpose pipe. Type the left command, then ;pp, then the right command.
+  # FIX: was ,pp (comma) — corrected to ;pp to match convention.
+  - trigger: ";pp"
+    replace: "| $|$"
+    word: false
+
+  # ";pb" = Pipe to clipboard (macOS)
+  # pbcopy is a macOS command that copies stdin to the system clipboard.
+  # Great for:  cat config.yml | pbcopy  (now it's on your clipboard)
+  - trigger: ";pbb"
+    replace: "| pbcopy"
+
+  - trigger: ";pbp"
+    replace: "pbpaste | $|$"
+  # ":pbat" = Pipe through BAT (syntax-highlighted pager)
+  # bat is like cat but with syntax highlighting. --language=help forces
+  # help-file styling, --style=plain removes line numbers/gutter.
+  # Good for making output more readable in the terminal.
+  - trigger: ":pbat"
+    replace: "| bat --language=help --style=plain"
+
+  # ── Ripgrep by file type (speed) ────────────────────────────────────────
+  # Same bounded shape as ;rg, scoped to a type.
+
+  - trigger: ";rgjs"
+    replace: 'rg --max-count=20 -n -S -C 2 --type js "$|$"'
+
+  - trigger: ";rgpy"
+    replace: 'rg --max-count=20 -n -S -C 2 --type py "$|$"'
+
+  - trigger: ";rgmd"
+    replace: 'rg --max-count=20 -n -S -C 2 --type md "$|$"'
+
+  - trigger: ";rgrs"
+    replace: 'rg --max-count=20 -n -S -C 2 --type rust "$|$"'
+
+  # ── FZF — fzf-pick (one picker, many actions) ─────────────────────────
+  #
+  #   One script: ~/bin/fzf-pick
+  #   Pick files with fzf → on Enter, do one action
+  #
+  # Action flags
+  #   (none) / -e     open in nvim
+  #   -p              print paths to stdout (pipe to agents, scripts, xargs)
+  #   -c              copy paths to clipboard (@-files in Cursor/Codex)
+  #   -t              copy note titles (basename, no extension — Obsidian wikilinks)
+  #   -x 'CMD'        run ANY command on selection (bat, git add, trash, code, …)
+  #
+  # Modifier flags (compose with any action):
+  #   -m              multi-select (auto for copy/titles/exec; use -m for multi-nvim)
+  #   -a              append clipboard instead of replace
+  #   --height SIZE   override fzf height per trigger (default 40% like Ctrl-T; e.g. 100% for vault)
+  #   --ask            legacy r/a/p prompt after pick
+  #   -- [fd args]     scope/filter: -e md, . ~/obsidian/SSD, -t f, etc.
+  #
+  # Built-in shell fzf (separate from fzf-pick):
+  #   Ctrl-T          insert path into current command line (no action)
+  #   Alt-C           cd into picked directory (needs Option-as-Meta in terminal)
+  #   ;fcd            fuzzy cd fallback when Alt-C doesn't fire
+  #
+  # Agent / creative combos (type or add your own ;fz… triggers):
+  #   fzf-pick -p | xargs cat           # dump file contents to stdout → paste in chat
+  #   fzf-pick -p -- -e md | pbcopy     # md paths → clipboard → @ in agent UI
+  #   fzf-pick -t -a                    # Obsidian titles → append clipboard → [[links]]
+  #   fzf-pick -x 'bat -n'              # syntax-highlight pick in terminal
+  #   fzf-pick -x 'git add' -m          # stage picked files
+  #   fzf-pick -x trash -m              # move picks to Trash (needs trash CLI)
+  #   fzf-pick -p -- . ~/obsidian/SSD   # scope picker to vault, print for packet prompt
+  #
+  # Anything else: type the flags, or copy a recipe and edit -x / -- scope.
+
+
+  # ;fcd = fuzzy cd (Alt+C fallback)
+  - trigger: ";fcd"
+    replace: "fcd"
+
+  # ;fz = default pick → nvim
+  - trigger: ";fv"
+    replace: "fzf-pick"
+
+  # ;fzv = pick → nvim (explicit)
+  - trigger: ";fzv"
+    replace: "fzf-pick"
+
+  # ;fzc = multi pick → copy paths (agent @-mentions, file lists)
+  - trigger: ";fzc"
+    replace: "fzf-pick -m -c"
+
+  # ;fzt = multi pick → copy Obsidian-style titles
+  - trigger: ";fzt"
+    replace: "fzf-pick -m -t"
+
+  # ;fzta = titles → append clipboard (build a wikilink list incrementally)
+  - trigger: ";fza"
+    replace: "fzf-pick -m -t -a"
+
+  # ;fzp = print paths (pipe: fzf-pick -p | xargs cat, or $(fzf-pick -p))
+  - trigger: ";fzp"
+    replace: "fzf-pick -p"
+
+  # ;fzs = multi pick → VS Code
+  - trigger: ";fzs"
+    replace: "fzf-pick -x code -m"
+
+  # ;fzmd = print paths, md only
+  - trigger: ";fzmd"
+    replace: "fzf-pick -p -- -e md"
+
+  # ;fzo = pick in Obsidian vault → nvim (relative paths, full terminal)
+  - trigger: ";fzo"
+    replace: "fzf-pick --vault ~/obsidian/SSD"
+
+  # ── FZF — other pickers ─────────────────────────────────────────────────
+
+  # ;fzr = repos-fzf (rich repo navigator)
+  - trigger: ";fzr"
+    replace: "repos-fzf"
+
+  # ;fzn = repos-fzf-simple
+  - trigger: ";fzn"
+    replace: "repos-fzf-simple"
+
+  # ;fzd = fzf-rm (multi-select delete + confirm)
+  - trigger: ";fzd"
+    replace: "fzf-rm"
+
+  # ;fzg = ftrash (multi-select → Trash)
+  - trigger: ";fzg"
+    replace: "ftrash"
+
+  # ;fzl = ls -a | fzf
+  - trigger: ";fzl"
+    replace: "fzl"
+
+  # ;fzy = alias list picker
+  - trigger: ";fzy"
+    replace: "aliases"
+
+  # ;fzh = alias picker with preview
+  - trigger: ";fzh"
+    replace: "af"
+
+  # ;fze = espf (browse espanso match list via fzf; -c copy trigger, -x exec)
+  - trigger: ";fze"
+    replace: "espf"
+
+  # ;fzb = agent-runs (fzf over ~/.cache/ai-agents — read grkbg/pir/cdx captures)
+  - trigger: ";fzb"
+    replace: "agent-runs"
+
+  # ;fzw = pick file → grok review → persist + clipboard + nvim
+  # NOTE: not ;fzrev — ;fzr (repos-fzf) prefix-eats it.
+  - trigger: ";fzw"
+    replace: "fz-workflow-review"
+
+  # ;fzmu = mux-cmd (herdr + tmux one palette; type herdr/tmux in fzf to filter)
+  # NOTE: not ;fzm — that prefix-eats ;fzmd. Same class: no ;fzhd/;fztm (;fzh/;fzt).
+  - trigger: ";fzmu"
+    replace: "mux-cmd"
+
+  # ── FZF — hub (catalog / overview) ──────────────────────────────────────
+
+  # ;fm = fz-hub (pick a picker — descriptions + launch)
+  # Keep this short; do not add any trigger starting with ;fm…
+  # Needs Clipboard backend (see config/default.yml) — Inject yields f;fm in Ghostty.
+  - trigger: ";fm"
+    replace: "fz-hub"
+    word: false

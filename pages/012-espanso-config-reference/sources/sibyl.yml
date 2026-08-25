@@ -1,0 +1,166 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# SIBYL — Memory loop, graph, tasks, sources
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# Prefix:  ;sy␠  (semicolon s y space)  →  sibyl
+#
+# Spaced (type the prefix, then the letter):
+#   ;sy c   context          ;sy r   remember         ;sy f   reflect
+#   ;sy a   capture          ;sy k   correct          ;sy e   explore
+#   ;sy s   show             ;sy t   task list        ;sy ts  task start
+#   ;sy tc  task complete    ;sy y   synthesis draft  ;sy w   crawl add
+#   ;sy i   ingest           ;sy o   docs list        ;sy p   project link
+#   ;sy rr  remember --kind rule
+#
+# Compact (hottest four, no space):
+#   ;syc  context    ;syr  remember    ;sye  explore    ;sysh  show
+#
+# Picker (the loop, visible):
+#   ;sycall   sibyl-call     ;;sy   choice palette
+#
+# Full reference: match/sibyl.md
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # ── Prefix + picker ──────────────────────────────────────────────────────
+
+  - trigger: ";sy "
+    replace: "sibyl $|$"
+    word: false
+
+  - trigger: ";sycall"
+    replace: "sibyl-call"
+    word: false
+
+  - trigger: ";;sy"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";sycall · memory-loop picker"
+              id: "sibyl-call"
+            - label: ";sy c · context"
+              id: 'sibyl context "$|$"'
+            - label: ";sy r · remember"
+              id: 'sibyl remember "$|$" ""'
+            - label: ";sy f · reflect --persist"
+              id: 'sibyl reflect "$|$" --persist'
+            - label: ";sy a · capture"
+              id: 'sibyl capture "$|$"'
+            - label: ";sy k · correct"
+              id: "sibyl correct $|$"
+            - label: ";sy e · explore related"
+              id: "sibyl explore related $|$"
+            - label: ";sy s · show"
+              id: "sibyl show $|$"
+            - label: ";sy t · task list"
+              id: "sibyl task list --status todo,doing"
+            - label: ";sy ts · task start"
+              id: "sibyl task start $|$"
+            - label: ";sy tc · task complete"
+              id: 'sibyl task complete $|$ --learnings "$|$"'
+            - label: ";sy y · synthesis draft"
+              id: 'sibyl synthesis draft "$|$"'
+            - label: ";sy w · crawl add"
+              id: 'sibyl crawl add "$|$" --name ""'
+            - label: ";sy i · ingest claude-code"
+              id: "sibyl ingest claude-code $|$"
+            - label: ";sy o · docs list"
+              id: "sibyl docs list"
+            - label: ";sy p · project link"
+              id: "sibyl project link $|$"
+            - label: ";sy rr · remember --kind rule"
+              id: 'sibyl remember "$|$" "" --kind rule'
+
+  # ── Memory loop ──────────────────────────────────────────────────────────
+
+  - trigger: ";sy c"
+    replace: 'sibyl context "$|$"'
+    word: false
+
+  - trigger: ";syc"
+    replace: 'sibyl context "$|$"'
+    word: false
+
+  - trigger: ";sy r"
+    replace: 'sibyl remember "$|$" ""'
+    word: false
+
+  - trigger: ";syr"
+    replace: 'sibyl remember "$|$" ""'
+    word: false
+
+  - trigger: ";sy rr"
+    replace: 'sibyl remember "$|$" "" --kind rule'
+    word: false
+
+  - trigger: ";sy f"
+    replace: 'sibyl reflect "$|$" --persist'
+    word: false
+
+  - trigger: ";sy a"
+    replace: 'sibyl capture "$|$"'
+    word: false
+
+  - trigger: ";sy k"
+    replace: "sibyl correct $|$"
+    word: false
+
+  # ── Knowledge & graph ────────────────────────────────────────────────────
+
+  - trigger: ";sy e"
+    replace: "sibyl explore related $|$"
+    word: false
+
+  - trigger: ";sye"
+    replace: "sibyl explore related $|$"
+    word: false
+
+  - trigger: ";sy s"
+    replace: "sibyl show $|$"
+    word: false
+
+  - trigger: ";sysh"
+    replace: "sibyl show $|$"
+    word: false
+
+  # ── Task workflow ────────────────────────────────────────────────────────
+
+  - trigger: ";sy t"
+    replace: "sibyl task list --status todo,doing"
+    word: false
+
+  - trigger: ";sy ts"
+    replace: "sibyl task start $|$"
+    word: false
+
+  - trigger: ";sy tc"
+    replace: 'sibyl task complete $|$ --learnings "$|$"'
+    word: false
+
+  # ── Synthesis, sources, projects ─────────────────────────────────────────
+
+  - trigger: ";sy y"
+    replace: 'sibyl synthesis draft "$|$"'
+    word: false
+
+  - trigger: ";sy w"
+    replace: 'sibyl crawl add "$|$" --name ""'
+    word: false
+
+  - trigger: ";sy i"
+    replace: "sibyl ingest claude-code $|$"
+    word: false
+
+  - trigger: ";sy o"
+    replace: "sibyl docs list"
+    word: false
+
+  - trigger: ";sy p"
+    replace: "sibyl project link $|$"
+    word: false

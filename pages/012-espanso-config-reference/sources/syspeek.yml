@@ -1,0 +1,152 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# SYSPEEK — macOS system monitor quick-fire triggers
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# TRIGGER SCHEME: ;mem* = syspeek  (compact, no spaces — spaces were unreliable)
+#   ;;mem / ;mem-list   Palettes
+#   ;mems               summary
+#   ;mempr              pressure     (;memp = memory_pressure in sys-palettes)
+#   ;memr               processes --sort memory
+#   ;memc               processes --sort cpu
+#   ;memn               processes --sort name
+#   ;mempi              processes --sort pid
+#   ;memg␠              processes --group  (space — so ;memgh can fire)
+#   ;meml               processes -n LIMIT
+#   ;memt               processes --threshold MB
+#   ;memk␠              kill PID           (space — so ;memkf can fire)
+#   ;memkf              kill -f PID
+#   ;memw               processes --group --watch
+#   ;memh␠              syspeek -h         (space — so ;memhp can fire)
+#   ;memhp              syspeek processes -h
+#   ;memp␠              memory_pressure in sys-palettes (space — so ;mempr/;mempi live)
+#
+# REQUIRES: syspeek on PATH. First ;memc has ~0.5s warm-up for accurate CPU.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # PALETTES
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - trigger: ";;mem"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";mems  summary"
+              id: "syspeek summary"
+            - label: ";mempr  pressure"
+              id: "syspeek pressure"
+            - label: ";memr  sort memory"
+              id: "syspeek processes --sort memory"
+            - label: ";memc  sort cpu"
+              id: "syspeek processes --sort cpu"
+            - label: ";memn  sort name"
+              id: "syspeek processes --sort name"
+            - label: ";mempi  sort pid"
+              id: "syspeek processes --sort pid"
+            - label: ";memg␠  group"
+              id: "syspeek processes --group"
+            - label: ";meml  limit (type n)"
+              id: "syspeek processes -n $|$"
+            - label: ";memt  threshold MB"
+              id: 'syspeek processes --threshold $|$'
+            - label: ";memw  group --watch"
+              id: "syspeek processes --group --watch"
+            - label: ";memk␠  kill"
+              id: "syspeek kill $|$"
+            - label: ";memkf  kill -f"
+              id: "syspeek kill -f $|$"
+            - label: ";memh␠  help"
+              id: "syspeek -h"
+            - label: ";memhp  processes help"
+              id: "syspeek processes -h"
+
+  - trigger: ";mem-list"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";mems  summary"
+              id: "syspeek summary"
+            - label: ";mempr  pressure"
+              id: "syspeek pressure"
+            - label: ";memr  sort memory"
+              id: "syspeek processes --sort memory"
+            - label: ";memc  sort cpu"
+              id: "syspeek processes --sort cpu"
+            - label: ";memg␠  group"
+              id: "syspeek processes --group"
+            - label: ";memkf  kill -f"
+              id: "syspeek kill -f $|$"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SUBCOMMANDS (compact — no space-chaining)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - trigger: ";mems"
+    replace: "syspeek summary"
+    word: false
+
+  - trigger: ";mempr"
+    replace: "syspeek pressure"
+    word: false
+
+  - trigger: ";memr"
+    replace: "syspeek processes --sort memory"
+    word: false
+
+  - trigger: ";memc"
+    replace: "syspeek processes --sort cpu"
+    word: false
+
+  - trigger: ";memn"
+    replace: "syspeek processes --sort name"
+    word: false
+
+  - trigger: ";mempi"
+    replace: "syspeek processes --sort pid"
+    word: false
+
+  # trailing space so ;memgh (sys-palettes) stays reachable
+  - trigger: ";memg "
+    replace: "syspeek processes --group"
+    word: false
+
+  - trigger: ";meml"
+    replace: "syspeek processes -n $|$"
+    word: false
+
+  - trigger: ";memt"
+    replace: "syspeek processes --threshold $|$"
+    word: false
+
+  - trigger: ";memw"
+    replace: "syspeek processes --group --watch"
+    word: false
+
+  # trailing space so ;memkf is reachable (espanso#178 shortest-match)
+  - trigger: ";memk "
+    replace: "syspeek kill $|$"
+    word: false
+
+  - trigger: ";memkf"
+    replace: "syspeek kill -f $|$"
+    word: false
+
+  # trailing space so ;memhp is reachable
+  - trigger: ";memh "
+    replace: "syspeek -h"
+    word: false
+
+  - trigger: ";memhp"
+    replace: "syspeek processes -h"
+    word: false

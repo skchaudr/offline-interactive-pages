@@ -1,0 +1,290 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# HEADLESS AI ONE-SHOTS — clean answers + agent-runs
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Interactive CLIs stay unchanged: grok, pi, codex, claude, agy, hermes.
+# Shell wrappers: ~/.dotfiles/zsh/modules/31-agent-capture.zsh
+# Answer logs:    ~/.cache/ai-agents/<agent>/latest.txt
+# Diagnostics:    ~/.cache/ai-agents/.diagnostics/<agent>.log
+#
+# Short trigger = background dispatch; add f = foreground.
+# Input suffix: p = pipe, c = clipboard.
+# Codex model letter: s = Sol/heavy, t = Terra/medium, l = Luna/light.
+# Default Codex route is Terra.
+#
+#   ;grk  ;pi  ;cdx  ;cla  ;agy  ;hrm  background → agent-runs
+#   ;grkf ;pif ;cdxf ;claf ;agyf ;hrmf clean foreground answer
+#   ;cdxs ;cdxt ;cdxl                  Codex 5.6 model routes
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  - trigger: ";acc"
+    replace: 'agent-call'
+    word: false
+
+  - trigger: ";acr"
+    replace: 'agent-runs'
+    word: false
+
+  - trigger: ";;ai"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";grk · Grok bg"
+              id: 'grkbg "$|$"'
+            - label: ";pi · Pi bg"
+              id: 'pibg "$|$"'
+            - label: ";cdxl · Codex Luna light bg"
+              id: 'cdxlbg "$|$"'
+            - label: ";cdxt · Codex Terra medium bg"
+              id: 'cdxtbg "$|$"'
+            - label: ";cdxs · Codex Sol heavy bg"
+              id: 'cdxsbg "$|$"'
+            - label: ";cla · Claude bg"
+              id: 'cldbg "$|$"'
+            - label: ";agy · Antigravity bg"
+              id: 'agybg "$|$"'
+            - label: ";hrm · Hermes bg"
+              id: 'hrmbg "$|$"'
+            - label: ";grkf · Grok fg"
+              id: 'grk "$|$"'
+            - label: ";pif · Pi fg"
+              id: 'pir "$|$"'
+            - label: ";cdxf · Codex Terra fg"
+              id: 'cdx "$|$"'
+            - label: ";claf · Claude fg"
+              id: 'cld "$|$"'
+            - label: ";agyf · Antigravity fg"
+              id: 'agyr "$|$"'
+            - label: ";hrmf · Hermes fg"
+              id: 'hrm "$|$"'
+            - label: ";fzb · browse runs"
+              id: "agent-runs"
+
+  # Pi — background default; TUI remains `pi`.
+  - trigger: ";pi "
+    replace: 'pibg "$|$"'
+    word: false
+
+  - trigger: ";pip"
+    replace: '| pibg "$|$"'
+    word: false
+
+  - trigger: ";pic"
+    replace: 'pbpaste | pibg "$|$"'
+    word: false
+
+  - trigger: ";pif "
+    replace: 'pir "$|$"'
+    word: false
+
+  - trigger: ";pifp"
+    replace: '| pir "$|$"'
+    word: false
+
+  - trigger: ";pifc"
+    replace: 'pbpaste | pir "$|$"'
+    word: false
+
+  # Codex — Terra default; explicit s/t/l model routes; TUI remains `codex`.
+  - trigger: ";cdx "
+    replace: 'cdxbg "$|$"'
+    word: false
+
+  - trigger: ";cdxp"
+    replace: '| cdxbg "$|$"'
+    word: false
+
+  - trigger: ";cdxc"
+    replace: 'pbpaste | cdxbg "$|$"'
+    word: false
+
+  - trigger: ";cdxs "
+    replace: 'cdxsbg "$|$"'
+    word: false
+
+  - trigger: ";cdxsp"
+    replace: '| cdxsbg "$|$"'
+    word: false
+
+  - trigger: ";cdxsc"
+    replace: 'pbpaste | cdxsbg "$|$"'
+    word: false
+
+  - trigger: ";cdxt "
+    replace: 'cdxtbg "$|$"'
+    word: false
+
+  - trigger: ";cdxtp"
+    replace: '| cdxtbg "$|$"'
+    word: false
+
+  - trigger: ";cdxtc"
+    replace: 'pbpaste | cdxtbg "$|$"'
+    word: false
+
+  - trigger: ";cdxl "
+    replace: 'cdxlbg "$|$"'
+    word: false
+
+  - trigger: ";cdxlp"
+    replace: '| cdxlbg "$|$"'
+    word: false
+
+  - trigger: ";cdxlc"
+    replace: 'pbpaste | cdxlbg "$|$"'
+    word: false
+
+  - trigger: ";cdxf "
+    replace: 'cdx "$|$"'
+    word: false
+
+  - trigger: ";cdxfp"
+    replace: '| cdx "$|$"'
+    word: false
+
+  - trigger: ";cdxfc"
+    replace: 'pbpaste | cdx "$|$"'
+    word: false
+
+  - trigger: ";cdxfs "
+    replace: 'cdxs "$|$"'
+    word: false
+
+  - trigger: ";cdxft "
+    replace: 'cdxt "$|$"'
+    word: false
+
+  - trigger: ";cdxfl "
+    replace: 'cdxl "$|$"'
+    word: false
+
+  # Grok — background default + brevity wrapper; TUI remains `grok`.
+  - trigger: ";grk "
+    replace: 'grkbg "$|$"'
+    word: false
+
+  - trigger: ";grkp"
+    replace: '| grkbg "$|$"'
+    word: false
+
+  - trigger: ";grkc"
+    replace: 'pbpaste | grkbg "$|$"'
+    word: false
+
+  - trigger: ";grkf "
+    replace: 'grk "$|$"'
+    word: false
+
+  - trigger: ";grkfp"
+    replace: '| grk "$|$"'
+    word: false
+
+  - trigger: ";grkfc"
+    replace: 'pbpaste | grk "$|$"'
+    word: false
+
+  # Raw Grok — no wrapper brevity redo.
+  - trigger: ";grkr"
+    replace: 'grok -p "$|$" --model grok-composer-2.5-fast --max-turns 2 --no-subagents --no-plan'
+    word: false
+
+  - trigger: ";grkrp"
+    replace: '| grok -p "$|$" --model grok-composer-2.5-fast --max-turns 2 --no-subagents --no-plan'
+    word: false
+
+  - trigger: ";grkrc"
+    replace: 'pbpaste | grok -p "$|$" --model grok-composer-2.5-fast --max-turns 2 --no-subagents --no-plan'
+    word: false
+
+  - trigger: ";grkra"
+    replace: 'grok -p "$|$" --model grok-composer-2.5-fast --max-turns 2 --no-plan'
+    word: false
+
+  - trigger: ";grkrap"
+    replace: '| grok -p "$|$" --model grok-composer-2.5-fast --max-turns 2 --no-plan'
+    word: false
+
+  - trigger: ";grkrac"
+    replace: 'pbpaste | grok -p "$|$" --model grok-composer-2.5-fast --max-turns 2 --no-plan'
+    word: false
+
+  # Claude — background default; TUI remains `claude`.
+  - trigger: ";cla "
+    replace: 'cldbg "$|$"'
+    word: false
+
+  - trigger: ";clap"
+    replace: '| cldbg "$|$"'
+    word: false
+
+  - trigger: ";clac"
+    replace: 'pbpaste | cldbg "$|$"'
+    word: false
+
+  - trigger: ";claf "
+    replace: 'cld "$|$"'
+    word: false
+
+  - trigger: ";clafp"
+    replace: '| cld "$|$"'
+    word: false
+
+  - trigger: ";clafc"
+    replace: 'pbpaste | cld "$|$"'
+    word: false
+
+  # Antigravity — background default; interactive binary remains `agy`.
+  - trigger: ";agy "
+    replace: 'agybg "$|$"'
+    word: false
+
+  - trigger: ";agyp"
+    replace: '| agybg "$|$"'
+    word: false
+
+  - trigger: ";agyc"
+    replace: 'pbpaste | agybg "$|$"'
+    word: false
+
+  - trigger: ";agyf "
+    replace: 'agyr "$|$"'
+    word: false
+
+  - trigger: ";agyfp"
+    replace: '| agyr "$|$"'
+    word: false
+
+  - trigger: ";agyfc"
+    replace: 'pbpaste | agyr "$|$"'
+    word: false
+
+  # Hermes — oneshot (hermes -z); interactive TUI remains `hermes`.
+  - trigger: ";hrm "
+    replace: 'hrmbg "$|$"'
+    word: false
+
+  - trigger: ";hrmp"
+    replace: '| hrmbg "$|$"'
+    word: false
+
+  - trigger: ";hrmc"
+    replace: 'pbpaste | hrmbg "$|$"'
+    word: false
+
+  - trigger: ";hrmf "
+    replace: 'hrm "$|$"'
+    word: false
+
+  - trigger: ";hrmfp"
+    replace: '| hrm "$|$"'
+    word: false
+
+  - trigger: ";hrmfc"
+    replace: 'pbpaste | hrm "$|$"'
+    word: false

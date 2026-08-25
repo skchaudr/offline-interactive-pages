@@ -1,0 +1,7 @@
+# Paste-marker wrapper for separating quoted context from operator intent.
+# Type `;;;` to insert a guarded paste block with the cursor inside it.
+
+matches:
+  - trigger: ";;;"
+    replace: ">>> $|$ <<<"
+    word: false

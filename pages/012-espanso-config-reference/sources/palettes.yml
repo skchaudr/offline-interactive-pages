@@ -1,0 +1,216 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# PALETTES — Lightweight cluster menus using Espanso's `choice` var
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# WHAT IS A PALETTE?
+#   A palette is a match that shows a pop-up menu when triggered. Instead of
+#   having one trigger per command (e.g., ;gst, ;ga, ;gc...), a palette groups
+#   related commands into one browsable menu that you pick from visually.
+#
+#   Type ;;git → a menu appears → pick "git status" → it's inserted.
+#   No memorization required — just recognition.
+#
+# WHEN TO USE PALETTES vs SPEED TRIGGERS:
+#   Speed triggers (;) are for commands you use 10+ times a day — they're
+#   muscle memory. Palettes (;;) are for commands you USE LESS OFTEN but
+#   still need quick access to. The palette lets you "browse" options.
+#
+# TRIGGER CONVENTION:
+#   ;;<cluster> only (e.g. ;;git). No single-; palette aliases — use ;; browse.
+#
+# CHOICE VAR TYPE:
+#   `type: choice` creates an interactive selectable list. The `{{out}}`
+#   placeholder gets replaced with whatever the user selects.
+#
+#   Use `label` + `id` pairs so the picker shows self-documenting names
+#   (e.g. `;:git-status`) instead of raw command strings.
+#
+# CURSOR MARKER ($|$):
+#   After selecting from a palette, $|$ marks where the cursor lands so you
+#   can immediately type the argument (e.g., a filename or search term).
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # GIT PALETTE — ;;git
+  # ═══════════════════════════════════════════════════════════════════════════
+  # Covers: status, diff, add, commit, push, pull, checkout, branch,
+  # log, remote, file stats, ripgrep integration, GitHub CLI.
+
+  - trigger: ";;git"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            # Status / inspection
+            - label: ";:git-status"
+              id: "git status"
+            - label: ";:git-diff"
+              id: "git diff"
+
+            # Staging
+            - label: ";:git-add-path"
+              id: "git add $|$"
+            - label: ";:git-add-all"
+              id: "git add ."
+
+            # Commits
+            - label: ";:git-commit"
+              id: 'git commit -m "$|$"'
+            - label: ";:git-push"
+              id: "git push"
+            - label: ";:git-pull-rebase"
+              id: "git pull --rebase"
+
+            # Branching
+            - label: ";:git-checkout"
+              id: "git checkout $|$"
+            - label: ";:git-branch"
+              id: "git branch"
+            - label: ";:git-branch-remote"
+              id: "git branch -r"
+
+            # History
+            - label: ";:git-log-graph"
+              id: "git log --oneline --graph --decorate -n 20"
+            - label: ";:git-log-since-7d"
+              id: "git log --since='7 days ago' --oneline --decorate"
+
+            # Remote / stats
+            - label: ";:git-remote"
+              id: "git remote -v"
+            - label: ";:git-root"
+              id: "git rev-parse --show-toplevel"
+            - label: ";:git-file-count"
+              id: "git ls-files | wc -l"
+            - label: ";:proj-find-shallow"
+              id: "find . -maxdepth 2 -type f | sed -n '1,120p'"
+            - label: ";:rg-files-preview"
+              id: "rg --files | sed -n '1,120p'"
+
+            # GitHub CLI
+            - label: ";:gh-pr-list"
+              id: "gh pr list"
+            - label: ";:gh-pr-view-web"
+              id: "gh pr view --web"
+            - label: ";:gh-repo-view"
+              id: "gh repo view"
+            - label: ";:gh-repo-view-web"
+              id: "gh repo view --web"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # NPM PALETTE — ;;npm
+  # ═══════════════════════════════════════════════════════════════════════════
+  # A small browse palette for common Node/npm project commands.
+
+  - trigger: ";;npm"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:npm-install"
+              id: "npm install"
+            - label: ";:npm-start"
+              id: "npm start"
+            - label: ";:npm-dev"
+              id: "npm run dev"
+            - label: ";:npm-build"
+              id: "npm run build"
+            - label: ";:npm-build-start"
+              id: "npm run build && npm start"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCP/RSYNC PALETTE — ;;scp
+  # ═══════════════════════════════════════════════════════════════════════════
+  # Secure copy and rsync templates for transferring files between machines.
+  # Includes templates for Mac↔Pi transfers.
+
+  - trigger: ";;scp"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:scp-recursive"
+              id: 'scp -r "$|$" user@host:"/path/"'
+            - label: ";:rsync-to-host"
+              id: 'rsync -av --progress "$|$" user@host:"/path/"'
+            - label: ";:rsync-from-host"
+              id: 'rsync -av --progress user@host:"/path/" "$|$"'
+            - label: ";:scp-mac-to-pi"
+              id: ":scp mac to pi"
+            - label: ";:scp-pi-to-mac"
+              id: ":scp pi to mac"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # NAVIGATION PALETTE — ;;nav
+  # ═══════════════════════════════════════════════════════════════════════════
+  # Quick cd to frequently-used directories.
+
+  - trigger: ";;nav"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:nav-home"
+              id: "cd ~"
+            - label: ";:nav-repos"
+              id: "cd ~/repos"
+            - label: ";:nav-espanso"
+              id: 'cd "$HOME/Espanso"'
+            - label: ";:nav-espanso-config"
+              id: 'cd "$HOME/Espanso/config"'
+            - label: ";:nav-espanso-match"
+              id: 'cd "$HOME/Espanso/match"'
+            - label: ";:nav-custom"
+              id: 'cd "$|$"'
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # PROJECT INSPECTION PALETTE — ;;proj
+  # ═══════════════════════════════════════════════════════════════════════════
+  # Useful when you land in an unfamiliar repo and need a quick overview:
+  # pwd, git info, file listing, disk usage, tree.
+
+  - trigger: ";;proj"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:proj-pwd"
+              id: "pwd"
+            - label: ";:git-root"
+              id: "git rev-parse --show-toplevel"
+            - label: ";:git-remote"
+              id: "git remote -v"
+            - label: ";:git-branch-all"
+              id: "git branch -a"
+            - label: ";:git-log-graph"
+              id: "git log --oneline --graph --decorate -n 20"
+            - label: ";:git-log-since-14d"
+              id: "git log --since='14 days ago' --oneline --decorate"
+            - label: ";:rg-files-preview-200"
+              id: "rg --files | sed -n '1,200p'"
+            - label: ";:proj-find-shallow-200"
+              id: "find . -maxdepth 2 -type f | sed -n '1,200p'"
+            - label: ";:rg-basic"
+              id: 'rg -n "$|$" .'
+            - label: ";:proj-du-top"
+              id: "du -d 1 -h . | sort -hr | head -n 20"
+            - label: ";:proj-tree"
+              id: "tree -L 2 --gitignore"
