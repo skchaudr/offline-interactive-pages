@@ -1,0 +1,474 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# JULES BRIEFS — Brief scaffolds for async Jules dispatch
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# WHY THESE EXIST
+#   Jules has no mid-flight steering. A vague brief is not a slow task — it is
+#   a spent task, and the fix costs another one. Every scaffold below carries
+#   the four things that make a brief survive that: objective, deliverable,
+#   explicit out-of-scope, and a stop condition.
+#
+# HOW THEY'RE USED
+#   Type the trigger → fill the form → the brief lands in your buffer.
+#   Then fire it with either surface:
+#     cmd+shift+j              → current-repo lane   (pipe_to_agent.sh jules)
+#     cmd+ctrl+shift+j         → workbench lane
+#     cmd+alt+shift+j          → repoless lane
+#     agent-call --route jules → fzf picker, Ctrl-V to take the clipboard
+#
+#   Read the result back with:  agent-runs jules
+#
+# THE GRAMMAR  —  ;j  =  Jules stem  (free; nothing else claims it)
+#
+#   Same shape as the rest of the house: stem, then a subsystem letter,
+#   then a verb letter.  ;ob + c + s  is the precedent.  Bare forms carry a
+#   trailing space to keep them from swallowing their own children, exactly
+#   like ;pi vs ;pip/;pic.
+#
+#   ;jc_    c = call     → dispatch surface
+#   ;jr     r = runs     → read surface
+#   ;js_    s = status   → the board
+#   ;jb_    b = brief    → the scaffolds below
+#
+#   Input suffix is the house one: p = pipe, c = clipboard.
+#
+# THE HUB  —  start here
+#   ;jh      jules-hub          every action below in one fzf picker
+#   ⌃⌥[      jules-hub          same thing, no typing
+#
+#   Rows come from the shared catalog (~/.config/fzf/catalog.tsv, category
+#   `jules`), so `fz-hub -c jules` shows the same list. Adding an action means
+#   adding a line there — this file only needs a trigger if you want one.
+#
+# SURFACES
+#   ;jc      jules-call                      dispatch (fzf; preview = board)
+#   ;jcp     | jules-call                    pipe stdin into it
+#   ;jcc     pbpaste | jules-call            clipboard into it
+#   ;jr      jules-runs                      reconcile, then browse patches
+#   ;js      jules-status                    board
+#   ;jsb     jules-status --budget           quota left in the rolling 24h
+#   ;jsa     jules-status --awaiting         sessions blocked on you
+#   ;;j      palette of all of the above     recognition, not recall
+#
+# PULSE   (";jp " + one letter — how often the machine fetches finished work)
+#   ;jp s    jules-pulse status              cadence, burst left, last pull
+#   ;jp h    jules-pulse hot                 every 2m — waiting on one now
+#   ;jp w    jules-pulse watch               every 5m — due back soon
+#   ;jp i    jules-pulse idle                every 30m — resting
+#   ;jp b    jules-pulse 2 for 60            2m for an hour, then falls back
+#   ;jp n    jules-pulse now                 fetch this second
+#   ;jp o    jules-pulse off                 stop fetching
+#   picker → ctrl+option+[   (no bare ;jp trigger; it would eat the space)
+#
+# BRIEFS   (;jb + one letter, alliterative with the pass)
+#   ;jbs     Security pass          (route frontier / 3.1 Pro)
+#   ;jbp     Performance pass       (route speed / Flash)
+#   ;jbu     UI/UX pass             (route frontier — uses Playwright)
+#   ;jbt     Test coverage pass     (route speed)
+#   ;jbb     Blank brief            — start here when nothing else fits
+#   ;jbf     Fan-out exploration    (best-of-N, review the convergence once)
+#   ;jbv     Verify / adversarial   (Jules' Critic vs. a Pi/Claude diff)
+#   ;jbx     stop-condition block   — paste into any hand-written brief
+#
+# CONVENTION
+#   "Stop and open an issue instead" appears in every scaffold on purpose.
+#   It converts the most expensive failure (Jules guesses at an architectural
+#   decision and burns the task) into the cheapest one (you get a question).
+#
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+
+  # ══ THE HUB ══════════════════════════════════════════════════════════════
+  # One surface for every row below — dispatch, read, board, cadence, briefs,
+  # config. When the letter won't come to mind, this is the one to remember.
+  # Also on ctrl+option+[ in Ghostty.
+  - trigger: ";jh"
+    replace: 'jules-hub'
+    word: false
+
+  # ══ SURFACES ═════════════════════════════════════════════════════════════
+  # Bare forms take a trailing space so they don't shadow ;jcp / ;jcc / ;jsb.
+
+  - trigger: ";jc "
+    replace: 'jules-call'
+    word: false
+
+  - trigger: ";jcp"
+    replace: '| jules-call'
+    word: false
+
+  - trigger: ";jcc"
+    replace: 'pbpaste | jules-call'
+    word: false
+
+  - trigger: ";jr"
+    replace: 'jules-runs'
+    word: false
+
+  - trigger: ";js "
+    replace: 'jules-status'
+    word: false
+
+  - trigger: ";jsb"
+    replace: 'jules-status --budget'
+    word: false
+
+  - trigger: ";jsa"
+    replace: 'jules-status --awaiting'
+    word: false
+
+  # ── ;jp — pulse. How often the machine goes looking for finished work.
+  #    ";jp " + letter, with the space inside the trigger. NB: there is
+  #    deliberately no bare ";jp " form — a trailing-space trigger is a
+  #    complete match the moment the space lands, so it would fire before
+  #    the letter could be typed and make every entry below unreachable.
+  #    The picker lives on ctrl+option+[ and in ;;j instead.
+
+  - trigger: ";jp s"
+    replace: 'jules-pulse status'
+    word: false
+
+  - trigger: ";jp h"
+    replace: 'jules-pulse hot'
+    word: false
+
+  - trigger: ";jp w"
+    replace: 'jules-pulse watch'
+    word: false
+
+  - trigger: ";jp i"
+    replace: 'jules-pulse idle'
+    word: false
+
+  - trigger: ";jp b"
+    replace: 'jules-pulse 2 for 60'
+    word: false
+
+  - trigger: ";jp n"
+    replace: 'jules-pulse now'
+    word: false
+
+  - trigger: ";jp o"
+    replace: 'jules-pulse off'
+    word: false
+
+  # ── ;;j — surface palette. Recognition beats recall; this is the one to
+  #    reach for when the letter won't come to mind.
+  - trigger: ";;j"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";jh  · THE HUB — every Jules action in one picker"
+              id: 'jules-hub'
+            - label: ";jc  · dispatch (fzf, preview = live board)"
+              id: 'jules-call'
+            - label: ";jcc · dispatch the clipboard"
+              id: 'pbpaste | jules-call'
+            - label: ";jr  · reconcile, then browse pulled patches"
+              id: 'jules-runs'
+            - label: ";js  · board — in flight, blocked on you, quota"
+              id: 'jules-status'
+            - label: ";jsb · budget only — tasks left in rolling 24h"
+              id: 'jules-status --budget'
+            - label: ";jsa · awaiting — sessions blocked on you"
+              id: 'jules-status --awaiting'
+            - label: "⌃⌥[  · pulse picker — how often it fetches finished work"
+              id: 'jules-pulse'
+            - label: ";jp s · pulse status — cadence, burst left, last pull"
+              id: 'jules-pulse status'
+            - label: ";jp b · burst — every 2m for an hour, then back"
+              id: 'jules-pulse 2 for 60'
+            - label: "     · workbench lane dispatch"
+              id: 'jules-call -w'
+            - label: "     · repoless lane dispatch"
+              id: 'jules-call -r'
+            - label: "     · pull older results in"
+              id: 'jules-reconcile --backfill 5'
+
+  # ══ BRIEFS ═══════════════════════════════════════════════════════════════
+
+  # ── ;jbs — security pass ─────────────────────────────────────────────────
+  - trigger: ";jbs"
+    word: false
+    form: |
+      # Security pass — [[scope]]
+
+      ## Objective
+      Audit the scope below for: dependency CVEs, hardcoded secrets or
+      credentials, missing input validation, and authorization gaps.
+
+      ## Scope
+      [[scope]]
+
+      ## Deliverable
+      One PR per finding class, not one PR for everything. Each PR:
+      - names the specific vulnerability and the file:line it lives at
+      - includes a test that fails before the fix and passes after
+      - explains the exploit path in one paragraph in the PR body
+
+      ## Out of scope
+      Refactors, formatting, style changes, major-version dependency bumps,
+      and anything that changes public API shape.
+
+      ## Stop condition
+      If a finding needs an architectural decision to fix — auth model,
+      trust boundary, data flow redesign — do NOT implement it. Open an
+      issue describing the finding and the options, and stop there.
+
+      ## Context
+      Read AGENTS.md first. [[notes]]
+    form_fields:
+      scope:
+        multiline: true
+      notes:
+        multiline: true
+
+  # ── ;jbp — performance pass ──────────────────────────────────────────────
+  - trigger: ";jbp"
+    word: false
+    form: |
+      # Performance pass — [[scope]]
+
+      ## Objective
+      Find and fix measurable performance problems in the scope below.
+      Measurable is the operative word: no change lands without a number.
+
+      ## Scope
+      [[scope]]
+
+      ## Deliverable
+      For each optimization:
+      - a before/after measurement in the PR body (timing, allocation
+        count, query count — whatever the bottleneck is denominated in)
+      - the benchmark or script that produced those numbers, committed
+      - proof the existing test suite still passes
+
+      ## Out of scope
+      Speculative micro-optimization with no measurement behind it.
+      Rewrites. Dependency swaps. Caching layers that add new state.
+
+      ## Stop condition
+      If the real bottleneck turns out to be architectural — N+1 baked into
+      the schema, a sync call that needs to become a queue — report it with
+      the measurement and stop. Do not restructure.
+
+      ## Context
+      Read AGENTS.md first. [[notes]]
+    form_fields:
+      scope:
+        multiline: true
+      notes:
+        multiline: true
+
+  # ── ;jbu — UI/UX pass (Playwright is preinstalled in the Jules VM) ──────
+  - trigger: ";jbu"
+    word: false
+    form: |
+      # UI/UX pass — [[surface]]
+
+      ## Objective
+      [[goal]]
+
+      ## Surface
+      [[surface]]
+
+      ## Verification — required
+      Playwright is available in your environment. Render the affected
+      surface and attach a screenshot to the PR for every visual change.
+      A visual change with no screenshot is not done.
+
+      Check at minimum:
+      - renders correctly at 375px, 768px, and 1440px width
+      - light and dark mode both intact
+      - keyboard focus order is sane and focus rings are visible
+      - no console errors on load
+
+      ## Out of scope
+      Redesigns. New dependencies. Component library swaps. Copy rewrites
+      unless explicitly named in the objective above.
+
+      ## Stop condition
+      If achieving this needs a design decision I have not specified —
+      new color, new layout paradigm, new interaction pattern — render
+      your best two options, screenshot both, and ask in the PR. Do not
+      pick one and ship it.
+
+      ## Context
+      Read AGENTS.md first. [[notes]]
+    form_fields:
+      goal:
+        multiline: true
+      surface:
+        multiline: true
+      notes:
+        multiline: true
+
+  # ── ;jbt — test coverage pass ───────────────────────────────────────────
+  - trigger: ";jbt"
+    word: false
+    form: |
+      # Test coverage pass — [[scope]]
+
+      ## Objective
+      Raise real coverage on the scope below. Real means the tests would
+      catch a regression, not that the lines got executed.
+
+      ## Scope
+      [[scope]]
+
+      ## Deliverable
+      - tests for the failure paths, not just the happy path
+      - at least one test per public entry point in scope
+      - each test's name states the behavior it protects
+      - the full suite passes; report the runtime before and after
+
+      ## Out of scope
+      Changing the code under test. If a thing is untestable as written,
+      that is a finding, not a license to refactor it.
+
+      ## Stop condition
+      If the code cannot be tested without restructuring it, write up what
+      would have to change and stop. Do not restructure to make it testable.
+
+      ## Context
+      Read AGENTS.md first. [[notes]]
+    form_fields:
+      scope:
+        multiline: true
+      notes:
+        multiline: true
+
+  # ── ;jbb — blank brief, the generic scaffold ─────────────────────────────
+  - trigger: ";jbb"
+    word: false
+    form: |
+      # [[title]]
+
+      ## Objective
+      [[objective]]
+
+      ## Scope
+      [[scope]]
+
+      ## Deliverable
+      [[deliverable]]
+
+      ## Out of scope
+      [[out]]
+
+      ## Stop condition
+      If this task requires a decision I have not specified above, stop and
+      open an issue describing the decision and your recommended option.
+      Do not guess — a wrong guess costs another task to undo.
+
+      ## Context
+      Read AGENTS.md first.
+    form_fields:
+      title:
+        multiline: false
+      objective:
+        multiline: true
+      scope:
+        multiline: true
+      deliverable:
+        multiline: true
+      out:
+        multiline: true
+
+  # ── ;jfan — best-of-N exploration ────────────────────────────────────────
+  # Fire this same brief N times (max 5 via --parallel). Review the
+  # convergence once, keep the best, discard the rest unread.
+  - trigger: ";jbf"
+    word: false
+    form: |
+      # Exploration — [[goal]]
+
+      ## Objective
+      This is an EXPLORATORY task. I am running several attempts at this
+      same goal in parallel and comparing them. Your output will be read
+      alongside the others and most likely discarded. Optimize for showing
+      me your approach clearly, not for production polish.
+
+      ## Goal
+      [[goal]]
+
+      ## Constraints
+      [[constraints]]
+
+      ## Deliverable
+      - a working implementation, however rough
+      - a short "approach" section in the PR body: what you chose and why
+      - an explicit "what I'd do differently with more scope" section
+      - name the tradeoff you made that another approach wouldn't
+
+      ## Out of scope
+      Polish. Exhaustive tests. Documentation. Handling every edge case.
+      Get the shape right and show your reasoning.
+
+      ## Stop condition
+      None — if you hit ambiguity, pick a direction, say so in the PR body,
+      and keep going. Divergence between attempts is the point here.
+    form_fields:
+      goal:
+        multiline: true
+      constraints:
+        multiline: true
+
+  # ── ;jver — cross-harness verification ──────────────────────────────────
+  # Jules' Critic agent as an independent adversary against a diff that
+  # Claude Code / Pi / Codex produced. Repoless lane works for this.
+  - trigger: ";jbv"
+    word: false
+    form: |
+      # Adversarial review — [[what]]
+
+      ## Objective
+      A different coding agent produced the change described below. Your
+      job is NOT to extend it or to be agreeable about it. Your job is to
+      find what is wrong with it.
+
+      ## The change
+      [[what]]
+
+      ## What I want back
+      1. Correctness: what breaks, with the concrete input or state that
+         breaks it. "Might be an issue" is not a finding — give me the
+         failing case or drop it.
+      2. What the change silently assumes that the surrounding code does
+         not guarantee.
+      3. What it forgot: error paths, cleanup, concurrent access, the
+         empty and the very large case.
+      4. Any place the tests pass but do not actually protect the behavior.
+
+      ## Ranking — required
+      Rank findings most-severe first, and state plainly if you found
+      nothing severe. A clean review is a useful result. Do not pad the
+      list to look thorough.
+
+      ## Out of scope
+      Style, naming, formatting, and preferences. I want defects.
+
+      ## Context
+      [[context]]
+    form_fields:
+      what:
+        multiline: true
+      context:
+        multiline: true
+
+  # ── ;jstop — the stop-condition block, standalone ───────────────────────
+  # Paste into any hand-written brief. This is the single highest-value
+  # paragraph in any Jules brief — it turns an expensive wrong guess into
+  # a cheap question.
+  - trigger: ";jbx"
+    word: false
+    replace: |
+      ## Stop condition
+      If this task requires a decision I have not specified above, stop and
+      open an issue describing the decision and your recommended option.
+      Do not guess — a wrong guess costs another task to undo.

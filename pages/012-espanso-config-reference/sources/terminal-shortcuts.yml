@@ -1,0 +1,279 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# TERMINAL SHORTCUTS - Multi-word triggers + templates (cd, tmux, scp)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# PURPOSE:
+#   Multi-word triggers like ";cd esp r" and "tm a" let you use short,
+#   natural-language-like phrases instead of memorizing single-string
+#   codes. The spaces inside the trigger are literal - you type ";cd",
+#   then space, then "esp", then space, then "r".
+#
+# IMPORTANT: word: false
+#   By default, Espanso checks that a trigger is surrounded by word
+#   boundaries (spaces, punctuation, etc.). Multi-word triggers INCLUDE
+#   spaces, so they would never fire with the default setting. Setting
+#   "word: false" disables this check.
+#
+# SCP FORMS:
+#   "Forms" are interactive pop-ups that ask you to fill in fields.
+#   [[field_name]] is a placeholder you fill in via the form dialog.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+matches:
+
+  - trigger: ";ccod"
+    replace: 'cd ~/.codex/$|$'
+    word: false
+
+
+  - trigger: ";cgro"
+    replace: 'cd ~/.grok/$|$'
+    word: false
+
+  - trigger: ";ccli"
+    replace: 'cd ~/.cline/$|$'
+    word: false
+
+
+  - trigger: ";ccla"
+    replace: 'cd ~/.claude/$|$'
+    word: false
+
+  - trigger: ";cbi"
+    replace: 'cd ~/bin/$|$'
+    word: false
+
+  - trigger: ";cgrk"
+    replace: 'cd ~/.grok'
+    word: false
+
+  - trigger: ";cclw"
+    replace: 'cd ~/.openclaw/$|$'
+    word: false
+
+  - trigger: ";cpi"
+    replace: 'cd ~/.pi/$|$'
+    word: false
+
+  - trigger: ";comp"
+    replace: 'cd ~/.omp/$|$'
+    word: false
+
+  - trigger: ";crep"
+    replace: 'cd ~/repos/$|$'
+    word: false
+
+  - trigger: ";cdo"
+    replace: 'cd ~/docs/$|$'
+    word: false
+
+  - trigger: ";cds"
+    replace: 'cd ~/.dsh/$|$'
+    word: false
+
+  - trigger: ";caa"
+    replace: 'cd ~/repos/aa-cli/$|$'
+    word: false
+
+  - trigger: ";caat"
+    replace: 'cd ~/repos/aa-cli/hub-rs && cargo run'
+    word: false
+
+  - trigger: ";csab"
+    replace: 'cd ~/repos/sab-orchestrate/'
+    word: false
+
+  - trigger: ";cskc"
+    replace: 'cd ~/repos/saboorkc.dev/$|$'
+    word: false
+
+  - trigger: ";clo"
+    replace: 'cd ~/.local/bin/$|$'
+    word: false
+
+  - trigger: ";cesp"
+    replace: 'cd ~/Espanso/$|$'
+    word: false
+
+  - trigger: ";cespm"
+    replace: 'cd "$HOME/Espanso/match"$|$'
+    word: false
+
+# Herdr (terminal multiplexer)
+
+  - trigger: ";hda "
+    replace: "herdr session attach  $|$"
+    word: false
+
+  - trigger: ";hds"
+    replace: "herdr status"
+    word: false
+
+  - trigger: ";hds"
+    replace: "herdr status"
+    word: false
+
+  - trigger: ";hdmi"
+    replace: "herdr --remote sab-mini --session $|$"
+    word: false
+
+  - trigger: ";hms"
+    replace: "herdr --session  $|$"
+    word: false
+
+
+
+  # Tmux (terminal multiplexer)
+
+  - trigger: ";;tm"
+    replace: "tmux $|$"
+    word: false
+
+  - trigger: ";tma"
+    replace: "tmux attach"
+    word: false
+
+  - trigger: ";tms"
+    replace: "tmux attach-session -t $|$"
+    word: false
+
+  - trigger: ";tm a"
+    replace: "tmux attach-session -t $|$"
+    word: false
+
+  - trigger: ";tmn"
+    replace: "tmux new-session -s $|$"
+    word: false
+
+  - trigger: ";tml"
+    replace: "tmux list-sessions"
+    word: false
+
+  - trigger: ";tmk"
+    replace: "tmux kill-session $|$"
+    word: false
+
+  - trigger: ";tmw"
+    replace: "tmux list-windows"
+    word: false
+
+  - trigger: ";tmp"
+    replace: "tmux list-panes"
+    word: false
+
+  - trigger: ";tmc"
+    replace: "tmux list-clients"
+    word: false
+
+  # Pi Hub - Factory/Droid observe pages
+  # Factory/Droid hub: status keeps compact ;hmfs because sessions uses ;hmf s.
+  - trigger: ";hmfs"
+    replace: "~/.pi/harness/bin/hub-module factory status"
+    word: false
+
+  - trigger: ";hmf s"
+    replace: "~/.pi/harness/bin/hub-module factory sessions"
+    word: false
+
+  - trigger: ";hmf m"
+    replace: "~/.pi/harness/bin/hub-module factory missions"
+    word: false
+
+  - trigger: ";hmf d"
+    replace: "~/.pi/harness/bin/hub-module factory droids"
+    word: false
+
+  - trigger: ";hmf p"
+    replace: "~/.pi/harness/bin/hub-module factory plugins"
+    word: false
+
+  - trigger: ";hmf l"
+    replace: "~/.pi/harness/bin/hub-module factory logs"
+    word: false
+
+  - trigger: ";shhmf"
+    replace: "bash -n /Users/sab-mini/.pi/harness/bin/factory-observe /Users/sab-mini/.pi/harness/bin/hub-module"
+    word: false
+
+  - trigger: ";pyhmf"
+    replace: "python3 -m py_compile /Users/sab-mini/.pi/agent/scripts/factory-observe.py"
+    word: false
+
+  # Pi Hub - Pi observe hub pages
+  # Pi hub status keeps compact ;hmps because sessions uses ;hmp s.
+  - trigger: ";hmps"
+    replace: "~/.pi/harness/bin/hub-module observe status"
+    word: false
+
+  - trigger: ";hmp s"
+    replace: "~/.pi/harness/bin/hub-module observe sessions"
+    word: false
+
+  - trigger: ";hmp t"
+    replace: "~/.pi/harness/bin/hub-module observe tools"
+    word: false
+
+  - trigger: ";hmp a"
+    replace: "~/.pi/harness/bin/hub-module observe artifacts"
+    word: false
+
+  - trigger: ";hmp h"
+    replace: "~/.pi/harness/bin/hub-module observe hooks"
+    word: false
+
+  - trigger: ";hmp g"
+    replace: "~/.pi/harness/bin/hub-module observe git"
+    word: false
+
+  # Pi Observe - individual observability script pages
+  - trigger: ";pos"
+    replace: "~/.pi/harness/bin/pi-observe status"
+    word: false
+
+  - trigger: ";po s"
+    replace: "~/.pi/harness/bin/pi-observe sessions"
+    word: false
+
+  - trigger: ";pot"
+    replace: "~/.pi/harness/bin/pi-observe tools"
+    word: false
+
+  - trigger: ";poa"
+    replace: "~/.pi/harness/bin/pi-observe artifacts"
+    word: false
+
+  - trigger: ";poh"
+    replace: "~/.pi/harness/bin/pi-observe hooks"
+    word: false
+
+  - trigger: ";pog"
+    replace: "~/.pi/harness/bin/pi-observe git"
+    word: false
+
+  - trigger: ";sshm"
+    replace: "ssh sab-mini@sab-mini"
+    word: false
+
+  - trigger: ";ssha"
+    replace: "ssh sab-mini@sab-air"
+    word: false
+
+
+
+  # SCP templates (interactive forms)
+  - trigger: ":scp mac to pi"
+    form: |
+      scp -r "[[mac_src]]" [[pi_user]]@[[pi_host]]:"[[pi_dest]]"
+    word: false
+
+  - trigger: ":scp pi to mac"
+    form: |
+      scp -r "[[pi_src]]" [[mac_user]]@[[mac_host]]:"[[mac_dest]]"
+    word: false
+
+
+  # Transcript and reel capture
+  - trigger: ";reel"
+    replace: "bin/capture_reel.sh --browser '$|$'"
+    word: false

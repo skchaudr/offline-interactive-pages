@@ -1,0 +1,57 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# TEXT EXPANSIONS — Shortcut-to-long-form snippets
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# PURPOSE:
+#   This is the most classic use of a text expander: turn short, hard-to-type
+#   abbreviations into longer strings you'd rather not type repeatedly.
+#
+# CONVENTION:
+#   ; triggers use mnemonic abbreviations.
+#   For email addresses, ";emN" = email number N.
+#   For common typos/long words, use the first few consonants.
+#
+# NOTE: .yaml and .yml both work — Espanso loads both extensions.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+matches:
+  # ── General Words ────────────────────────────────────────────────────────
+  # ";kbo" = KeyB0ard (consonant skeleton — drop the vowels)
+  # Type this when you need to type "keyboard" quickly.
+  - trigger: ";kbo"
+    replace: "keyboard"
+
+  # ";kbos" = KeyBOard Shortcuts (same idea + "s" for "shortcuts")
+  - trigger: ";kbos"
+    replace: "keyboard shortcuts"
+
+  # ";dkbo" = Dygma KeyB0ard (the Dygma Raise is a split mechanical keyboard)
+  # Useful in chats or docs where you're describing your setup.
+  - trigger: ";dkbo"
+    replace: "dygma raise split keyboard"
+
+  - trigger: ";baz"
+    replace: "Bazecor GUI software"
+
+  # ── Personal Info (emails, phone) ────────────────────────────────────────
+  # These save typing your contact details repeatedly in forms, chats, etc.
+
+  # ";em0" = EMail 0 (primary personal email)
+  - trigger: ";em0"
+    replace: "sbkchaudry@gmail.com"
+
+  # ";em1" = EMail 1 (secondary / work-related email)
+  - trigger: ";em1"
+    replace: "sb.info.you@gmail.com"
+
+  # ";em2" = EMail 2 (school)
+  - trigger: ";em2"
+    replace: "skchaudr@ucsc.edu"
+
+  # ";num" = NUMber (phone number)
+  - trigger: ";num"
+    replace: "8312959521"
+
+  #
+  - trigger: ";wfl"
+    replace: '#workflow/$|$'

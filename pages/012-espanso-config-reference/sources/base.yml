@@ -1,0 +1,113 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# ESPANSO — BASE MATCHES (always-enabled snippets)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# WHAT IS ESPANSO?
+#   Espanso is a privacy-first, cross-platform text expander. You define
+#   "triggers" (short strings you type), and Espanso instantly replaces them
+#   with longer "replace" strings. Think of it like autocorrect, but YOU
+#   control what gets expanded, and it can do a LOT more than just text.
+#
+# HOW MATCH FILES WORK:
+#   Every YAML file inside the `match/` directory is loaded automatically.
+#   You can split matches across many files for organization — Espanso merges
+#   them all at startup. So `base.yml` is for general-purpose snippets,
+#   while the other files (palettes.yml, terminal.yml, etc.) keep related
+#   triggers grouped together.
+#
+# THE TRIGGER TIER SYSTEM (used throughout these config files):
+#   These conventions make triggers predictable without memorizing:
+#
+#     ;   (single semicolon) = SPEED — muscle-memory triggers you use 10×/day.
+#         Examples:  ;ga  → git add,   ;gc  → git commit
+#
+#     ;;  (double semicolon) = BROWSE — a "palette" (pop-up menu) of related
+#         options. Type ;;git and pick what you need from a list.
+#
+#     ;:  (semicolon+colon)  = DISCOVER — concept-search triggers you NEVER
+#         type manually. Use Espanso Search (;;search) to find them by typing
+#         words like "invert", "context", or "stash".
+#
+#     :   (single colon)     = SIMPLE / infrequent text replacements.
+#         Examples:  :date  → prints today's date
+#
+# CURSOR PLACEMENT ($|$):
+#   When you see $|$ inside a replace string, that marks where your cursor
+#   will end up after the expansion. It's Espanso's way of saying "fill in
+#   the blank here." You type the trigger, get the skeleton, and immediately
+#   start typing where it matters.
+#
+# WORD BOUNDARY (word: true/false):
+#   By default, Espanso only triggers when the trigger is surrounded by
+#   word boundaries (e.g., spaces or punctuation). Multi-word triggers like
+#   ";cd esp r" need `word: false` to fire at all (since the space inside
+#   the trigger would otherwise act as a boundary).
+#
+# FOR MORE:
+#   https://espanso.org/docs/
+#   https://espanso.org/docs/matches/
+#   https://espanso.org/docs/variables/
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # ── Simple text replacement ──────────────────────────────────────────────
+  # The most basic Espanso match: type the trigger, get the replacement.
+  # Demo disabled (was `:espanso` → "Hi there!")
+  # - trigger: ":espanso"
+  #   replace: "Hi there!"
+
+  # NOTE: YAML indentation matters! Every match must be a `- ` list item
+  # under `matches:`, with trigger/replace/vars indented consistently.
+
+  # ── Dynamic matches (variables) ─────────────────────────────────────────
+  # Matches don't have to be static text. You can use `vars` to insert
+  # dynamic content like dates, shell output, clipboard contents, or even
+  # interactive forms and choice menus.
+
+  # Print the current date in MM/DD/YYYY format.
+  # The `{{mydate}}` placeholder in `replace` gets filled by the `vars` block.
+  # - type: date  → built-in Espanso variable for date/time formatting.
+  - trigger: ":date"
+    replace: "{{mydate}}"
+    vars:
+      - name: mydate
+        type: date
+        params:
+          format: "%m/%d/%Y"
+
+  # Print the output of a shell command.
+  # - type: shell → runs a shell command and inserts its stdout.
+  #   Great for: system info, git status snippets, custom scripts.
+  - trigger: ":outsh"
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: shell
+        params:
+          cmd: "echo 'Hello from your shell'"
+
+  # ── Practical everyday triggers ─────────────────────────────────────────
+
+  # ";epb" = Echo to Pipe Buffer / PBCopy
+  # When you're SSH'd into a server and need to copy text to your Mac clipboard:
+  #   Type: ;epb   →   echo "$|$" | pbcopy
+  # Then type whatever you want to capture, and it gets piped to your clipboard.
+  # (pbcopy is macOS-specific; it copies stdin to the system clipboard.)
+  # The `$| here means your cursor lands RIGHT after the echo, so you can
+  # type the value you want to capture.
+  - trigger: ";epb"
+    replace: 'echo "$|$" | pbcopy'
+
+  # ";smtr" = SuMMaRize Transcript
+  # A quick prompt fragment for AI chat apps (Claude, ChatGPT, etc.).
+  # Type this to start a "summarize this transcript" prompt without
+  # typing the whole phrase. Useful when processing meeting notes or
+  # lecture transcripts.
+  - trigger: ";smtr"
+    replace: "summarize the transcript"
+
+
+  - trigger: ";wmt"
+    replace: "walk me through the needed commands"

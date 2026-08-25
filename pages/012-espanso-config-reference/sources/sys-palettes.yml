@@ -1,0 +1,254 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# SYSTEM PALETTES — System inspection (processes, memory, disk, security)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# PURPOSE:
+#   Terminal commands for checking what's running on your Mac, how much
+#   memory/disk is being used, and whether macOS secure input is active.
+#
+# ORGANIZATION:
+#   ;;sys          = Primary system + memory browse palette (double-semicolon stem)
+#   ;:sys / ::sys  = Same palette aliases (legacy)
+#   ;;mem          = syspeek-only palette (match/syspeek.yml)
+#   Palette labels use ;:sys-<concept> (self-documenting, like ;:rg-basic).
+#   ;tmem, ;tcpu, etc. = Single-purpose speed triggers (for Search bar)
+#
+# DISK POLICY:
+#   ;:sys palette = non-sudo du (writable trees).
+#   ::sys palette = sudo du (same rows as ;:sys + sudo du/df).
+#   ;d1 / ;d2 speed triggers = sudo du (match ::sys disk rows).
+#
+# KEY COMMANDS EXPLAINED:
+#   ps          = List running processes with details (PID, memory, CPU)
+#   kill        = Terminate a process by PID
+#   du          = Disk Usage (show directory sizes)
+#   df          = Disk Free (show filesystem free space)
+#   vm_stat     = Virtual Memory Statistics (macOS)
+#   memory_pressure = macOS memory pressure tool
+#   ioreg       = I/O Kit registry (used here to check for Secure Input)
+#
+# SECURE INPUT:
+#   Some macOS apps (Terminal, password fields) enable "Secure Input" mode
+#   which prevents other apps from reading keystrokes. ;secureinput checks
+#   if any app has Secure Input enabled (privacy/security concern).
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SYSTEM + MEMORY PALETTE (;;sys) — Browse inspection commands
+  # ═══════════════════════════════════════════════════════════════════════════
+  # Primary stem: ;;sys. Legacy aliases: ;:sys, ::sys (same menu).
+
+  - trigger: ";;sys"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            # Processes (memory)
+            - label: ";:sys-top-memory"
+              id: "ps -axo pid,rss,%mem,command | sort -nrk2 | head -n 20"
+            # Processes (CPU)
+            - label: ";:sys-top-cpu"
+              id: "ps -axo pid,%cpu,rss,command | sort -nrk2 | head -n 20"
+            # Filter by process name (e.g., node, python)
+            - label: ";:sys-top-node"
+              id: 'ps -axo pid,rss,%mem,command | rg -i "node" | sort -nrk2 | head -n 20'
+            # Filter for ghostty/espanso specifically
+            - label: ";:sys-top-ghostty-espanso"
+              id: 'ps -axo pid,rss,%mem,command | rg -i "ghostty|espanso" | sort -nrk2 | head -n 40'
+            # Generic process search (type PID or name after expansion)
+            - label: ";:sys-ps-search"
+              id: 'ps -ax -o pid=,rss=,%mem=,command= | rg -i "$|$"'
+
+            # Kill (terminate) a process
+            - label: ";:sys-kill-term"
+              id: "kill -TERM $|$"
+            - label: ";:sys-kill-force"
+              id: "kill -KILL $|$"
+
+            # Disk usage
+            - label: ";:sys-du-level1"
+              id: "du -d 1 -h . | sort -hr | head -n 10"
+            - label: ";:sys-du-all"
+              id: "du -a -h . | sort -hr | head -n 20"
+            - label: ";:sys-df"
+              id: "df -h"
+
+            # Memory
+            - label: ";:sys-vm-stat"
+              id: "vm_stat"
+            - label: ";:sys-swap"
+              id: "sysctl vm.swapusage"
+            - label: ";:sys-memory-pressure"
+              id: "memory_pressure"
+            - label: ";mems  syspeek summary"
+              id: "syspeek summary"
+            - label: ";mempr  syspeek pressure"
+              id: "syspeek pressure"
+            - label: ";memr  syspeek by memory"
+              id: "syspeek processes --sort memory"
+
+            # Security: check if Secure Input is active
+            - label: ";:sys-secure-input"
+              id: 'ioreg -l -w 0 | rg -n "SecureInput|kCGSSessionSecureInputPID"'
+
+  # legacy aliases — same menu as ;;sys
+  - trigger: ";:sys"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:sys-top-memory"
+              id: "ps -axo pid,rss,%mem,command | sort -nrk2 | head -n 20"
+            - label: ";:sys-top-cpu"
+              id: "ps -axo pid,%cpu,rss,command | sort -nrk2 | head -n 20"
+            - label: ";:sys-top-node"
+              id: 'ps -axo pid,rss,%mem,command | rg -i "node" | sort -nrk2 | head -n 20'
+            - label: ";:sys-top-ghostty-espanso"
+              id: 'ps -axo pid,rss,%mem,command | rg -i "ghostty|espanso" | sort -nrk2 | head -n 40'
+            - label: ";:sys-ps-search"
+              id: 'ps -ax -o pid=,rss=,%mem=,command= | rg -i "$|$"'
+            - label: ";:sys-kill-term"
+              id: "kill -TERM $|$"
+            - label: ";:sys-kill-force"
+              id: "kill -KILL $|$"
+            - label: ";:sys-du-level1"
+              id: "du -d 1 -h . | sort -hr | head -n 10"
+            - label: ";:sys-du-all"
+              id: "du -a -h . | sort -hr | head -n 20"
+            - label: ";:sys-df"
+              id: "df -h"
+            - label: ";:sys-vm-stat"
+              id: "vm_stat"
+            - label: ";:sys-swap"
+              id: "sysctl vm.swapusage"
+            - label: ";:sys-memory-pressure"
+              id: "memory_pressure"
+            - label: ";mems  syspeek summary"
+              id: "syspeek summary"
+            - label: ";mempr  syspeek pressure"
+              id: "syspeek pressure"
+            - label: ";:sys-secure-input"
+              id: 'ioreg -l -w 0 | rg -n "SecureInput|kCGSSessionSecureInputPID"'
+
+  - trigger: "::sys"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:sys-top-memory"
+              id: "ps -axo pid,rss,%mem,command | sort -nrk2 | head -n 20"
+            - label: ";:sys-top-cpu"
+              id: "ps -axo pid,%cpu,rss,command | sort -nrk2 | head -n 20"
+            - label: ";:sys-top-node"
+              id: 'ps -axo pid,rss,%mem,command | rg -i "node" | sort -nrk2 | head -n 20'
+            - label: ";:sys-top-ghostty-espanso"
+              id: 'ps -axo pid,rss,%mem,command | rg -i "ghostty|espanso" | sort -nrk2 | head -n 40'
+            - label: ";:sys-ps-search"
+              id: 'ps -ax -o pid=,rss=,%mem=,command= | rg -i "$|$"'
+            - label: ";:sys-kill-term"
+              id: "kill -TERM $|$"
+            - label: ";:sys-kill-force"
+              id: "kill -KILL $|$"
+            - label: ";:sys-du-level1-sudo"
+              id: "sudo du -d 1 -h . | sort -hr | head -n 10"
+            - label: ";:sys-du-all-sudo"
+              id: "sudo du -a -h . | sort -hr | head -n 20"
+            - label: ";:sys-df-sudo"
+              id: "sudo df -h"
+            - label: ";:sys-vm-stat"
+              id: "vm_stat"
+            - label: ";:sys-swap"
+              id: "sysctl vm.swapusage"
+            - label: ";:sys-memory-pressure"
+              id: "memory_pressure"
+            - label: ";:sys-secure-input"
+              id: 'ioreg -l -w 0 | rg -n "SecureInput|kCGSSessionSecureInputPID"'
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SINGLE-PURPOSE SPEED TRIGGERS — Good for Search bar discovery
+  # ═══════════════════════════════════════════════════════════════════════════
+  # These have descriptive trigger names so you can find them via Espanso
+  # Search (;;search) by typing "tmem", "tcpu", "swap", etc.
+
+  # ;tmem = Top MEMory processes (by RSS = Resident Set Size)
+  - trigger: ";tmem"
+    replace: "ps -axo pid,rss,%mem,command | sort -nrk2 | head -n 20"
+    word: false
+
+  # ;tcpu = Top CPU-consuming processes
+  - trigger: ";tcpu"
+    replace: "ps -axo pid,%cpu,rss,command | sort -nrk2 | head -n 20"
+    word: false
+
+  # ;tnodes = Top NODE processes (filter for node.js)
+  - trigger: ";tnodes"
+    replace: 'ps -axo pid,rss,%mem,command | rg -i "node" | sort -nrk2 | head -n 20'
+    word: false
+
+  # ;memgh = MEMory Ghostty/Espanso (processes for these two apps)
+  - trigger: ";memgh"
+    replace: 'ps -axo pid,rss,%mem,command | rg -i "ghostty|espanso" | sort -nrk2 | head -n 40'
+    word: false
+
+  # ;pss = PS Search (type process name after expansion)
+  - trigger: ";pss"
+    replace: 'ps -ax -o pid=,rss=,%mem=,command= | rg -i "$|$"'
+    word: false
+
+  # ;kil␠ = KILL process (TERM). Trailing space so ;kilf can fire (espanso#178).
+  - trigger: ";kil "
+    replace: "kill -TERM $|$"
+    word: false
+
+  # ;kilf = KILL process (FORCE = SIGKILL, non-graceful)
+  - trigger: ";kilf"
+    replace: "kill -KILL $|$"
+    word: false
+
+  # ;d1 = Disk usage, level 1 (one level deep, top 10)
+  - trigger: ";d1"
+    replace: "sudo du -d 1 -h . | sort -hr | head -n 10"
+    word: false
+
+  # ;d2 = Disk usage, level 2 (all files deeper, top 20)
+  - trigger: ";d2"
+    replace: "sudo du -a -h . | sort -hr | head -n 20"
+    word: false
+
+  # ;dfh = Disk Free, Human-readable
+  - trigger: ";dfh"
+    replace: "df -h"
+    word: false
+
+  # ;vms = Virtual Memory Statistics
+  - trigger: ";vms"
+    replace: "vm_stat"
+    word: false
+
+  # ;swap = Show swap usage (macOS)
+  - trigger: ";swap"
+    replace: "sysctl vm.swapusage"
+    word: false
+
+  # ;memp␠ = Memory Pressure (macOS utility).
+  # Trailing space required — bare ;memp would steal ;mempr / ;mempi (syspeek).
+  - trigger: ";memp "
+    replace: "memory_pressure"
+    word: false
+
+  # ;secureinput = Check if Secure Input mode is active (privacy)
+  - trigger: ";sinput"
+    replace: 'ioreg -l -w 0 | rg -n "SecureInput|kCGSSessionSecureInputPID"'
+    word: false

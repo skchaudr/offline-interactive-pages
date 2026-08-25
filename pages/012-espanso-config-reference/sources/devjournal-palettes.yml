@@ -1,0 +1,93 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# DEV-JOURNAL PALETTES — Companion to palettes.yml for dev-journal CLI
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# WHAT IS DEV-JOURNAL?
+#   `dev-journal` is a command-line tool for maintaining a structured developer
+#   journal. It organizes notes into vaults, folders, and categories, making
+#   it easy to search across daily logs, project notes, inbox items, etc.
+#
+# PALETTE CONVENTION:
+#   ;;dj  = Master palette — browse ALL dev-journal commands (search, today,
+#          inbox, note, open, preview). Pick the one you need from a menu.
+#
+#   ;;djr = Rebuilds palette — a specialized palette for quickly creating
+#          notes inside specific project subfolders. Instead of typing the
+#          full --folder path each time, pick the project + subfolder from
+#          the menu.
+#
+# PROJECTS IN ;;djr:
+#   Three "rebuild" projects, each with three subfolders:
+#     - GDDP-Rebuild   (daily_rebuild, references, SRS)
+#     - MyAPI-Rebuild  (daily_rebuild, references, SRS)
+#     - Pi-Rebuild     (daily_rebuild, references, SRS)
+#
+# TIP: The ;;djr palette is for the `note` subcommand. The ;;dj palette
+# covers ALL dev-journal subcommands.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # ── Master palette (;;dj) — all dev-journal commands ─────────────────────
+  # Covers: search, today (open/create daily note), inbox (log a quick item),
+  # note (full note with title), open (open the journal), preview (preview
+  # the journal in the terminal).
+
+  - trigger: ";;devj"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:dj-search"
+              id: "dev-journal search $|$"
+            - label: ";:dj-today"
+              id: "dev-journal today"
+            - label: ";:dj-inbox"
+              id: 'dev-journal inbox "$|$"'
+            - label: ";:dj-note"
+              id: 'dev-journal note "$|$"'
+            - label: ";:dj-open"
+              id: "dev-journal open"
+            - label: ";:dj-preview"
+              id: "dev-journal preview"
+
+  # ── Rebuilds palette (;;djr) — project-specific note creation ───────────
+  # Each entry runs `dev-journal note` targeting a specific project folder.
+  # 3 projects x 3 subfolders each = 9 entries.
+  # The $|$ cursor lands where you type the note title.
+
+  - trigger: ";;rdj"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            # GDDP-Rebuild project
+            - label: ";:dj-gddp-daily"
+              id: 'dev-journal note "$|$" --folder "01 Projects/Rebuilds/GDDP-Rebuild/daily_rebuild"'
+            - label: ";:dj-gddp-references"
+              id: 'dev-journal note "$|$" --folder "01 Projects/Rebuilds/GDDP-Rebuild/references"'
+            - label: ";:dj-gddp-srs"
+              id: 'dev-journal note "$|$" --folder "01 Projects/Rebuilds/GDDP-Rebuild/SRS"'
+
+            # MyAPI-Rebuild project
+            - label: ";:dj-myapi-daily"
+              id: 'dev-journal note "$|$" --folder "01 Projects/Rebuilds/MyAPI-Rebuild/daily_rebuild"'
+            - label: ";:dj-myapi-references"
+              id: 'dev-journal note "$|$" --folder "01 Projects/Rebuilds/MyAPI-Rebuild/references"'
+            - label: ";:dj-myapi-srs"
+              id: 'dev-journal note "$|$" --folder "01 Projects/Rebuilds/MyAPI-Rebuild/SRS"'
+
+            # Pi-Rebuild project
+            - label: ";:dj-pi-daily"
+              id: 'dev-journal note "$|$" --folder "01 Projects/Rebuilds/Pi-Rebuild/daily_rebuild"'
+            - label: ";:dj-pi-references"
+              id: 'dev-journal note "$|$" --folder "01 Projects/Rebuilds/Pi-Rebuild/references"'
+            - label: ";:dj-pi-srs"
+              id: 'dev-journal note "$|$" --folder "01 Projects/Rebuilds/Pi-Rebuild/SRS"'

@@ -1,0 +1,390 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# OPENCLAW + HERMES + BYTEROVER — trimmed CLI triggers
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# TRIGGER SCHEME:
+#   ;oc  = openclaw   (;hm is taken by Pi hub-module in terminal-shortcuts.yml)
+#   ;hr  = hermes
+#   ;brv = ByteRover CLI (brv)
+#
+#   Palettes (help menus):
+#     ;;oc / ;oc-list     OpenClaw
+#     ;;hr / ;hr-list     Hermes
+#     ;;brv / ;brv-list   ByteRover
+#
+#   OpenClaw:
+#     ;oct               open the main TUI
+#     ;ocm               main-agent one-shot (cursor in prompt)
+#     ;ocp               send clipboard content to the main agent
+#     ;ocn               fleet/node health
+#     ;oco               ops-agent one-shot (cursor in prompt)
+#     ;och               helper reference
+#     ;occ               configure (interactive)
+#     ;occf              config file (print path)
+#     ;ocg               gateway (blank — type subcommand)
+#     ;ocgs              gateway status
+#     ;ocgr              gateway restart
+#     ;ocgh              gateway health
+#     ;ocgp              gateway probe
+#     ;ocgd              gateway diagnostics
+#     ;ocgu              gateway usage-cost
+#     ;ocd               dashboard
+#     ;ocs               status
+#
+#   Hermes:
+#     ;hrs               setup (blank — type section)
+#     ;hrsm              setup model
+#     ;hrst              setup terminal
+#     ;hrss              setup tts
+#     ;hrsg              setup gateway
+#     ;hrso              setup tools
+#     ;hrsa              setup agent
+#     ;hrc               config show
+#     ;hrce              config edit
+#     ;hrg               gateway (blank — type subcommand)
+#     ;hrgs              gateway status
+#     ;hrui              dashboard (web UI)
+#
+#   ByteRover:
+#     ;brvs              status
+#     ;brvq              query
+#     ;brvc              curate
+#     ;brvui             webui
+#     ;brvpl             providers list
+#     ;brvpc             providers connect
+#
+# REQUIRES: openclaw, hermes, and brv on PATH.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # PALETTES
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - trigger: ";;oc"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:openclaw-open-main-tui"
+              id: "openclaw tui"
+            - label: ";:openclaw-send-main-agent-message"
+              id: 'claw "$|$"'
+            - label: ";:openclaw-send-clipboard-to-main-agent"
+              id: 'claw "$(pbpaste)"'
+            - label: ";:openclaw-check-fleet-node-health"
+              id: "claw-up"
+            - label: ";:openclaw-send-ops-agent-message"
+              id: 'claw-ops "$|$"'
+            - label: ";:openclaw-show-helper-reference"
+              id: "claw-help"
+            - label: ";:openclaw-configure"
+              id: "openclaw configure"
+            - label: ";:openclaw-show-config-file"
+              id: "openclaw config file"
+            - label: ";:openclaw-gateway-command"
+              id: "openclaw gateway "
+            - label: ";:openclaw-gateway-status"
+              id: "openclaw gateway status"
+            - label: ";:openclaw-restart-gateway"
+              id: "openclaw gateway restart"
+            - label: ";:openclaw-gateway-health"
+              id: "openclaw gateway health"
+            - label: ";:openclaw-gateway-probe"
+              id: "openclaw gateway probe"
+            - label: ";:openclaw-gateway-diagnostics"
+              id: "openclaw gateway diagnostics"
+            - label: ";:openclaw-gateway-usage-cost"
+              id: "openclaw gateway usage-cost"
+            - label: ";:openclaw-open-dashboard"
+              id: "openclaw dashboard"
+            - label: ";:openclaw-status"
+              id: "openclaw status"
+
+  - trigger: ";oc-list"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:openclaw-open-main-tui"
+              id: "openclaw tui"
+            - label: ";:openclaw-send-main-agent-message"
+              id: 'claw "$|$"'
+            - label: ";:openclaw-send-clipboard-to-main-agent"
+              id: 'claw "$(pbpaste)"'
+            - label: ";:openclaw-check-fleet-node-health"
+              id: "claw-up"
+            - label: ";:openclaw-send-ops-agent-message"
+              id: 'claw-ops "$|$"'
+            - label: ";:openclaw-show-helper-reference"
+              id: "claw-help"
+            - label: ";:openclaw-gateway-status"
+              id: "openclaw gateway status"
+            - label: ";:openclaw-restart-gateway"
+              id: "openclaw gateway restart"
+            - label: ";:openclaw-gateway-health"
+              id: "openclaw gateway health"
+            - label: ";:openclaw-gateway-probe"
+              id: "openclaw gateway probe"
+            - label: ";:openclaw-gateway-diagnostics"
+              id: "openclaw gateway diagnostics"
+            - label: ";:openclaw-gateway-usage-cost"
+              id: "openclaw gateway usage-cost"
+            - label: ";:openclaw-open-dashboard"
+              id: "openclaw dashboard"
+            - label: ";:openclaw-status"
+              id: "openclaw status"
+
+  - trigger: ";;hr"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";hrs"
+              id: "hermes setup "
+            - label: ";hrsm"
+              id: "hermes setup model"
+            - label: ";hrst"
+              id: "hermes setup terminal"
+            - label: ";hrss"
+              id: "hermes setup tts"
+            - label: ";hrsg"
+              id: "hermes setup gateway"
+            - label: ";hrso"
+              id: "hermes setup tools"
+            - label: ";hrsa"
+              id: "hermes setup agent"
+            - label: ";hrc"
+              id: "hermes config show"
+            - label: ";hrce"
+              id: "hermes config edit"
+            - label: ";hrg"
+              id: "hermes gateway "
+            - label: ";hrgs"
+              id: "hermes gateway status"
+            - label: ";hrui"
+              id: "hermes dashboard"
+
+  - trigger: ";hr-list"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";hrsm"
+              id: "hermes setup model"
+            - label: ";hrst"
+              id: "hermes setup terminal"
+            - label: ";hrsg"
+              id: "hermes setup gateway"
+            - label: ";hrgs"
+              id: "hermes gateway status"
+            - label: ";hrui"
+              id: "hermes dashboard"
+
+  - trigger: ";;brv"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";brvs"
+              id: "brv status"
+            - label: ";brvq"
+              id: "brv query"
+            - label: ";brvc"
+              id: "brv curate"
+            - label: ";brvui"
+              id: "brv webui"
+            - label: ";brvpl"
+              id: "brv providers list"
+            - label: ";brvpc"
+              id: "brv providers connect"
+
+  - trigger: ";brv-list"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";brvs"
+              id: "brv status"
+            - label: ";brvq"
+              id: "brv query"
+            - label: ";brvui"
+              id: "brv webui"
+            - label: ";brvpl"
+              id: "brv providers list"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # OPENCLAW
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - trigger: ";oct"
+    replace: "openclaw tui"
+    word: false
+
+  - trigger: ";ocm"
+    replace: 'claw "$|$"'
+    word: false
+
+  - trigger: ";ocp"
+    replace: 'claw "$(pbpaste)"'
+    word: false
+
+  - trigger: ";ocn"
+    replace: "claw-up"
+    word: false
+
+  - trigger: ";oco"
+    replace: 'claw-ops "$|$"'
+    word: false
+
+  - trigger: ";och"
+    replace: "claw-help"
+    word: false
+
+  - trigger: ";occ"
+    replace: "openclaw configure"
+    word: false
+
+  - trigger: ";oc "
+    replace: "openclaw "
+    word: false
+
+  - trigger: ";ocf"
+    replace: "openclaw config file"
+    word: false
+
+  - trigger: ";ocgs"
+    replace: "openclaw gateway status"
+    word: false
+
+  - trigger: ";ocg "
+    replace: "openclaw gateway $|$"
+    word: false
+
+  - trigger: ";ocgr"
+    replace: "openclaw gateway restart"
+    word: false
+
+  - trigger: ";ocgh"
+    replace: "openclaw gateway health"
+    word: false
+
+  - trigger: ";ocgp"
+    replace: "openclaw gateway probe"
+    word: false
+
+  - trigger: ";ocgd"
+    replace: "openclaw gateway diagnostics"
+    word: false
+
+  - trigger: ";ocgu"
+    replace: "openclaw gateway usage-cost"
+    word: false
+
+  - trigger: ";ocd"
+    replace: "openclaw dashboard"
+    word: false
+
+  - trigger: ";ocs"
+    replace: "openclaw status"
+    word: false
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # HERMES
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - trigger: ";hrsm"
+    replace: "hermes setup model"
+    word: false
+
+  - trigger: ";hrst"
+    replace: "hermes setup terminal"
+    word: false
+
+  - trigger: ";hrss"
+    replace: "hermes setup tts"
+    word: false
+
+  - trigger: ";hrsg"
+    replace: "hermes setup gateway"
+    word: false
+
+  - trigger: ";hrso"
+    replace: "hermes setup tools"
+    word: false
+
+  - trigger: ";hrsa"
+    replace: "hermes setup agent"
+    word: false
+
+  - trigger: ";hrs"
+    replace: "hermes setup "
+    word: false
+
+  - trigger: ";hrc"
+    replace: "hermes config show"
+    word: false
+
+  - trigger: ";hrce"
+    replace: "hermes config edit"
+    word: false
+
+  - trigger: ";hrgs"
+    replace: "hermes gateway status"
+    word: false
+
+  - trigger: ";hrg"
+    replace: "hermes gateway "
+    word: false
+
+  - trigger: ";hrui"
+    replace: "hermes dashboard"
+    word: false
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # BYTEROVER
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - trigger: ";brvs"
+    replace: "brv status"
+    word: false
+
+  - trigger: ";brvq"
+    replace: "brv query $|$"
+    word: false
+
+  - trigger: ";brvc"
+    replace: "brv curate $|$"
+    word: false
+
+  - trigger: ";brvui"
+    replace: "brv webui"
+    word: false
+
+  - trigger: ";brvpl"
+    replace: "brv providers list"
+    word: false
+
+  - trigger: ";brvpc"
+    replace: "brv providers connect $|$"
+    word: false
