@@ -1586,7 +1586,7 @@ backspace_limit: 5              # how many backspaces Espanso tracks for that un
 
 preserve_clipboard: true        # restore the old clipboard after a clipboard expansion
 clipboard_threshold: 100        # replacements longer than this switch to the clipboard
-pre_paste_delay: 300            # ms to settle before the paste shortcut is sent
+pre_paste_delay: 300            # default is 100; raised here for Electron apps
 
 show_icon: true                 # tray / menu bar icon
 show_notifications: true        # expansion and reload notifications
@@ -1644,14 +1644,15 @@ word_separators: [" ", ",", ".", "!", "?", "\n", "\t"]</code></pre>
           <tbody>
             <tr data-scope="global"><td class="cell-key"><code>auto_restart</code></td><td class="cell-tight"><code>boolean</code><span class="type-hint">true</span></td><td><span class="pill pill-neutral">Global</span></td><td>Reloads Espanso whenever a file under <code>config/</code> or <code>match/</code> changes. Leave it on; turn it off only if a script rewrites configs in bursts and you want to control the restart.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>backend</code></td><td class="cell-tight"><code>string</code><span class="type-hint">Auto</span></td><td><span class="pill pill-neutral">Global</span></td><td>How text is delivered. <code>Inject</code> simulates keystrokes, <code>Clipboard</code> pastes, <code>Auto</code> picks per replacement. Force <code>Clipboard</code> if expansions arrive with characters dropped or reordered.</td></tr>
-            <tr data-scope="global"><td class="cell-key"><code>toggle_key</code></td><td class="cell-tight"><code>string</code><span class="type-hint">OFF</span></td><td><span class="pill pill-neutral">Global</span></td><td>Key that suspends and resumes expansion. Accepts <code>ALT</code>, <code>RIGHT_ALT</code>, <code>CTRL</code>, <code>RIGHT_CTRL</code>, <code>SHIFT</code>, <code>RIGHT_SHIFT</code>, <code>OFF</code>. Worth binding before you demo anything on a shared screen.</td></tr>
+            <tr data-scope="global"><td class="cell-key"><code>toggle_key</code></td><td class="cell-tight"><code>string</code><span class="type-hint">OFF</span></td><td><span class="pill pill-neutral">Global</span></td><td>Key that suspends and resumes expansion. Accepts <code>CTRL</code>, <code>ALT</code>, <code>SHIFT</code>, <code>META</code>, each with a <code>LEFT_</code> or <code>RIGHT_</code> prefix, plus <code>OFF</code>. Worth binding before you demo anything on a shared screen.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>search_shortcut</code></td><td class="cell-tight"><code>string</code><span class="type-hint">ALT+SPACE</span></td><td><span class="pill pill-neutral">Global</span></td><td>Opens the fuzzy search bar over every loaded trigger. The fastest way to use a snippet you half-remember. Set to <code>OFF</code> if it collides with a launcher.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>search_trigger</code></td><td class="cell-tight"><code>string</code><span class="type-hint">off</span></td><td><span class="pill pill-neutral">Global</span></td><td>A typed string that opens the same search bar, for example <code>:search</code>. Useful where a global hotkey is already taken.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>undo_backspace</code></td><td class="cell-tight"><code>boolean</code><span class="type-hint">true</span></td><td><span class="pill pill-neutral">Global</span></td><td>Pressing Backspace immediately after an expansion puts the original trigger back. Makes aggressive short triggers survivable.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>backspace_limit</code></td><td class="cell-tight"><code>number</code><span class="type-hint">5</span></td><td><span class="pill pill-neutral">Global</span></td><td>How many backspaces Espanso tracks while deciding whether you are still editing a trigger. Raise it if triggers fail after you correct a typo mid-word.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>preserve_clipboard</code></td><td class="cell-tight"><code>boolean</code><span class="type-hint">true</span></td><td><span class="pill pill-neutral">Global</span></td><td>Restores whatever you had copied after a clipboard-based expansion. Without it, every long snippet quietly eats your clipboard.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>clipboard_threshold</code></td><td class="cell-tight"><code>number</code><span class="type-hint">100</span></td><td><span class="pill pill-neutral">Global</span></td><td>Replacement length above which <code>Auto</code> switches from typing to pasting. Lower it if medium-length snippets come out garbled.</td></tr>
-            <tr data-scope="global"><td class="cell-key"><code>pre_paste_delay</code></td><td class="cell-tight"><code>number</code><span class="type-hint">300</span></td><td><span class="pill pill-neutral">Global</span></td><td>Milliseconds to wait before sending the paste shortcut. Raise it for Electron apps and remote desktops that need a moment to settle.</td></tr>
+            <tr data-scope="global"><td class="cell-key"><code>pre_paste_delay</code></td><td class="cell-tight"><code>number</code><span class="type-hint">100</span></td><td><span class="pill pill-neutral">Global</span></td><td>Milliseconds to wait before sending the paste shortcut. Raise it for Electron apps and remote desktops that need a moment to settle. The options table in the official docs and the shipped JSON schema both say 300; the source constant is 100.</td></tr>
+            <tr data-scope="global"><td class="cell-key"><code>restore_clipboard_delay</code></td><td class="cell-tight"><code>number</code><span class="type-hint">300</span></td><td><span class="pill pill-neutral">Global</span></td><td>Milliseconds to wait before putting your old clipboard back. This is the setting that actually defaults to 300 &mdash; easy to confuse with the one above.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>paste_shortcut</code></td><td class="cell-tight"><code>string</code><span class="type-hint">platform default</span></td><td><span class="pill pill-neutral">Global</span></td><td>Override the paste combination, for example <code>CTRL+SHIFT+V</code>. The fix for terminals where plain <kbd>Ctrl</kbd>+<kbd>V</kbd> is not paste.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>inject_delay</code></td><td class="cell-tight"><code>number</code><span class="type-hint">unset</span></td><td><span class="pill pill-neutral">Global</span></td><td>Pause before injection starts. Helps apps that swallow the first characters of a fast expansion.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>key_delay</code></td><td class="cell-tight"><code>number</code><span class="type-hint">unset</span></td><td><span class="pill pill-neutral">Global</span></td><td>Delay between individual injected keystrokes. The blunt instrument for apps that cannot keep up with the Inject backend.</td></tr>
@@ -1659,7 +1660,7 @@ word_separators: [" ", ",", ".", "!", "?", "\n", "\t"]</code></pre>
             <tr data-scope="global"><td class="cell-key"><code>show_notifications</code></td><td class="cell-tight"><code>boolean</code><span class="type-hint">true</span></td><td><span class="pill pill-neutral">Global</span></td><td>Reload and error notifications. Keep on while authoring snippets, off once the config is stable.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>word_separators</code></td><td class="cell-tight"><code>list</code><span class="type-hint">space, punctuation, newline</span></td><td><span class="pill pill-neutral">Global</span></td><td>The characters that count as word boundaries for <code>word</code>, <code>left_word</code>, and <code>right_word</code>. Add <code>/</code> or <code>-</code> if your triggers live inside paths or flags.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>max_regex_buffer_size</code></td><td class="cell-tight"><code>number</code><span class="type-hint">30</span></td><td><span class="pill pill-neutral">Global</span></td><td>How many recent characters regex triggers are matched against. Raise it only if a long regex trigger stops firing, since it costs work on every keystroke.</td></tr>
-            <tr data-scope="global"><td class="cell-key"><code>keyboard_layout</code></td><td class="cell-tight"><code>map</code><span class="type-hint">unset</span></td><td><span class="pill pill-neutral">Global</span></td><td>X11 layout override with <code>rule</code>, <code>model</code>, <code>layout</code>, <code>variant</code>. Needed on Linux when expansions produce the wrong characters for a non-US layout.</td></tr>
+            <tr data-scope="global"><td class="cell-key"><code>keyboard_layout</code></td><td class="cell-tight"><code>map</code><span class="type-hint">unset</span></td><td><span class="pill pill-neutral">Global</span></td><td>Overrides the auto-detected RMLVO keyboard config on Wayland. Keys are <code>rules</code>, <code>model</code>, <code>layout</code>, <code>variant</code>, <code>options</code> &mdash; note <code>rules</code> is plural, and a misspelled key is dropped in silence. Needed when expansions produce the wrong characters for a non-US layout.</td></tr>
             <tr data-scope="global"><td class="cell-key"><code>disable_x11_fast_inject</code></td><td class="cell-tight"><code>boolean</code><span class="type-hint">false</span></td><td><span class="pill pill-neutral">Global</span></td><td>Linux escape hatch. Falls back to slower, more compatible injection for apps that ignore the fast path.</td></tr>
             <tr data-scope="app"><td class="cell-key"><code>filter_exec</code></td><td class="cell-tight"><code>regex</code><span class="type-hint">unset</span></td><td><span class="pill">App config</span></td><td>Applies this config when the focused window's executable matches. It is a regex against the path, so <code>ghostty</code> matches <code>/Applications/Ghostty.app/&hellip;/ghostty</code>.</td></tr>
             <tr data-scope="app"><td class="cell-key"><code>filter_title</code></td><td class="cell-tight"><code>regex</code><span class="type-hint">unset</span></td><td><span class="pill">App config</span></td><td>Matches the window title. Titles change with the open document, so anchor on the stable part such as <code>Visual Studio Code$</code>.</td></tr>
@@ -1685,7 +1686,7 @@ word_separators: [" ", ",", ".", "!", "?", "\n", "\t"]</code></pre>
             <tr data-scope="match"><td class="cell-key"><code>propagate_case</code></td><td class="cell-tight"><code>boolean</code><span class="type-hint">false</span></td><td><span class="pill pill-ok">Match</span></td><td>Carries the trigger's capitalisation into the output, so <code>:date</code>, <code>:Date</code>, and <code>:DATE</code> give three cases from one entry.</td></tr>
             <tr data-scope="match"><td class="cell-key"><code>uppercase_style</code></td><td class="cell-tight"><code>string</code><span class="type-hint">uppercase</span></td><td><span class="pill pill-ok">Match</span></td><td>What an all-caps trigger produces under <code>propagate_case</code>: <code>uppercase</code>, <code>capitalize</code>, or <code>capitalize_words</code>.</td></tr>
             <tr data-scope="match"><td class="cell-key"><code>force_mode</code></td><td class="cell-tight"><code>string</code><span class="type-hint">unset</span></td><td><span class="pill pill-ok">Match</span></td><td><code>clipboard</code> or <code>keys</code>, per match. Reach for <code>clipboard</code> on anything long, indented, or full of special characters.</td></tr>
-            <tr data-scope="match"><td class="cell-key"><code>force_clipboard</code></td><td class="cell-tight"><code>boolean</code><span class="type-hint">false</span></td><td><span class="pill pill-ok">Match</span> <span class="pill pill-warn">Legacy</span></td><td>The older spelling of <code>force_mode: clipboard</code>. Still honoured; prefer <code>force_mode</code> in new snippets.</td></tr>
+            <tr data-scope="match"><td class="cell-key"><code>force_clipboard</code></td><td class="cell-tight"><code>boolean</code><span class="type-hint">false</span></td><td><span class="pill pill-ok">Match</span> <span class="pill pill-warn">Legacy</span></td><td>Undocumented v1 holdover that still works, and it is checked <em>before</em> <code>force_mode</code> &mdash; so <code>force_clipboard: true</code> wins even if you also wrote <code>force_mode: keys</code>. Prefer <code>force_mode</code> in new snippets.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1798,11 +1799,19 @@ word_separators: [" ", ",", ".", "!", "?", "\n", "\t"]</code></pre>
         <div>
           <h3 class="sub-head">Choosing an include strategy</h3>
           <ul class="bullets">
-            <li><strong><code>extra_includes</code></strong> adds files on top of the standard set. Correct answer roughly always.</li>
-            <li><strong><code>includes</code></strong> throws the standard set away and uses only what you list. Reach for it when you want isolation, not addition.</li>
-            <li><strong><code>use_standard_includes: false</code></strong> is the belt to that braces &mdash; without it, standard files can still creep back in.</li>
-            <li><strong><code>extra_excludes</code></strong> removes single files from whatever resolved. Cleaner than restating a whole list to drop one entry.</li>
+            <li><strong><code>extra_includes</code></strong> adds files on top of the standard set. This is the one you want almost every time.</li>
+            <li><strong><code>includes</code></strong> also adds. It does <em>not</em> replace the standard set, whatever the documentation says &mdash; see the note below.</li>
+            <li><strong><code>use_standard_includes: false</code></strong> is the only key that drops the standard set. Isolation comes from this, never from your choice of include key.</li>
+            <li><strong><code>excludes</code> and <code>extra_excludes</code></strong> behave as one merged list too, subtracted from whatever the includes resolved to.</li>
           </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-danger mt-4">
+        <span class="callout-mark" aria-hidden="true">!</span>
+        <div class="callout-body">
+          <p><strong><code>includes</code> and <code>extra_includes</code> are the same thing.</strong> The official documentation says <code>includes</code> overrides the standard match files while <code>extra_includes</code> appends to them. The source disagrees: <code>aggregate_includes()</code> seeds the set with the standard globs whenever <code>use_standard_includes</code> is unset or true, then merges <code>includes</code> and <code>extra_includes</code> onto it and each other. Espanso's own unit test <code>aggregate_includes_custom_includes</code> asserts that a config with only <code>includes</code> resolves to the standard globs <em>plus</em> the custom one.</p>
+          <p class="mt-2">The practical consequence: if you reached for <code>includes</code> expecting a clean slate and left <code>use_standard_includes</code> alone, every global snippet is still loaded. Only <code>use_standard_includes: false</code> gives you isolation. The same applies to <code>excludes</code> versus <code>extra_excludes</code>, which are merged with no standard baseline at all.</p>
         </div>
       </div>
     </div>
@@ -1892,10 +1901,12 @@ extra_includes:
           <pre data-lang="yaml"><code># config/ghostty.yml
 filter_exec: ghostty
 
-# terminal triggers only — nothing global leaks in
 includes:
   - "../match/terminal-shortcuts.yml"
   - "../match/nvim.yml"
+
+# this line does the isolating — without it both
+# lists above would simply add to the global set
 use_standard_includes: false</code></pre>
         </figure>
         <figure class="code-block">
@@ -1964,6 +1975,8 @@ extra_excludes:
             <tr><td class="cell-key"><code>script</code></td><td class="cell-tight"><code>args</code></td><td>Runs an interpreter and script directly, bypassing a shell. Better than <code>shell</code> when quoting becomes painful.</td></tr>
             <tr><td class="cell-key"><code>random</code></td><td class="cell-tight"><code>choices</code></td><td>One entry picked at random. Useful for varied placeholder or greeting text.</td></tr>
             <tr><td class="cell-key"><code>echo</code></td><td class="cell-tight"><code>echo</code></td><td>A constant. Sounds pointless until you need the same literal in several places in one replacement.</td></tr>
+            <tr><td class="cell-key"><code>match</code></td><td class="cell-tight"><code>trigger</code></td><td>Renders another match by its trigger and drops the result in. Lets you compose snippets instead of duplicating them. Handled by the renderer rather than a real extension.</td></tr>
+            <tr><td class="cell-key"><code>global</code></td><td class="cell-tight"><code>name</code></td><td>Re-declares a global variable locally so you control when it is evaluated relative to the others. Useful when one variable depends on another.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1982,7 +1995,7 @@ extra_excludes:
               </thead>
               <tbody>
                 <tr><td class="cell-key"><code>cmd</code></td><td>The command. Only standard output is captured; stderr is discarded unless <code>debug</code> is on.</td></tr>
-                <tr><td class="cell-key"><code>shell</code></td><td>Which interpreter runs it &mdash; <code>bash</code>, <code>sh</code>, <code>zsh</code>, <code>cmd</code>, <code>powershell</code>, <code>wsl</code>. Defaults to the platform norm.</td></tr>
+                <tr><td class="cell-key"><code>shell</code></td><td>Which interpreter runs it &mdash; <code>bash</code>, <code>sh</code>, <code>zsh</code>, <code>fish</code>, <code>nu</code>, <code>cmd</code>, <code>powershell</code>, <code>pwsh</code>, <code>wsl</code>, <code>wsl2</code>. Defaults to <code>powershell</code> on Windows, <code>bash</code> on Linux, and your detected shell on macOS.</td></tr>
                 <tr><td class="cell-key"><code>trim</code></td><td><code>true</code> by default, which strips the trailing newline. Set <code>false</code> when the newline is the point.</td></tr>
                 <tr><td class="cell-key"><code>debug</code></td><td>Inserts failure detail into the expansion instead of silently producing nothing. Turn on while authoring, off afterwards.</td></tr>
               </tbody>
@@ -2704,6 +2717,9 @@ extra_excludes:
 
     if (cfg.adds.length) {
       lines.push('');
+      if (mode === 'only' && useStandard) {
+        lines.push('# despite the name, this still loads the standard match files');
+      }
       lines.push(mode === 'only' ? 'includes:' : 'extra_includes:');
       cfg.adds.forEach(function (file) {
         lines.push('  - "../' + file + '"');
@@ -2734,17 +2750,12 @@ extra_excludes:
     const useStandard = !!(one('#scope-standard') && one('#scope-standard').checked);
     const wantsDrop = !!(one('#scope-exclude') && one('#scope-exclude').checked);
 
+    // Both include keys merge onto the standard set and onto each other, so the
+    // strategy toggle cannot change what resolves. Only use_standard_includes
+    // removes the standard globs. This mirrors aggregate_includes() in
+    // espanso-config, not the documentation, which describes the opposite.
     const base = useStandard ? STANDARD_MATCHES.slice() : [];
-    let resolved;
-    if (!cfg.enabled) {
-      resolved = [];
-    } else if (scopeMode === 'only' && cfg.adds.length) {
-      resolved = cfg.adds.slice();
-    } else if (scopeMode === 'only') {
-      resolved = [];
-    } else {
-      resolved = base.concat(cfg.adds);
-    }
+    let resolved = cfg.enabled ? base.concat(cfg.adds) : [];
 
     const dropped = [];
     if (wantsDrop && resolved.indexOf(DROPPABLE) !== -1) {
@@ -2765,8 +2776,14 @@ extra_excludes:
       ['Why', '<span class="hint">' + esc(cfg.note) + '</span>']
     ];
 
-    if (scopeMode === 'only' && !cfg.adds.length && cfg.enabled) {
-      rows.splice(5, 0, ['Watch out', '<span class="hint">An <code>includes</code> list with no entries loads nothing. That is a valid way to mute Espanso, but rarely what you meant.</span>']);
+    if (cfg.enabled) {
+      rows.splice(5, 0, ['Strategy', scopeMode === 'only'
+        ? '<span class="hint">Switching to <code>includes</code> changed nothing above &mdash; it merges onto the standard set exactly like <code>extra_includes</code>.'
+          + (useStandard
+            ? ' To actually isolate this app, uncheck <code>use_standard_includes</code>.'
+            : ' The standard set is gone because <code>use_standard_includes</code> is off, not because of this key.')
+          + '</span>'
+        : '<span class="hint">Adds to the standard set. Picking <code>includes</code> instead would resolve to the same list.</span>']);
     }
 
     out.innerHTML = rows.map(function (row) {
@@ -3290,7 +3307,7 @@ extra_excludes:
         '<code>filter_exec</code> plus <code>enable: false</code>'
       ],
       answer: 1,
-      why: '<code>includes</code> replaces the standard set instead of adding to it, and <code>use_standard_includes: false</code> stops <code>match/default.yml</code> coming back in. <code>extra_includes</code> would keep every global snippet loaded alongside the two.'
+      why: 'Only <code>use_standard_includes: false</code> drops the standard match files. The <code>includes</code> key is incidental here &mdash; it merges onto the standard set exactly like <code>extra_includes</code>, so option A fails purely because it omits that line. The documentation claims <code>includes</code> overrides the defaults; <code>aggregate_includes()</code> in the source shows it does not.'
     },
     {
       id: 'wsl',
