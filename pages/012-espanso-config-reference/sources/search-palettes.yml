@@ -1,0 +1,214 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# SEARCH PALETTES — ripgrep, find, and loop scripting helpers
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# CONVENTION (tier system):
+#   ;   (single) = Speed (muscle memory) — in terminal.yml
+#   ;;  (double) = Browse (category palette, pick visually) — in THIS file
+#   ;:  (colon)  = Discover (concept search) — in search-ref.yml (NOT here)
+#
+# This file holds the BROWSE palettes (;;) for search-related tools:
+#   ;;r  = ripgrep flavors (basic, case-insensitive, context, location, etc.)
+#   ;;rf = ripgrep with form (prompt for pattern + directory)
+#   ;;f  = find flavors (by name, type, extension, maxdepth, etc.)
+#   ;;ff = find with form (prompt for directory + glob)
+#   ;;src = unified search meta-palette ("just find it, I don't care how")
+#          (was bare ;;s / ;;s␠ — too short, stole ;;s* mid-type)
+#   ;;l   = loop / scripting skeletons (for file processing)
+#
+# TWO-FIELD FORMS:
+#   ;;rf and ;;ff use Espanso's `type: form` to prompt for TWO values at
+#   once. The layout string (e.g., "pattern: [[pattern]]  dir: [[dir]]")
+#   determines how the form is displayed.
+#
+# PIPELINE NOTE:
+#   Many entries include `| sed -n` or `| head` to LIMIT output. This
+#   prevents flooding the terminal when searching large repos.
+#
+# CHOICE LABELS:
+#   Palettes use `label` + `id` pairs so the picker shows self-documenting
+#   names (e.g. `;:rg-context-3`) instead of raw command strings.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # RIPGREP PALETTE (;;r) — Browse all rg flavors visually
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - trigger: ";;r"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            # Everyday (mirrors ;rg / ;rgi / ;rgf)
+            - label: "default  (;rg)"
+              id: 'rg --max-count=20 --hidden -n -S -C 3 "$|$"'
+            - label: "case-insensitive  (;rgi)"
+              id: 'rg --max-count=20 --hidden -n -i -C 3 "$|$"'
+            - label: "files only  (;rgf)"
+              id: 'rg -l --hidden -S "$|$"'
+            - label: "word match"
+              id: 'rg -w --hidden -n -S "$|$"'
+            - label: "invert (non-matches)"
+              id: 'rg -v --hidden -n -S "$|$"'
+
+            # Report — where + how many
+            - label: "counts sorted  (;rgc)"
+              id: 'rg -c --hidden -S "$|$" | sort -t: -k2 -nr'
+            - label: "counts + grand total"
+              id: 'rg -c --hidden -S "$|$" | tee /dev/tty | awk -F: ''{s+=$2} END{print "files:", NR, "hits:", s}'''
+            - label: "stats footer  (;rgs)"
+              id: 'rg --stats --hidden -n -S "$|$"'
+
+            # Parseable / interactive
+            - label: "json → unique files"
+              id: 'rg --json --hidden -S "$|$" | jq -r ''select(.type=="match") | .data.path.text'' | sort -u'
+            - label: "json → hits per file"
+              id: 'rg --json --hidden -S "$|$" | jq -s ''map(select(.type=="match")) | group_by(.data.path.text) | map({file: .[0].data.path.text, hits: length}) | sort_by(-.hits)'''
+            - label: "hits → fzf  (;rgz)"
+              id: 'rg -n --hidden -S "$|$" | fzf'
+            - label: "hits → bat"
+              id: 'rg -n --hidden -S "$|$" | bat'
+
+            # Scope
+            - label: "by type  (;rgt)"
+              id: 'rg -n -S --type $|$'
+            - label: "glob *.md"
+              id: 'rg -g "*.md" --hidden -n -S "$|$"'
+            - label: "repos ~/repos"
+              id: 'rg --max-count=20 --hidden -n -S -C 2 "$|$" ~/repos'
+            - label: "home user-dirs (skip Apple)"
+              id: 'rg --max-count=5 --hidden -n -S -g ''!Library/**'' -g ''!Documents/**'' -g ''!Music/**'' -g ''!Movies/**'' -g ''!Pictures/**'' -g ''!Downloads/**'' -g ''!Desktop/**'' -g ''!Applications/**'' -g ''!Public/**'' -g ''!Sites/**'' -g ''!.Trash/**'' "$|$" "$HOME"'
+            - label: "history"
+              id: 'history 0 | rg -n "$|$"'
+
+  # ── Two-field ripgrep (;;rf) — prompt for pattern + directory ────────────
+  # Uses a form dialog with two text fields.
+  # Default directory is "." (current dir).
+  - trigger: ";;rf"
+    replace: "rg -n \"{{q.pattern}}\" \"{{q.dir}}\""
+    word: false
+    vars:
+      - name: q
+        type: form
+        params:
+          layout: "pattern: [[pattern]]  dir: [[dir]]"
+          fields:
+            pattern:
+              type: text
+            dir:
+              type: text
+              default: "."
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # FIND PALETTE (;;f) — Browse all find flavors visually
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - trigger: ";;f"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:find-by-name"
+              id: 'find . -name "$|$"'
+            - label: ";:find-iname-contains"
+              id: 'find . -type f -iname "*$|$*"'
+            - label: ";:find-by-extension"
+              id: 'find . -type f -name "*.$|$"'
+            - label: ";:find-ext-shallow"
+              id: 'find . -maxdepth 2 -type f -name "*.$|$"'
+            - label: ";:find-all-md"
+              id: 'find . -type f -name "*.md"'
+            - label: ";:find-md-shallow"
+              id: 'find . -maxdepth 2 -type f -name "*.md"'
+            - label: ";:find-md-then-rg"
+              id: 'find . -type f -name "*.md" -print0 | xargs -0 rg -n "$|$"'
+            - label: ";:find-md-in-dir"
+              id: 'find "$|$" -type f -name "*.md"'
+            - label: ";:find-iname-in-dir"
+              id: 'find "$|$" -type f -iname "*$|$*"'
+
+  # ── Two-field find (;;ff) — prompt for directory + name-glob ────────────
+  - trigger: ";;ff"
+    replace: "find \"{{q.dir}}\" -type f -name \"{{q.glob}}\""
+    word: false
+    vars:
+      - name: q
+        type: form
+        params:
+          layout: "dir: [[dir]]  glob: [[glob]]"
+          fields:
+            dir:
+              type: text
+              default: "."
+            glob:
+              type: text
+              default: "*"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # UNIFIED SEARCH (;;src) — "Just find it, I don't care which tool"
+  # ═══════════════════════════════════════════════════════════════════════════
+  # Named stem, not bare ;;s — avoids mid-type steal of ;;s* and the
+  # "s / sy both fire" mess. Combines rg, find, and history.
+
+  - trigger: ";;src"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: "rg default  (;rg)"
+              id: 'rg --max-count=20 --hidden -n -S -C 3 "$|$"'
+            - label: "rg files only  (;rgf)"
+              id: 'rg -l --hidden -S "$|$"'
+            - label: "rg counts sorted  (;rgc)"
+              id: 'rg -c --hidden -S "$|$" | sort -t: -k2 -nr'
+            - label: ";:find-iname-contains"
+              id: 'find . -type f -iname "*$|$*"'
+            - label: ";:find-by-extension"
+              id: 'find . -type f -name "*.$|$"'
+            - label: ";:rg-files-then-rg"
+              id: 'rg --files | rg "$|$"'
+            - label: ";:rg-history"
+              id: 'history 0 | rg -n "$|$"'
+            - label: "rg repos"
+              id: 'rg --max-count=20 --hidden -n -S -C 2 "$|$" ~/repos'
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # LOOP / SCRIPTING (;;l) — Shell loop skeletons
+  # ═══════════════════════════════════════════════════════════════════════════
+  # Useful for batch-processing files in the terminal. Each entry is a
+  # bash for-loop or while-read-line skeleton.
+
+  - trigger: ";;l"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:loop-md-preview"
+              id: 'for f in *.md; do echo "=== $f ==="; sed -n ''1,80p'' "$f"; echo; done'
+            - label: ";:loop-md-list"
+              id: 'for f in "$|$"/*.md; do echo "$f"; done'
+            - label: ";:loop-md-todo-scan"
+              id: 'for f in "$|$"/*.md; do rg -q "TODO" "$f" && echo "has TODO: $f"; done'
+            - label: ";:loop-md-cat"
+              id: 'for f in "$|$"/*.md; do echo "=== $(basename \"$f\") ==="; cat "$f"; echo; done'
+            - label: ";:loop-find-md-list"
+              id: 'for f in $(find . -type f -name "*.md"); do echo "$f"; done'
+            - label: ";:loop-read-lines"
+              id: 'while read -r line; do echo "$line"; done < "$|$"'
+            - label: ";:loop-run-cmd-each"
+              id: 'cmd="$|$"; for f in *; do $cmd "$f"; done'

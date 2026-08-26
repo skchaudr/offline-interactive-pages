@@ -1,0 +1,38 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# PROJECT BRIEFS — Quick numeric shortcuts
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# Use:
+#   ;bri 1 => MyAPI-rebuild
+#   ;bri 2 => .pi
+#   ;bri 3 => gddp-runtime (GDDP)
+#   ;bri 4 => bonny-doon-retreat
+#   ;bri 5 => socialxp
+#   ;bri 6 => aqua-stone-studio
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  - trigger: ";bri 1"
+    replace: "[MyAPI-rebuild PROJECT-BRIEF](/Users/sab-mini/repos/MyAPI-rebuild/PROJECT-BRIEF.md)"
+    word: false
+
+  - trigger: ";bri 2"
+    replace: "[.pi PROJECT-BRIEF](/Users/sab-mini/.pi/PROJECT-BRIEF.md)"
+    word: false
+
+  - trigger: ";bri 3"
+    replace: "[gddp-runtime PROJECT-BRIEF](/Users/sab-mini/repos/gddp-runtime/PROJECT-BRIEF.md)"
+    word: false
+
+  - trigger: ";bri 4"
+    replace: "[bonny-doon-retreat PROJECT-BRIEF](/Users/sab-mini/repos/bonny-doon-retreat/PROJECT-BRIEF.md)"
+    word: false
+
+  - trigger: ";bri 5"
+    replace: "[socialxp PROJECT-BRIEF](/Users/sab-mini/repos/socialxp/PROJECT-BRIEF.md)"
+    word: false
+
+  - trigger: ";bri 6"
+    replace: "[aqua-stone-studio PROJECT-BRIEF](/Users/sab-mini/repos/aqua-stone-studio/PROJECT-BRIEF.md)"
+    word: false

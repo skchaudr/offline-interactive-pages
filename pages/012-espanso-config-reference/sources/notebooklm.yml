@@ -1,0 +1,24 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# NOTEBOOKLM — query expansions only
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# Pattern: ;nbq + short notebook key
+#   ;nbqao  →  nlm notebook query agent-orch "…"
+#
+# Add a new frequently-queried notebook the same way:
+#   - trigger: ";nbqxx"
+#     replace: 'nlm notebook query <alias-or-id> "$|$"'
+#
+# Everything else (add source, research, list, …): use the web UI, an agent,
+# or a future fzf picker — not more Espanso shorthands.
+#
+# CURSOR ($|$): lands inside the question quotes.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # agent-orch — Entry-to-Pro orchestration corpus (GDDP · Pi · skills · sub-agents)
+  - trigger: ";nbqao"
+    replace: 'nlm notebook query agent-orch "$|$"'
+    word: false

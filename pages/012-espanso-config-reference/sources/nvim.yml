@@ -1,0 +1,733 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# nvim.yml — Neovim command-line expansions (A-only, meaningful prefixes)
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# WORKFLOW
+#   normal → ;' → : → then a stage-2 trigger → plain body → <CR>
+#   (or open : with Shift+; the normal way, then same stage-2)
+#
+# PREFIX MEANING (stage-2, after : is open)
+#   'xx   Ex / command-name bodies     e.g. 'w → write, 'lz → Lazy, 'os → Obsidian…
+#   ;xx   lua / require / Snacks       e.g. ;hm → lua require('harpoon')…
+#   'xx   shell fragments (inserts)    e.g. 'pwd → cwd into the cmdline
+#
+# RULES
+#   • Only ;' may inject ":"  (stage-1 gateway)
+#   • No ;'xx bypass — one-shot from normal mode does not work here
+#   • No command body starts with ":"  (plain text only)
+#   • One primary trigger per command — prefix encodes kind, not dual aliases
+#
+# RENAMES (avoid global Espanso collisions on ;)
+#   flash treesitter  ;fts   (not ;ft)
+#   git log picker    ;glo   (not ;gl)
+#
+# OTHER LANES
+#   match/search-ref.yml   ;:nv-* palette (full :Cmd OK there)
+#   match/neovim-coach.yml coach prompts
+# ══════════════════════════════════════════════════════════════════════════════
+
+matches:
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # STAGE 1 — open command-line mode
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: ";'"
+    replace: ":"
+    word: false
+    label: "[stage1] enter command-line mode"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # CORE — Ex ('xx)
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'wrt"
+    replace: "write"
+    word: false
+    label: "[core] write — save buffer"
+
+  - trigger: "'qut"
+    replace: "q"
+    word: false
+    label: "[core] q — quit window"
+
+  - trigger: "'so "
+    replace: "source %"
+    word: false
+    label: "[core] source % — reload current file"
+
+  - trigger: "'soc"
+    replace: "source $MYVIMRC"
+    word: false
+    label: "[core] source $MYVIMRC — reload main configuration"
+
+  - trigger: "'nohl"
+    replace: "nohlsearch"
+    word: false
+    label: "[core] nohlsearch — clear search highlight"
+
+  - trigger: "'wral"
+    replace: "wa"
+    word: false
+    label: "[core] wa — save all windows"
+
+  - trigger: "'xit"
+    replace: "xit"
+    word: false
+    label: "[core] x — write and quit if changed"
+
+  - trigger: "'edt"
+    replace: "edit $|$"
+    word: false
+    label: "[core] edit — open/reload a file"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # BUFFERS — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'lsb"
+    replace: "ls"
+    word: false
+    label: "[buf] ls — list all buffers"
+
+  - trigger: "'bd"
+    replace: "bdelete"
+    word: false
+    label: "[buf] bdelete — close buffer"
+
+  - trigger: "'bufn"
+    replace: "bnext"
+    word: false
+    label: "[buf] bnext — next buffer"
+
+  - trigger: "'bufp"
+    replace: "bprevious"
+    word: false
+    label: "[buf] bprevious — previous buffer"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # QUICKFIX — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'co"
+    replace: "copen"
+    word: false
+    label: "[quickfix] copen — open quickfix window"
+
+  - trigger: "'cc"
+    replace: "cclose"
+    word: false
+    label: "[quickfix] cclose — close quickfix window"
+
+  - trigger: "'cn"
+    replace: "cnext"
+    word: false
+    label: "[quickfix] cnext — jump to next error/match"
+
+  - trigger: "'cp"
+    replace: "cprev"
+    word: false
+    label: "[quickfix] cprev — jump to previous error/match"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # INSPECT — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'msgs"
+    replace: "messages"
+    word: false
+    label: "[inspect] messages — recent messages/errors/warnings"
+
+  - trigger: "'maps"
+    replace: "map "
+    word: false
+    label: "[inspect] map — inspect mappings"
+
+  - trigger: "'nmaps"
+    replace: "nmap "
+    word: false
+    label: "[inspect] nmap — inspect normal-mode mappings"
+
+  - trigger: "'se"
+    replace: "set "
+    word: false
+    label: "[inspect] set — inspect or set an option"
+
+  - trigger: "'reg"
+    replace: "registers"
+    word: false
+    label: "[inspect] registers"
+
+  - trigger: "'map"
+    replace: "verbose map "
+    word: false
+    label: "[inspect] verbose map — check mapping source"
+
+  - trigger: "'ins"
+    replace: "Inspect"
+    word: false
+    label: "[inspect] Inspect Highlight group"
+
+  - trigger: "'vmaps"
+    replace: "vmap "
+    word: false
+    label: "[inspect] vmap — visual-mode mappings"
+
+  - trigger: "'imaps"
+    replace: "imap "
+    word: false
+    label: "[inspect] imap — insert-mode mappings"
+
+  - trigger: "'mrks"
+    replace: "marks"
+    word: false
+    label: "[inspect] marks — show all position bookmarks"
+
+  - trigger: "'jmps"
+    replace: "jumps"
+    word: false
+    label: "[inspect] jumps — show jump list (navigation history)"
+
+  - trigger: "'chgs"
+    replace: "changes"
+    word: false
+    label: "[inspect] changes — recent buffer edits"
+
+  - trigger: "'hlg"
+    replace: "highlight "
+    word: false
+    label: "[inspect] highlight — inspect group (type name, e.g. Normal)"
+
+  - trigger: "'autocmd"
+    replace: "autocmd "
+    word: false
+    label: "[inspect] autocmd"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # NOICE — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'n "
+    replace: "Noice"
+    word: false
+    label: "[noice] Noice main menu"
+
+  # - trigger: "'ne"
+  #   replace: "NoiceEnable"
+  #   word: false
+  #   label: "[noice] NoiceEnable — re-enable Noice"
+
+  - trigger: "'nd "
+    replace: "NoiceDismiss"
+    word: false
+    label: "[noice] NoiceDismiss — dismiss all notifications"
+
+  - trigger: "'nh "
+    replace: "NoiceHistory"
+    word: false
+    label: "[noice] NoiceHistory — split view of message history"
+
+  - trigger: "'nn "
+    replace: "NoiceLast"
+    word: false
+    label: "[noice] NoiceLast — popup with most recent message"
+
+  - trigger: "'nf "
+    replace: "NoiceFzf"
+    word: false
+    label: "[noice] NoiceFzf — fzf picker for message history"
+
+  - trigger: "'nt "
+    replace: "NoiceTelescope"
+    word: false
+    label: "[noice] NoiceTelescope — Telescope picker for history"
+
+  - trigger: "'nx "
+    replace: "NoiceDisable"
+    word: false
+    label: "[noice] NoiceDisable — disable Noice entirely"
+
+  - trigger: "'ns "
+    replace: "NoiceStats"
+    word: false
+    label: "[noice] NoiceStats — internal statistics"
+
+  - trigger: "'np "
+    replace: "NoicePick"
+    word: false
+    label: "[noice] NoicePick — auto-detect picker"
+
+  - trigger: "'nr "
+    replace: "NoiceRoutes"
+    word: false
+    label: "[noice] NoiceRoutes — dump routes config"
+
+  - trigger: "'nc "
+    replace: "NoiceConfig"
+    word: false
+    label: "[noice] NoiceConfig — dump full config"
+
+  - trigger: "'nv "
+    replace: "NoiceViewstats"
+    word: false
+    label: "[noice] NoiceViewstats — per-view stats"
+
+  - trigger: "'na "
+    replace: "NoiceAll"
+    word: false
+    label: "[noice] NoiceAll — split view of all messages"
+
+  - trigger: "'nx "
+    replace: "NoiceErrors"
+    word: false
+    label: "[noice] NoiceErrors — popup with errors only"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # OBSIDIAN — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'obss"
+    replace: "Obsidian search $|$"
+    word: false
+    label: "[obs] search vault — plugins/obsidian.lua"
+
+  - trigger: "'obsb"
+    replace: "Obsidian backlinks"
+    word: false
+    label: "[obs] backlinks for current note — plugins/obsidian.lua"
+
+  - trigger: "'obsd"
+    replace: "Obsidian today"
+    word: false
+    label: "[obs] today's daily note — plugins/obsidian.lua"
+
+  - trigger: "'obsy"
+    replace: "Obsidian yesterday"
+    word: false
+    label: "[obs] yesterday's note — plugins/obsidian.lua"
+
+  - trigger: "'obsq"
+    replace: "Obsidian quick_switch"
+    word: false
+    label: "[obs] quick switcher — plugins/obsidian.lua"
+
+  - trigger: "'obsm"
+    replace: "Obsidian"
+    word: false
+    label: "[obs] main menu — plugins/obsidian.lua"
+
+  - trigger: "'obst"
+    replace: "Obsidian template"
+    word: false
+    label: "[obs] insert template — plugins/obsidian.lua"
+
+  - trigger: "'obsl"
+    replace: "Obsidian links"
+    word: false
+    label: "[obs] forward links — plugins/obsidian.lua"
+
+  - trigger: "'obsw"
+    replace: "Obsidian workspace $|$"
+    word: false
+    label: "[obs] switch workspace — plugins/obsidian.lua"
+
+  - trigger: "'obsc"
+    replace: "Obsidian check"
+    word: false
+    label: "[obs] check vault integrity — plugins/obsidian.lua"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # GIT — Ex cmds
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'gitn"
+    replace: "Neogit"
+    word: false
+    label: "[git] open Neogit — plugins/git.lua"
+
+  - trigger: "'gh"
+    replace: "DiffviewFileHistory %"
+    word: false
+    label: "[git] current file history — plugins/git.lua"
+
+  - trigger: "'gd"
+    replace: "DiffviewOpen"
+    word: false
+    label: "[git] Diffview open"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # THEME / UI — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'tsr"
+    replace: "Theme list"
+    word: false
+    label: "[theme] list all themes in roster — themes.lua"
+
+  - trigger: "'ts"
+    replace: "Theme pick"
+    word: false
+    label: "[theme] pick from roster"
+
+  - trigger: "'tc"
+    replace: "Theme cycle"
+    word: false
+    label: "[theme] cycle to next"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # BACKGROUND / GLASS — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'bt"
+    replace: "Background toggle"
+    word: false
+    label: "[glass] glass/solid toggle — config/glass.lua"
+
+  - trigger: "'bg"
+    replace: "Background glass"
+    word: false
+    label: "[glass] glass mode"
+
+  - trigger: "'bgs"
+    replace: "Background solid"
+    word: false
+    label: "[glass] solid mode"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # MARKDOWN LINT — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'mt"
+    replace: "MarkdownLintToggle"
+    word: false
+    label: "[mdl] toggle auto-lint — markdown_lint.lua"
+
+  - trigger: "'mdlm"
+    replace: "MarkdownLintMessages"
+    word: false
+    label: "[mdl] toggle inline diagnostic text"
+
+  - trigger: "'mr"
+    replace: "MarkdownLint"
+    word: false
+    label: "[mdl] run lint"
+
+  - trigger: "'mdlc"
+    replace: "MarkdownLintClear"
+    word: false
+    label: "[mdl] clear diagnostics"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # WORKFLOW — Ex (splits/terminal)
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'term"
+    replace: "terminal"
+    word: false
+    label: "[wf] open terminal in current window"
+
+  - trigger: "'vs"
+    replace: "vsplit"
+    word: false
+    label: "[wf] vertical split"
+
+  - trigger: "'sp"
+    replace: "split"
+    word: false
+    label: "[wf] horizontal split"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # LSP / HEALTH — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'lspl"
+    replace: "LspLog"
+    word: false
+    label: "[lsp] open LSP log buffer"
+
+  - trigger: "'he"
+    replace: "checkhealth"
+    word: false
+    label: "[lsp] checkhealth"
+
+  - trigger: "'lspi"
+    replace: "LspInfo"
+    word: false
+    label: "[lsp] server info"
+
+  - trigger: "'lspr"
+    replace: "LspRestart"
+    word: false
+    label: "[lsp] restart server"
+
+  - trigger: "'chkl"
+    replace: "checkhealth lsp"
+    word: false
+    label: "[lsp] check LSP servers"
+
+  - trigger: "'lse"
+    replace: "lsp enable "
+    word: false
+    label: "[lsp] enable (then lua_ls / marksman / copilot)"
+
+  - trigger: "'lsd"
+    replace: "lsp disable "
+    word: false
+    label: "[lsp] disable"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # OPTIONS / CONTEXT — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'spt"
+    replace: "set spell!"
+    word: false
+    label: "[opt] toggle spell"
+
+  - trigger: "'wrp"
+    replace: "set wrap!"
+    word: false
+    label: "[opt] toggle wrap"
+
+  - trigger: "'ctx"
+    replace: "ContextSurface"
+    word: false
+    label: "[nvim] ContextSurface"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # LAZY / MISC — Ex
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'lz "
+    replace: "Lazy"
+    word: false
+    label: "[nvim] open Lazy plugin manager"
+
+  - trigger: "'lzs"
+    replace: "Lazy sync"
+    word: false
+
+  - trigger: "'lzh"
+    replace: "LazyHealth"
+    word: false
+    label: "[nvim] Lazy health check"
+
+  - trigger: "'lzr"
+    replace: "LazyRoot"
+    word: false
+    label: "[nvim] Lazy config root directory"
+
+  - trigger: "'lzx"
+    replace: "LazyExtras"
+    word: false
+    label: "[nvim] Lazy extras toggle"
+
+  - trigger: "'pc"
+    replace: "PasteClean"
+    word: false
+    label: "[nvim] clean clipboard"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # FLASH — lua
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: ";flj"
+    replace: "lua require('flash').jump()"
+    word: false
+    label: "[flash] jump mode — plugins/flash.lua"
+
+  - trigger: ";flt"
+    replace: "lua require('flash').treesitter()"
+    word: false
+    label: "[flash] treesitter selection — plugins/flash.lua"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # SNACKS / DASHBOARD — lua
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: ";snd"
+    replace: "lua Snacks.dashboard.pick('$|$')"
+    word: false
+    label: "[snacks] dashboard pick — plugins/dashboard.lua"
+
+  - trigger: ";snf"
+    replace: "lua Snacks.dashboard.pick('files')"
+    word: false
+    label: "[snacks] find files"
+
+  - trigger: ";sng"
+    replace: "lua Snacks.dashboard.pick('live_grep')"
+    word: false
+    label: "[snacks] live grep"
+
+  - trigger: ";snr"
+    replace: "lua Snacks.dashboard.pick('oldfiles')"
+    word: false
+    label: "[snacks] recent files"
+
+  - trigger: ";snc"
+    replace: "lua Snacks.dashboard.pick('files', { cwd = vim.fn.stdpath('config') })"
+    word: false
+    label: "[snacks] config files"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # SNACKS PICKER — lua
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: ";spf"
+    replace: "lua Snacks.picker.files()"
+    word: false
+    label: "[picker] find files"
+
+  - trigger: ";spg"
+    replace: "lua Snacks.picker.grep()"
+    word: false
+    label: "[picker] grep project"
+
+  - trigger: ";spr"
+    replace: "lua Snacks.picker.recent()"
+    word: false
+    label: "[picker] recent files"
+
+  - trigger: ";spb"
+    replace: "lua Snacks.picker.buffers()"
+    word: false
+    label: "[picker] buffers"
+
+  - trigger: ";reg"
+    replace: "lua Snacks.picker.registers()"
+    word: false
+    label: "[picker] registers"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # GIT — lua pickers
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: ";glo"
+    replace: "lua Snacks.picker.git_log()"
+    word: false
+    label: "[git] log (Snacks picker)"
+
+  - trigger: ";gst"
+    replace: "lua Snacks.picker.git_status()"
+    word: false
+    label: "[git] status"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # WORKFLOW — lua
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: ";wkf"
+    replace: "lua require('config.workflow').toggle_explorer_focus()"
+    word: false
+    label: "[wf] toggle explorer/editor focus — workflow.lua"
+
+  - trigger: ";wkr"
+    replace: "lua require('config.workflow').reveal_current_file()"
+    word: false
+    label: "[wf] reveal file in explorer"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # NVIM CONFIG — lua
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "';lu"
+    replace: "lua "
+    word: false
+    label: "[inspect] lua"
+
+  - trigger: ";lcc"
+    replace: "lua require('config.command_center').open()"
+    word: false
+    label: "[nvim] SSD Command Center"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # VSCODE — lua
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: ";vqo"
+    replace: "lua require('vscode').action('workbench.action.quickOpen')"
+    word: false
+    label: "[vsc] quick open — plugins/vscode.lua"
+
+  - trigger: ";vco"
+    replace: "lua require('vscode').action('workbench.action.showCommands')"
+    word: false
+    label: "[vsc] command palette — plugins/vscode.lua"
+
+  - trigger: ";vfg"
+    replace: "lua require('vscode').action('workbench.action.findInFiles')"
+    word: false
+    label: "[vsc] find in files — plugins/vscode.lua"
+
+  - trigger: ";vtt"
+    replace: "lua require('vscode').action('workbench.action.terminal.toggleTerminal')"
+    word: false
+    label: "[vsc] toggle terminal — plugins/vscode.lua"
+
+  - trigger: ";vpr"
+    replace: "lua require('vscode').action('workbench.actions.view.problems')"
+    word: false
+    label: "[vsc] problems panel — plugins/vscode.lua"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # EXTERNAL — lua
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: ";zox"
+    replace: "lua require('config.zoxide').pick()"
+    word: false
+    label: "[ext] zoxide directory picker"
+
+  - trigger: ";nvcfg"
+    replace: "lua Snacks.picker.files({ cwd = vim.fn.stdpath('config') })"
+    word: false
+    label: "[ext] browse nvim config"
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # SHELL FRAGMENTS — insert after :
+  # ──────────────────────────────────────────────────────────────────────────
+
+  - trigger: "'pwd"
+    replace: "{{pwd}}"
+    word: false
+    label: "[shell] insert current working directory"
+    vars:
+      - name: pwd
+        type: shell
+        params:
+          cmd: "pwd"
+
+  - trigger: "'br"
+    replace: "{{branch}}"
+    word: false
+    label: "[shell] insert current git branch"
+    vars:
+      - name: branch
+        type: shell
+        params:
+          cmd: "git branch --show-current 2>/dev/null || true"
+
+  # ── STAGE 2 — Copy Path Commands ('cp base) ──────────────────────────────
+
+  # Base command (autocomplete Dir, Full, Line, GitHub, etc.)
+  - trigger: "'cpp"
+    replace: "CopyPath"
+    word: false
+    label: "[nvim] CopyPath"
+
+  # High-value static: Copy directory path
+  - trigger: "'cpd"
+    replace: "CopyPathDir"
+    word: false
+    label: "[nvim] CopyPathDir"
+
+  - trigger: "'cpf"
+    replace: "CopyPathFull"
+    word: false
+    label: "[nvim] CopyPathFull"
+
+  - trigger: "'cpl"
+    replace: "CopyPathLine"
+    word: false
+    label: "[nvim] CopyPathLine"

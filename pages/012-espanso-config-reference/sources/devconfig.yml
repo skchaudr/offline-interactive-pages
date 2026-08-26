@@ -1,0 +1,480 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# DEVCONFIG — Development environment config triggers
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# PURPOSE:
+#   Every trigger here is a shortcut for navigating or editing a config file,
+#   running a dev command, or writing code patterns. These are the "inner
+#   loop" triggers you use dozens of times a day when coding.
+#
+# ORGANIZATION:
+#   Grouped by tool / domain:
+#     - Neovim       (editing configs, writing Lua/Neovim code)
+#     - Shell / Zsh  (editing dotfiles, aliases, exports)
+#     - Ghostty      (terminal emulator config)
+#     - Git          (commits, logs, branches, GitHub CLI)
+#     - General      (config paths, navigation)
+#     - Obsidian     (CLI, file-based, URI, Neovim plugin)
+#     - Palettes     (;; menus and command palettes)
+#
+# TRIGGER PATTERNS:
+#   Single-space-chained: ";ob c s" means type ";ob", space, "c", space, "s".
+#   These need `word: false` to work (see terminal-shortcuts.yml for details).
+#
+#   Double-colon: "::nvim" is a choice palette (not a speed trigger).
+#
+# CURSOR MARKER ($|$):
+#   Wherever you see $|$, the cursor will land after expansion. If there
+#   are multiple $|$ in one match, the first one gets the cursor.
+#
+# FORMS:
+#   [[field_name]] creates an interactive form pop-up when the trigger fires.
+#   The user fills in each field, then Espanso builds the full command.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+matches:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # NEOVIM — Config editing & Lua snippets
+  # ═══════════════════════════════════════════════════════════════════════════
+  # ;nvi = open Nvim Init.lua (the main Neovim config file)
+  - trigger: "; nvl"
+    replace: "nvim ~/.config/nvim/init.lua"
+
+  # ;nvp = open Nvim Plugins config (replace $|$ with a plugin name)
+  - trigger: "; nvp"
+    replace: "nvim ~/.config/nvim/lua/plugins/$|$"
+
+  # ;luap = open a Lua plugin spec by plugin file name
+  - trigger: "; nvfp"
+    replace: "nvim ~/.config/nvim/lua/plugins/$|$.lua"
+
+  # ;lazy = open LazyVim plugin directory (for manual inspection)
+  - trigger: "; lazy"
+    replace: "~/.local/share/nvim/lazy/$|$"
+
+  # ;lazylog = open LazyVim plugin manager log
+  - trigger: ";lazyl"
+    replace: "nvim ~/.local/state/nvim/lazy/log"
+
+  # ;nvlog = open Neovim LSP log (for debugging language server issues)
+  - trigger: ";nvlsp"
+    replace: "nvim ~/.local/state/nvim/lsp.log"
+
+  # ;so = SOurce current file in Neovim (reload config without restart)
+  - trigger: ";nso"
+    replace: ":source %"
+
+  # ;map = New keymap snippet (Neovim Lua)
+  - trigger: "; nvk"
+    replace: 'vim.keymap.set("$|$", "", "", { desc = "" })'
+
+  # ;plug = New plugin declaration skeleton (LazyVim lazy.lua format)
+  - trigger: ";nvplug"
+    replace: "return {\n  \"$|$\",\n  config = function()\n    require(\"\").setup({})\n  end,\n}"
+
+  # ;au = New autocommand (vim.api.nvim_create_autocmd)
+  - trigger: ";autocommand"
+    replace: "vim.api.nvim_create_autocmd(\"$|$\", {\n  pattern = \"*\",\n  callback = function()\n    \n  end,\n})"
+
+  # ;opt = vim.opt (set an option — cursor lands on the option name)
+  - trigger: ";option"
+    replace: "vim.opt.$|$ = "
+
+  # ;nset = Nvim SET highlight (vim.api.nvim_set_hl for colors/themes)
+  - trigger: ";nvset"
+    replace: 'vim.api.nvim_set_hl(0, "$|$", {})'
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SHELL / ZSH — Dotfile editing & shell constructs
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # ;zrc = open Zsh RC file
+  - trigger: "; zsh"
+    replace: "nvim ~/.dotfiles/zsh/modules/"
+
+  # ;zenv = open Zsh ENVironment file (~/.zshenv)
+  - trigger: "; zenv"
+    replace: "nvim ~/.zshenv"
+
+  # ;sz = Source Zsh (reload zshrc without restarting terminal)
+  - trigger: "; sz"
+    replace: "source ~/local/.zshrc"
+
+  # ;al = ALias (create a new shell alias)
+  - trigger: "; al"
+    replace: 'alias $|$=""'
+
+  # ;exp = EXPort an environment variable
+  - trigger: "; exp"
+    replace: "export $|$="
+
+  # ;xpath = add to PATH (export PATH with a new entry at the front)
+  - trigger: "; xpath"
+    replace: 'export PATH="$|$:$PATH"'
+
+  # ;fn = shell FuNction skeleton
+  - trigger: "; fn"
+    replace: "$|$() {\n  \n}"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # GHOSTTY — Terminal emulator config
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # ;gonf = Ghostty ONFig (open ghostty config file)
+  - trigger: ";ghc"
+    replace: "nvim ~/.config/ghostty/config"
+
+  # ;theme = set Ghostty color theme
+  - trigger: ";gtheme"
+    replace: "ghostty +list-themes"
+
+  # ;gfont = set Ghostty font family + size
+  - trigger: ";gfont"
+    replace: "font-family = $|$\nfont-size = "
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # GIT — Commits, logs, branches & GitHub CLI
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # ;gconf = open Git CONFig file
+  - trigger: ";gitconf"
+    replace: "nvim ~/.gitconfig"
+
+  # ;init = INIT a new repo (git init + first commit in one go)
+  - trigger: ";mkrep"
+    replace: '~/bin/mkrepo-gh.sh  "$|$"  " " "private" '
+
+  # ;101 = full add-commit-push (the "daily driver")
+  - trigger: ";101"
+    replace: 'git add . && git commit -m "$|$" && git push'
+
+  # ;102 = commit-push (if files are already staged)
+  - trigger: ";102"
+    replace: 'git commit -m "$|$" && git push'
+
+  # ;103 = add-commit-push with an interactive form ([[paths]] + [[message]])
+  - trigger: ";103"
+    form: |
+      git add [[paths]] && git commit -m "[[message]]" && git push
+
+  # ;201 = gacp (custom git alias: git add . + commit + push)
+  - trigger: ";201"
+    replace: 'gacp "$|$"'
+
+  # ;202 = gacps (gacp with --signoff for signed commits)
+  - trigger: ";202"
+    replace: 'gacps "$|$"'
+
+  # ;203 = gacpf (gacp with form: message + paths)
+  - trigger: ";203"
+    form: |
+      gacpf "[[message]]" [[paths]]
+
+  # ;gig = GItignore (echo a pattern into .gitignore)
+  - trigger: ";gig"
+    replace: 'echo "$|$" >> .gitignore'
+
+  # ;ga = Git Add
+  - trigger: ";ga"
+    replace: "git add $|$"
+
+  # ;gc = Git Commit (inline message)
+  - trigger: ";gc"
+    replace: 'git commit -m "$|$"'
+
+  # ;gp = Git Push
+  - trigger: ";gp"
+    replace: "git push"
+
+  # ;gl = Git Log (pretty, last 10 commits)
+  - trigger: ";gl"
+    replace: "git log --oneline --graph --decorate -n 10"
+
+  # ;gco = Git CheckOut (switch branch)
+  - trigger: ";gco"
+    replace: "git checkout $|$"
+
+  # ;gb = Git Branch (list branches)
+  - trigger: ";gb"
+    replace: "git branch"
+
+  # ;ghv = GitHub View (open current repo in browser)
+  - trigger: ";ghv"
+    replace: "gh repo view --web"
+
+  # ;ghpr = GitHub Pull Request list
+  - trigger: ";ghpr"
+    replace: "gh pr list"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # GENERAL CONFIG PATHS — Quick cd to common directories
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # ;cdz = CD to Zsh dotfiles dir
+  - trigger: ";cdz"
+    replace: "cd ~/.dotfiles/zsh/$|$"
+
+  # ;cdt = CD to doTfiles root
+  - trigger: ";cdt"
+    replace: "cd ~/.dotfiles/$|$"
+
+  # ;cnf = CD to coNFig dir (~/.config)
+  - trigger: ";cnf"
+    replace: "cd ~/.config/$|$"
+
+  # ;cnv = CD to NeVim config dir
+  - trigger: ";cnv"
+    replace: "cd ~/.config/nvim/$|$"
+
+     # ;cnv = CD to NeVim config dir
+  - trigger: ";cnh"
+    replace: "cd ~/.config/herdr/$|$"
+
+  - trigger: ";cna"
+    replace: "cd ~/.config/agent-bus/$|$"
+  # ;cfg = path to CONFiG dir (no cd, just path expansion)
+  - trigger: ";con"
+    replace: "~/.config/$|$"
+
+  # ;xdg = XDG data dir (~/.local/share)
+  - trigger: ";xdg"
+    replace: "~/.local/share/$|$"
+
+  # ;lbin = Local BINary dir (~/.local/bin)
+  - trigger: ";lbin"
+    replace: "~/.local/bin/$|$"
+
+  - trigger: ";bin"
+    replace: "cd ~/bin/$|$"
+
+  - trigger: ";bscr"
+    replace: "cd ~/bin/scripts/$|$"
+
+  - trigger: ";cnz"
+    replace: "cd ~/.config/zed/$|$"
+
+  - trigger: ";cno"
+    replace: "cd ~/Obsidian/$|$"
+  # ═══════════════════════════════════════════════════════════════════════════
+  # OBSIDIAN — 3 layers: CLI, file-based, URI, Neovim plugin
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # ── Layer 1: CLI (obsidian-cli — terminal-native, no Obsidian app needed) ─
+  # Uses the `obsidian-cli` tool. Works entirely in the terminal.
+
+  # ;obcs = Obsidian CLI Search
+  - trigger: ";obcs"
+    replace: "obsidian-cli search"
+  # ;obcn = Obsidian CLI New (create and open)
+  - trigger: ";obcn"
+    replace: "obsidian-cli create --open"
+  # ;obcd = Obsidian CLI Daily (open/create today’s daily note)
+  - trigger: ";obcd"
+    replace: "obsidian-cli daily"
+  # ;obcl = Obsidian CLI List (list notes in a vault/path)
+  - trigger: ";obcl"
+    replace: "obsidian-cli list $|$"
+  # ;obnn = Obsidian New Note (create with name, no open)
+  - trigger: ";obnn"
+    replace: 'obsidian-cli create -c "$|$"'
+  # ;obap = Obsidian Append (create and append content)
+  - trigger: ";obap"
+    replace: 'obsidian-cli create -a -c "$|$"'
+
+  # ── Layer 2: File-based (touch/printf/nvim, no CLI tool needed) ───────────
+  # These work with the filesystem directly. You don't need the Obsidian app
+  # or any CLI — just the vault folder on disk.
+
+  # ;obnf = Obsidian New File (create empty .md file via touch)
+  - trigger: ";obnf"
+    replace: 'touch "/Users/saboor/Obsidian/SoloDeveloper/$|$.md"'
+  # ;obaf = Obsidian Append to File (add content to a note via printf)
+  - trigger: ";obaf"
+    replace: 'printf "%s\n" "$|$" >> "/Users/saboor/Obsidian/SoloDeveloper/<NOTE>.md"'
+  # ;obof = Obsidian Open File (edit a note in Neovim directly)
+  - trigger: ";obof"
+    replace: 'nvim "/Users/saboor/Obsidian/SoloDeveloper/$|$.md"'
+
+  # ── Layer 3: URI scheme (open in Obsidian app via obsidian:// URLs) ──────
+  # These use Apple's `open` command with obsidian:// URLs to control the
+  # Obsidian desktop app. Requires the app to be installed.
+
+  # ;obus = Obsidian URI Search (opens Obsidian search for a query)
+  - trigger: ";obus"
+    replace: 'open "obsidian://search?vault=SoloDeveloper&query=$|$"'
+  # ;obun = Obsidian URI New (opens Obsidian new-note dialog with name)
+  - trigger: ";obun"
+    replace: 'open "obsidian://new?vault=SoloDeveloper&name=$|$"'
+  # ;obud = Obsidian URI Daily (opens today's daily note in Obsidian)
+  - trigger: ";obud"
+    replace: 'open "obsidian://daily?vault=SoloDeveloper"'
+  # ;obua = Obsidian URI Advanced (run a command via Advanced URI plugin)
+  - trigger: ";obua"
+    replace: 'open "obsidian://advanced-uri?vault=SoloDeveloper&commandid=$|$"'
+
+  # ── Layer 4: Neovim plugin (obsidian.nvim commands) ──────────────────────
+  # These are :commands you type INSIDE Neovim (they start with :).
+  # The `obsidian.nvim` plugin integrates Obsidian vaults into Neovim.
+
+  # ;obvs = Obsidian Vim Search (inside nvim)
+  - trigger: ";obvs"
+    replace: ":ObsidianSearch $|$"
+  # ;obvn = Obsidian Vim New (inside nvim)
+  - trigger: ";obvn"
+    replace: ":ObsidianNew $|$"
+  # ;obvd = Obsidian Vim Daily (inside nvim)
+  - trigger: ";obvd"
+    replace: ":ObsidianToday<cr>"
+  # ;obv = Obsidian Vim (generic, type subcommand after expansion)
+  - trigger: ";obv"
+    replace: ":Obsidian $|$"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SPACE-CHAINED PILOT — Leader-key-style multi-word triggers
+  # ═══════════════════════════════════════════════════════════════════════════
+  # These require a space between each segment: ;ob <space> c <space> s
+  # They MUST have `word: false` because the spaces in the trigger would
+  # otherwise be treated as word boundaries.
+  #
+  # Think of these like Vim leader key mappings but for your shell/editor.
+
+  # ── Obsidian Leader (;ob + subcommand) ──────────────────────────────────
+  - trigger: ";ob c s"
+    replace: "obsidian-cli search"
+    word: false
+  - trigger: ";ob u d"
+    replace: 'open "obsidian://daily?vault=SoloDeveloper"'
+    word: false
+  - trigger: ";ob v n"
+    replace: ":ObsidianNew $|$"
+    word: false
+
+  # ── Neovim Leader (;nv + subcommand) ─────────────────────────────────────
+  - trigger: ";nv i"
+    replace: "nvim ~/.config/nvim/init.lua"
+    word: false
+  - trigger: ";nv p"
+    replace: "nvim ~/.config/nvim/lua/plugins/$|$"
+    word: false
+  - trigger: ";nv l"
+    replace: "nvim ~/.local/share/nvim/lazy/$|$"
+    word: false
+
+  - trigger: ';apsa'
+    replace: 'Shorter answer'
+    word: false
+
+  - trigger: ';apnv'
+    replace: 'No vibes, just facts, retry'
+    word: false
+
+
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # COMMAND PALETTES (;; and :: triggers) — choice menus
+  # ═══════════════════════════════════════════════════════════════════════════
+  # These show an interactive pop-up menu. They use `type: choice` with a
+  # list of options. The `{{out}}` placeholder gets replaced by whatever
+  # the user selects from the menu.
+
+  # ::nvim = Neovim command palette (:: prefix suggests "super" palette)
+  - trigger: ";;nvm"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";:nv-open"
+              id: "nvim $|$"
+            - label: ";:nv-init"
+              id: "nvim ~/.config/nvim/init.lua"
+            - label: ";:nv-plugins"
+              id: "nvim ~/.config/nvim/lua/plugins/$|$"
+            - label: ";:nv-lazy-dir"
+              id: "nvim ~/.local/share/nvim/lazy/$|$"
+            - label: ";:nv-lazy-log"
+              id: "nvim ~/.local/state/nvim/lazy/log"
+            - label: ";:nv-lsp-log"
+              id: "nvim ~/.local/state/nvim/lsp.log"
+            - label: ";:nv-lazy"
+              id: ":Lazy"
+            - label: ";:nv-mason"
+              id: ":Mason"
+            - label: ";:nv-checkhealth"
+              id: ":checkhealth"
+            - label: ";obvs"
+              id: ":ObsidianSearch"
+            - label: ";obvn"
+              id: ":ObsidianNew $|$"
+
+  # ;;obs = Obsidian palette (double-semicolon = browse)
+  - trigger: ";;obs"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";obcs"
+              id: "obsidian-cli search"
+            - label: ";obcd"
+              id: "obsidian-cli daily"
+            - label: ";obcl"
+              id: "obsidian-cli list $|$"
+            - label: ";obnn"
+              id: 'obsidian-cli create -c "$|$"'
+            - label: ";obap"
+              id: 'obsidian-cli create -a -c "$|$"'
+            - label: ";obnf"
+              id: 'touch "/Users/saboor/Obsidian/SoloDeveloper/$|$.md"'
+            - label: ";obaf"
+              id: 'printf "%s\n" "$|$" >> "/Users/saboor/Obsidian/SoloDeveloper/<NOTE>.md"'
+            - label: ";obof"
+              id: 'nvim "/Users/saboor/Obsidian/SoloDeveloper/$|$.md"'
+            - label: ";obus"
+              id: 'open "obsidian://search?vault=SoloDeveloper&query=$|$"'
+            - label: ";obun"
+              id: 'open "obsidian://new?vault=SoloDeveloper&name=$|$"'
+            - label: ";obud"
+              id: 'open "obsidian://daily?vault=SoloDeveloper"'
+            - label: ";obvs"
+              id: ":ObsidianSearch"
+
+  # ;obs = Obsidian palette alias (shorter version of ;;obs)
+  # Kept for backward compatibility / speed typers who don't need the
+  # double-semicolon browsable convention.
+  - trigger: ";obs"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";obcs"
+              id: "obsidian-cli search"
+            - label: ";obcd"
+              id: "obsidian-cli daily"
+            - label: ";obcl"
+              id: "obsidian-cli list $|$"
+            - label: ";obnn"
+              id: 'obsidian-cli create -c "$|$"'
+            - label: ";obap"
+              id: 'obsidian-cli create -a -c "$|$"'
+            - label: ";obnf"
+              id: 'touch "/Users/saboor/Obsidian/SoloDeveloper/$|$.md"'
+            - label: ";obaf"
+              id: 'printf "%s\n" "$|$" >> "/Users/saboor/Obsidian/SoloDeveloper/<NOTE>.md"'
+            - label: ";obof"
+              id: 'nvim "/Users/saboor/Obsidian/SoloDeveloper/$|$.md"'
+            - label: ";obus"
+              id: 'open "obsidian://search?vault=SoloDeveloper&query=$|$"'
+            - label: ";obun"
+              id: 'open "obsidian://new?vault=SoloDeveloper&name=$|$"'
+            - label: ";obud"
+              id: 'open "obsidian://daily?vault=SoloDeveloper"'
+            - label: ";obvs"
+              id: ":ObsidianSearch"

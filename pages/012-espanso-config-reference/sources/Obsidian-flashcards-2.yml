@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# OBSIDIAN FLASHCARDS — Spaced Repetition capture (SoloDeveloper vault)
+# Built on the ;wfl pattern: drop the structure, land the cursor, keep typing.
+# Obsidian's own tag autocomplete handles deck selection — no forms, no lists.
+#
+# Mnemonic: ;fl + c|b|r|i|n|z — deck, block basic/reverse, inline basic/reverse, cloze.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+matches:
+  # ;flc — flashcard deck tag. Cursor lands after the slash; Obsidian autocompletes
+  #        the sub-deck (gddp / pi / myapi / ...). Mirrors ;wfl exactly.
+  - trigger: ";flc"
+    replace: "#flashcards/$|$"
+    word: false
+
+  # ;flb — basic card. Type the question, fire, keep typing the answer on the new line.
+  #        Lays the rails; you do the thinking (that's the point of a hand-written card).
+  - trigger: ";flb"
+    replace: "\n?\n$|$"
+    word: false
+
+  # ;flr — reversed card. Same flow, prompts in both directions.
+  - trigger: ";flr"
+    replace: "\n??\n$|$"
+    word: false
+
+  - trigger: ";fli"
+    replace: "::$|$"
+    word: false
+
+  - trigger: ";fln"
+    replace: ":::$|$"
+    word: false
+
+  - trigger: ";flz"
+    replace: "==$|$=="
+    word: false

@@ -1,0 +1,44 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# CLAUDE CODE USAGE — on-demand checks + reminder trigger
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Requires: ~/.claude/bin/cc-usage (see ~/.claude/docs/CC-USAGE-PLAN.md)
+# Scheduled reminders: cc-usage install-reminder (9am + 4pm, macOS + ntfy)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  - trigger: ";;cc"
+    replace: "{{out}}"
+    word: false
+    vars:
+      - name: out
+        type: choice
+        params:
+          values:
+            - label: ";ccu"
+              id: "cc-usage"
+            - label: ";ccuw"
+              id: "cc-usage --weekly"
+            - label: ";ccuj"
+              id: "cc-usage --json | jq"
+            - label: ";ccun"
+              id: "cc-usage --notify"
+            - label: ";:ccu-notify-dry"
+              id: "cc-usage --notify --dry-run"
+
+  - trigger: ";ccu"
+    replace: "cc-usage"
+    word: false
+
+  - trigger: ";ccuw"
+    replace: "cc-usage --weekly"
+    word: false
+
+  - trigger: ";ccuj"
+    replace: "cc-usage --json | jq"
+    word: false
+
+  - trigger: ";ccun"
+    replace: "cc-usage --notify"
+    word: false
